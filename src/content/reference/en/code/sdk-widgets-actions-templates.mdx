@@ -129,10 +129,10 @@ The [SDK type reference](/reference/code/sdk-contracts#widget-event-names) gives
 | `music.nowPlaying` | `engine`, `itemId?`, `title`, `artists`, `albumArtUrl?`, `durationMs`, `progressMs`, `isPlaying`, `requestedBy?`, `volume`, `muted`, `state`, `blockedReason?` |
 | `ad_schedule` | `nextAdAt?`, `lastAdAt?`, `durationSeconds`, `prerollFreeTimeSeconds`, `snoozeCount`, `snoozeRefreshAt?`, `timeUntilNextAdSeconds?` |
 | `ad_upcoming` | `secondsUntilAd`, `thresholdSeconds`, `durationSeconds`, `nextAdAt` |
-| `youtube.play` | `videoId`, `trackUri` |
+| `youtube.play` | `videoId`, `trackUri`, `startSeconds?`, `endSeconds?`. Start and end are the music section of the video, in seconds. Without them the video plays whole. |
 | `youtube.pause`, `youtube.resume`, `youtube.stop` | No fields |
 | `youtube.seek` | `positionMs` |
-| `youtube.volume` | `percent` |
+| `youtube.volume` | `percent`, `fadeMs` |
 | `track_saved_changed` | `trackUri`, `track?`, `artist?`, `isSaved` |
 | `tts_speak` | `text`, `voice`, `user`, `durationMs`, `audioUrl?` |
 | `stage_effect` | `preset`, `text?`, `durationMs`, `intensity?`, `color?` |
@@ -205,10 +205,11 @@ Handle rejection separately from a resolved result whose `success` is `false`.
 | `AUTH_REQUIRED` | The widget connection is not signed in. |
 | `FORBIDDEN` | The widget's link is for a different widget, the widget is turned off, or the channel owner may not change pipelines. |
 | `NOT_FOUND` | Nothing matches. |
-| `VALIDATION_FAILED` | A value is missing or wrong. |
 | `RATE_LIMITED` | More than 60 action calls in one minute. Each widget has its own limit. All scripts of the channel share one limit. |
 
 Treat a code that is not in this table as a refusal too.
+A missing or wrong parameter is not a refusal.
+It comes back as `success: false` with `errorCode` set to `null`, and it makes an inbox item.
 
 ### From a script
 
@@ -368,6 +369,13 @@ A pause at the start of the list does nothing.
 When `segments` is set, it replaces `text`.
 It may be a JSON list, or a variable that holds a whole list handed over by a program; words in a whole list from one variable are used as they are, with no template resolved a second time.
 The block fields are the same as for [`nnz.api.tts.speakSequence`](/reference/code/sdk-chat-music-voice).
+
+Four more things change what a `play_tts` call does.
+
+- `mode` is `async` or `sync`, and `async` is the default. With `sync` the step waits for the clip length, up to 60 seconds, plus 250 milliseconds.
+- `as` picks whose saved voice speaks the line. If that person has no saved voice yet, the bot assigns one. The exception is `as` set to `broadcaster`, which assigns none.
+- `scene_reserve` holds the channel's one TTS slot for a sequence. Each `play_tts` step of that sequence passes the `scene_token` that `scene_reserve` gives back.
+- The TTS bits and standing gate reads `user.bits` and `user.role` of the run. A widget or script call has no triggering viewer, so unless you pass those two names in `variables`, the call is checked as everyone with no bits.
 
 ## Send a widget an event from a script
 
