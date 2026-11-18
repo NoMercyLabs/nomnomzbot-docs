@@ -5,8 +5,8 @@ description: See who subscribed, gifted subs, cheered bits or tipped your channe
 
 **Supporters** puts the people who back your channel in one place.
 You can thank a new subscriber, see who gifted subs during a raid of generosity, or check who cheered the most bits, without scrolling through chat or the event log.
-Twitch subscriptions, gifts and cheers sit on the left side of the page.
-Tips and memberships from services such as Ko-fi or Streamlabs sit in the last panel.
+Below the number tiles, the panels run in this order: Twitch subscriptions and gifts, Cheers, Top supporters, and last Tips and memberships from services such as Ko-fi or Streamlabs.
+On a wide screen they sit in two columns, and on a narrow one they stack in a single column.
 
 Open **Supporters** in the **Loyalty** group of the sidebar.
 
@@ -16,10 +16,9 @@ By default, a **Moderator**, **Lead moderator**, **Editor** or **Broadcaster** m
 The sidebar shows **Supporters** only to people who may open it.
 The roles are explained on [Permissions](/reference/settings/permissions).
 
-Two panels have their own requirement.
-The number tiles, **Twitch subscriptions and gifts**, **Cheers** and **Top supporters** need the right to read the dashboard.
-**Tips and memberships** needs the right to read supporters.
-Someone who lacks one of them sees the page without that part.
+The page itself needs the right to read supporters, so anyone who can open it has that right.
+The number tiles, **Twitch subscriptions and gifts**, **Cheers** and **Top supporters** also need the right to read the dashboard.
+Someone who has the first right but not the second sees the page without those four parts.
 
 ## Read the numbers at the top
 
@@ -41,6 +40,7 @@ Connect YouTube first if you want the members tile (see [YouTube](/reference/int
 ## See subscriptions and gifts
 
 **Twitch subscriptions and gifts** lists the newest first.
+A gift you received with no matching subscription row is added at the end of the list, whatever its time.
 Each row shows an icon, the name of the person and the time.
 
 | Icon | Meaning |
@@ -85,10 +85,12 @@ To have the bot thank people when these events arrive, use an [event response](/
 Each list shows 10 rows at first.
 Choose the button at the bottom of a panel to show 10 more.
 If a panel cannot load, it says so and offers a retry.
-Each panel retries on its own, so one failure does not hide the rest.
+**Twitch subscriptions and gifts**, **Cheers** and **Top supporters** read the same recent activity, so when it fails to load all three show the error, and a retry on any of them reloads all three.
+**Tips and memberships** loads separately and retries on its own.
 
 ## What the page does not show
 
 The Twitch panels read recent activity, not your whole history.
+That is the newest 100 subscription, gift and cheer events, so after a long stream with many gifts the oldest may already be gone.
 An older subscription or cheer falls out of view as newer ones arrive.
 For the full record, use the [event journal](/reference/settings/event-journal).
