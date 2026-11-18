@@ -4,7 +4,7 @@ description: Open an invite link, read what it gives your channel, sign in with 
 ---
 
 An invite link looks like `/invite/<code>`, and the page it opens is titled **You are invited**.
-It gives your channel a plan tier for a set time, or the founders badge when the invite has no tier.
+Depending on how the sender made it, an invite gives your channel a plan tier for a set time or forever, the founders badge, or both.
 You do not need an account first: opening the link and reading what it gives costs nothing, and only the claim step uses the invite up.
 
 ## Look at the invite first
@@ -18,7 +18,7 @@ When the code works, the page says what it gives your channel:
 | --- | --- |
 | "This invite gives your channel Pro for 3 months." | A tier for a number of months. The tier name and the count come from the invite. |
 | "This invite gives your channel Pro forever." | A tier with no end date. |
-| "This invite gives your channel the founders badge." | The founders badge, with no tier. |
+| "This invite gives your channel the founders badge." | The page shows this line when the invite names no tier. A tier line does not mention the badge, even when the invite also gives it. |
 
 ## Claim it when you are signed out
 
@@ -54,10 +54,9 @@ If redeeming fails, a red notice under the button gives the reason, and the butt
 | "You have no channel set up here yet. Open the dashboard to set one up, then open this link again." | You are signed in, but you have no channel of your own on this bot. | Choose **Open the dashboard**, set up your channel, then open the invite link again. |
 | "Loading your channel…" | You are signed in and the page is reading your channels. | Wait a moment. |
 
-An invite that is already used shows the "does not work" state.
-The page can no longer read it once it is used, so it cannot tell you what it gave.
-For that reason the page notes the gift in your browser tab before it sends you to Twitch, and the message after sign-in reads from that note.
-
+An invite that is fully used shows the "does not work" state.
+An invite that allows more than one use still reads as "You are invited" while it has uses left.
+The page can no longer read a fully used invite, so it cannot tell you what it gave.
 ## Redeem a code by typing it
 
 You can also redeem a code that someone gave you as text.
