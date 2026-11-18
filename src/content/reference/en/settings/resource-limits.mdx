@@ -12,6 +12,7 @@ The settings sidebar is described on the [dashboard tour](/reference/getting-sta
 ## Who can use this page
 
 Only the broadcaster may open the page.
+A moderator who is refused cannot read the limits here and asks the broadcaster to read the channel's displayed limit.
 
 ## What the page shows
 
@@ -65,7 +66,7 @@ Storage shows as a file size, and script time as a length of time.
 | Under 80% | A muted bar. |
 | 80% or more | A darker bar. |
 | At or over the limit | A red bar and red figures. |
-| No limit | The amount and "no limit", with no bar. |
+| No limit | The amount followed by "No limit", for example "3 · No limit", with no bar. |
 | Not included | The resource is excluded, rather than a positive allowance you have used up. |
 
 A **Per message** row has no bar.
@@ -89,7 +90,7 @@ On a bot you host yourself, those defaults have no limit.
 
 The installation's operator can apply a channel-specific override, including an override to a safety limit.
 That override takes precedence while it is active, so the amount shown and enforced for your channel can differ from the defaults above.
-Use the channel's displayed limit when checking a refusal; changing plans does not remove an operator override.
+The broadcaster can read the channel's displayed limit when checking a refusal for you; changing plans does not remove an operator override.
 
 ## Usage this period
 
@@ -112,12 +113,23 @@ Nothing is made, and the page where you saved shows the reason.
 | Add a response variation past the limit | "Your plan allows up to 100 response variations per command. Upgrade your tier or remove one first." |
 | Add a message variation to a timer past the limit | "Your plan allows up to 100 message variations per timer. Upgrade your tier or remove one first." |
 | Use text-to-speech after the monthly allowance is spent | "This channel has used its TTS characters for this month." |
+| Use text-to-speech with one message past the per-message cap | "That message is too long to read out (N/cap characters)." The message length and the cap replace N and cap. |
+| Upload a sound clip when the channel has 100 clips | "Channel has reached the 100 clip limit." |
 | Upload a sound clip past the storage limit | "This upload would use … MB of your … MB sound clip storage limit." |
 | Upload a channel asset past the storage limit | "This upload would use … MB of your … MB channel asset storage limit." |
 
 The command and timer reasons say "your plan", but their limits are the abuse protection limits.
 A different plan does not raise them.
 The limit of 100 variations per command or per timer applies too, but it does not show on this page.
+The 100 clip count for sound clips is also fixed and has no meter on this page.
+Deleting a sound clip makes room under it.
+
+### A missing permission is not a limit
+
+A limit refusal names a count, a plan or a storage size, as in the table above.
+A missing permission reads differently: `'<action>' needs the <role> role in this channel; you hold <role>.`
+That refusal has the code FORBIDDEN_ACTION, and no plan or deletion changes it.
+If a moderator sees it, the channel has set a higher role for that action, so the broadcaster must change who may do it.
 
 A command or a timer that already exists keeps working.
 To make room, delete a command, a timer or a file.
@@ -127,6 +139,8 @@ Deleting an upload does not restore a monthly allowance already spent.
 The monthly TTS total counts accepted text over the period, separately from the maximum length of one line.
 Text-to-speech with your own provider key does not count toward the monthly total.
 If scripts are excluded, the page shows **Not included** rather than a running-time allowance you can use.
+A script write on such a plan is refused with "Code scripts need the Base plan."
+Changing to a plan that includes scripts is the remedy.
 
 Some features have their own switch on [Features](/reference/settings/features).
 
