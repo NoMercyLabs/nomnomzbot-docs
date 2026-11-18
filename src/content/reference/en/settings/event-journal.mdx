@@ -20,13 +20,14 @@ It cannot recover an event the bot never recorded.
 
 Viewer profiles, analytics and the event log are built from the journal.
 When the journal gets new events from a file, the bot moves these pages forward by itself within a short time.
-After a large load, run **Rebuild pages** to build the pages again from a clean state.
+Run **Rebuild pages** only to link event-log rows to viewers after an import, or to build the pages again from a clean state.
 
 ## Who can use this page
 
-Only the **Broadcaster** may open the page and use its buttons.
-No lower role can be given these actions.
-**Export journal**, **Import journal** and **Import old history** cannot be given to one person either, on the **Per person** tab.
+Only the **Broadcaster** can open this page.
+Opening it needs the **Export journal** action, and that action cannot be given to anyone else.
+A moderator cannot open **What happened**, even with a grant to one person on the **Per person** tab.
+The same is true for **Import journal** and **Import old history**.
 The roles and the per-person grants are explained on [Permissions](/reference/settings/permissions).
 The way around the dashboard is on the [Dashboard tour](/reference/getting-started/dashboard-tour).
 
@@ -56,7 +57,7 @@ Each line shows how long ago the event happened, such as "5 minutes ago".
 | **Event** | Shows one kind of event, such as **New follower** or **Incoming raid**. | **All events** |
 | **Source** | Shows events from one place. | **Everywhere** |
 | **From date** | Shows events from this day on. | Empty |
-| **To date** | Shows events up to this day. | Empty |
+| **To date** | Shows events before this day starts, so events on this day itself are left out. | Empty |
 | **Show bot activity** | Shows the bot's own upkeep events too. | Off |
 
 **Source** has these choices: **Twitch**, **Twitch chat**, **The bot**, **A webhook**, **A linked bot** and **An import**.
@@ -99,8 +100,8 @@ An event that is already in the journal is skipped, so you can load the same fil
 If one line in the file fails, nothing from the file is added.
 
 The new events reach the pages by themselves within a short time.
-After a large load, choose **Rebuild pages** (see the next section).
-It builds the pages again from a clean state and links event-log rows to viewers.
+Imported history shows in profiles and analytics without a rebuild.
+Choose **Rebuild pages** (see the next section) only to link event-log rows to viewers.
 
 ## Use the pages built from the journal
 
@@ -108,14 +109,20 @@ The **Pages built from the journal** card has two buttons.
 
 | Button | What it does |
 | --- | --- |
-| **Replay imported events** | Advances the import replay checkpoint. It does not re-send chat, play audio or repeat outside actions. |
+| **Replay imported events** | Marks the imported events as processed. It does not re-send chat, play audio or repeat outside actions. |
 | **Rebuild pages** | Clears the pages built from the journal and builds them again from the first event. |
 
-Use **Rebuild pages** when your aim is to make imported history appear in profiles and analytics.
-The separate **Replay imported events** button is silent in the current implementation, despite dashboard help that describes firing triggers and replies.
-Its count reports checkpoint progress; it does not mean old alerts or commands ran again.
+Imported history reaches profiles and analytics without **Rebuild pages**.
+Choose **Rebuild pages** to link event-log rows to viewers, or to build every page again from a clean state.
+Most channels never need **Replay imported events**.
+It changes nothing you can see in the pages, and it never runs old alerts or commands again.
+It is safe to choose twice: when nothing new was imported, it does nothing.
 
 ### Rebuild the pages
+
+Do not run it during a stream.
+Until the rebuild ends, viewer profiles and analytics show partial numbers.
+Point balances, lifetime totals, watch streaks and reward redemptions are cleared too, so balances read 0 until the rebuild ends.
 
 1. Choose **Rebuild pages**.
    A dialog asks "Rebuild the pages built from the journal?"
@@ -124,7 +131,6 @@ Its count reports checkpoint progress; it does not mean old alerts or commands r
 
 The journal itself stays as it is.
 Only the pages built from it are cleared and filled again.
-Viewer profiles and analytics show partial numbers until the rebuild ends.
 
 ## Copy history from the old bot
 
@@ -143,9 +149,11 @@ Run **Rebuild pages** afterward, so the pages are built again cleanly and event-
 ::Troubleshooting
 
 **Import old history shows an error in red.**
-The bot could not find the old bot's history file.
+The text says what went wrong.
+A common cause is that the bot could not find the old bot's history file.
 Copy the error text and send it to the person who runs the bot for you.
-They can put the file where the bot looks for it, then you choose **Import old history** again.
+If the file is missing, they can put it where the bot looks for it.
+Then you choose **Import old history** again.
 
 ::
 
