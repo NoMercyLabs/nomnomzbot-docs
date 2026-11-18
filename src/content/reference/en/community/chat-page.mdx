@@ -35,6 +35,9 @@ The chat of a Twitch channel that does not use the bot opens from the viewer pag
    The line goes to chat and the box clears.
 
 The message goes out on your own account, not as the bot.
+It always goes to the Twitch chat of the channel you have selected.
+The send box has no platform picker, so a line from another platform in a mixed feed is never sent back to that platform.
+Check the channel you have selected before you send.
 The bot's replies show in the feed as chat lines, in the channel's one bot voice.
 
 For example, typing a welcome here sends it as you.
@@ -83,6 +86,8 @@ Folded sections and skin tones are also kept in this browser.
    "Replying to" and the name show above the send box.
    A **Reply thread** popup shows the stored conversation above it.
 3. Type and send your answer.
+   The reply goes to the Twitch chat of the selected channel, the same as any message from the send box.
+   Replying to a line from another platform does not send the reply to that platform.
 
 Typing closes the thread popup while keeping your reply addressed to that person.
 **Cancel reply** removes the reply target.
@@ -151,9 +156,6 @@ The full profile is explained on [People](/reference/community/people).
 
 To end the focus, choose **Clear focus on** and the name, click one of their lines again, press Escape, or close the panel.
 
-The panel also has **In other channels you moderate**.
-It says the bot does not report what this person said in your other channels yet.
-
 ### Time out or ban from the Viewer panel
 
 1. Choose **Timeout** at the bottom of the panel and pick **1 min**, **10 min** or **1 hour**.
@@ -168,7 +170,7 @@ The **Undo** and **Unban** buttons are here only; a timeout or ban from the line
 ## Search the history
 
 1. Choose **Search chat**, or press `/`, and type at least two characters.
-   The feed becomes **Search results**, for example "4 messages match "hello"".
+   The feed becomes **Search results**, for example `4 messages match "hello"`.
 2. Choose **Search further back** for older matches.
    At the end, the page shows "Searched back to the first message."
 3. Clear the search field.
@@ -260,7 +262,7 @@ By default a moderator and up may see and change them.
 A switch saves at once.
 A number saves when you leave the box.
 A number out of range shows its range, for example "Enter 3 to 120 seconds.", and is not saved.
-If a save is refused, the panel shows the reason, or "The chat mode did not change. Try again.", and the number goes back to its saved value.
+If a save is refused, a pop-up message shows the reason, or "The chat mode did not change. Try again.", and the number goes back to its saved value.
 A note explains that shield mode holds new accounts and turns on followers-only in one press.
 
 | Tool | What it does |
@@ -294,7 +296,8 @@ When it is missing, the panel shows **Grant permission again**.
 1. Choose **Grant permission again**.
    The panel shows "Enter this code on Twitch:" and a code.
 2. Enter the code on Twitch.
-   The panel shows "Permission granted. Reload your identity to continue."
+   The panel updates by itself and shows "Permissions granted. Twitch now lets the bot use them."
+   You do not need to reload anything.
 
 </details>
 
