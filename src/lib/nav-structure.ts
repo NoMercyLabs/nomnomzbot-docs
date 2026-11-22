@@ -48,6 +48,7 @@ export const navStructure: Record<string, NavGroupDef[]> = {
         'commands/built-in-commands',
         'commands/cooldowns-and-permissions',
         'commands/pipelines',
+        'commands/set-stream-info',
         'commands/pick-lists',
         'commands/quotes',
       ],
