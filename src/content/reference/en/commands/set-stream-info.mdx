@@ -17,7 +17,7 @@ A step with all three fields empty fails, so fill in at least one.
 The step works on the channel that owns the pipeline, with that channel's own connection to Twitch.
 If the connection lacks the permission to change the stream, the run fails and says so; see [Troubleshooting](#troubleshooting).
 
-The permission level of the command that starts the pipeline decides who can run the step.
+The **Who can use it** setting of the command that starts the pipeline decides who can run the step.
 Set that command to moderators or to the broadcaster, so a viewer cannot rename your stream.
 [Cooldowns and permissions](/reference/commands/cooldowns-and-permissions) shows how.
 
@@ -36,7 +36,7 @@ It leaves the category and the tags alone.
 5. Choose **Save** above the steps.
 6. Open **Commands**, make a new command named `title`, set **What it does** to **Runs a pipeline**, pick your pipeline in **Pipeline**, and choose **Create command**.
    [Pipelines](/reference/commands/pipelines#connect-it-to-a-command) covers this part in full.
-7. In the editor of the new command, set the permission level to moderators or the broadcaster.
+7. In the editor of the new command, set **Who can use it** to moderators or the broadcaster.
 
 Type `!title` followed by a new title in chat.
 The stream title changes on the platform.
