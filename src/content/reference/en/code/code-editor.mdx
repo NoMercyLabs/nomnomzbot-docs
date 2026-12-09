@@ -37,6 +37,9 @@ Which windows you get depends on what you are editing.
 | **Widget preview** | Ctrl+Shift+D | The overlay as it draws, with the fire bar. | Overlays |
 
 Ctrl+P opens a file by name, F1 opens the command palette and Ctrl+S saves.
+Alt+Z switches **Word wrap** on and off.
+While an event tab is open, Ctrl+Enter fires its event.
+The tool window keys also work with the cursor in the code, because the editor does not use any of them itself.
 When the SDK types do not load, the editor says "SDK types could not load. Type checking is off until you reopen this file."
 Close the file and open it again to try once more.
 
@@ -94,7 +97,7 @@ Closing the editor with unsaved edits asks you first, with **Keep editing** and 
 
 The editor holds your files to strict rules and shows a warning for each place that breaks one.
 A warning never stops a save.
-When the editor can fix a warning, the quick-fix menu on that place offers **Fix this** with the name of the rule, and **Fix the whole file**.
+When the editor can fix a warning, the quick-fix menu on that place offers **Fix this:** followed by the name of the rule, and **Fix the whole file**.
 **Problems** also offers a button with the count, for example "Fix 3 warnings", that fixes every such warning at once.
 Open **Problems** to see every warning and error.
 Strict rules is a switch in the editor settings and is on by default.
