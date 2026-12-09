@@ -31,7 +31,7 @@ Which one answers is on [Built-in commands](/reference/commands/built-in-command
    The page opens on the **Channel commands** tab.
 2. Choose **New command** at the top of the page.
 3. Type `schedule` in **Name**.
-4. Leave **What it does** at **Sends a reply**, and write your times in **Reply**.
+4. Leave **Reaction** on **Text**, and write your times in **Reply**.
    For example: `I stream on Tuesdays and Thursdays at 19:00 Amsterdam time.`
 5. Choose **Create command**.
    The new command opens in the editor, already switched on.
@@ -43,14 +43,14 @@ If the bot refuses the name, the dialog stays open and tells you why.
 
 ### Other kinds of reply
 
-The choice you leave at **Sends a reply** in the **New command** dialog is called **Reaction** in the editor, and there its options have shorter names.
+**Reaction** is the same choice in the **New command** dialog and in the editor.
 
-| **What it does** (dialog) | **Reaction** (editor) | What you fill in |
-| --- | --- | --- |
-| **Sends a reply** | **Text** | **Reply**: one reply, up to 500 characters. |
-| **Sends a random reply** | **Random reply** | **Reply 1**, **Reply 2** and so on. Choose **Add a reply** for each new one. In the editor, the **Random replies** field counts them, and **Edit replies** opens the list. The bot picks one reply each time. |
-| **Runs a pipeline** | **Pipeline** | **Pipeline**: the [pipeline](/reference/commands/pipelines) to run. It sends its own messages. |
-| **Runs a code script** | **Code script** | **Script**: a script from the **Scripts** page. |
+| **Reaction** | What you fill in |
+| --- | --- |
+| **Text** | **Reply**: one reply, up to 500 characters. |
+| **Random reply** | **Reply 1**, **Reply 2** and so on. Choose **Add a reply** for each new one. In the editor, the **Random replies** field counts them, and **Edit replies** opens the list. The bot picks one reply each time. |
+| **Actions** | **Pipeline**: the [pipeline](/reference/commands/pipelines) to run. It sends its own messages. |
+| **Code script** | **Script**: a script from the **Scripts** page. |
 
 A reply can also hold helpers.
 Put `{stream.game}` in a reply, and the bot swaps in your current category each time the command runs.

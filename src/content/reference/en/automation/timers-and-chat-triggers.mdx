@@ -31,7 +31,7 @@ See [What a VIP sees](#what-a-vip-sees).
 ## Make a timer
 
 For a first timer, make a reminder that rotates through two useful messages.
-Use a name such as `Break reminder`, keep **Reaction** on **Simple reply**, and enter one message on each line:
+Use a name such as `Break reminder`, keep **Reaction** on **Text**, and enter one message on each line:
 
 ```text
 Take a moment to stretch and get some water.
@@ -48,7 +48,8 @@ Its first post comes one **Minutes between posts** after you go live.
 2. Choose **New timer**.
    The **New timer** dialog opens.
 3. Type a **Name**, for example `Break reminder`.
-4. Under **Reaction**, choose **Simple reply** or **Pipeline** (see the table below).
+4. Under **Reaction**, choose **Text** or **Actions** (see the table below).
+   **Random reply** and **Code script** are there too, as on [Create a command](/reference/commands/create-a-command#other-kinds-of-reply).
 5. For a simple reply, type your lines in **Messages**, one on each line.
 6. Under **Send the reply to**, keep **Twitch chat** or choose another place.
 7. Set **Minutes between posts**.
@@ -58,8 +59,8 @@ Its first post comes one **Minutes between posts** after you go live.
 
 | **Reaction** | The field to fill in |
 | --- | --- |
-| **Simple reply** | **Messages**: one line per message. Blank lines are dropped. |
-| **Pipeline** | **Pipeline**: a command, a [pipeline](/reference/commands/pipelines) or an action for the timer to run. |
+| **Text** | **Messages**: one line per message. Blank lines are dropped. |
+| **Actions** | **Pipeline**: a command, a [pipeline](/reference/commands/pipelines) or an action for the timer to run. |
 
 A message can hold template helpers, such as `{channel}`.
 They are explained on [Variables and templates](/reference/commands/variables-and-templates).
@@ -72,8 +73,8 @@ The dialog stops with a reason in red when a field is wrong:
 | Problem | What the dialog shows |
 | --- | --- |
 | No name | "Give the timer a name." |
-| **Simple reply** with no message | "Write at least one message." |
-| **Pipeline** with nothing picked | "Pick the command, action or pipeline the timer runs." |
+| **Text** with no message | "Write at least one message." |
+| **Actions** with nothing picked | "Pick the command, action or pipeline the timer runs." |
 | Minutes outside the limits | "Use a whole number from 1 to 1440 minutes." |
 
 ## When a timer posts
@@ -105,7 +106,7 @@ The bot posts only in a channel it is connected to.
 
 A timer with several messages posts them in turn, one per post.
 After the last message, it starts again at the first.
-A timer set to **Pipeline** runs its command, pipeline or action each time instead of posting a line.
+A timer set to **Actions** runs its command, pipeline or action each time instead of posting a line.
 The run gets `{timer.name}`, and `{timer.message}` when the timer has lines.
 A run that is skipped or fails still counts as a post, so the timer waits a full **Minutes between posts** before it tries again.
 
@@ -230,7 +231,7 @@ The list shows each trigger's words and its match choice.
 | **Words to watch for** | The words the bot looks for. |
 | **How chat must match** | See [How chat must match](#how-chat-must-match). |
 | **Match capital letters** | Makes `Hello` and `hello` different. |
-| **Reaction** | **Simple reply** sends the **Reply**, up to 500 characters. **Pipeline** runs a command, a pipeline or an action instead. |
+| **Reaction** | **Text** sends the **Reply**, up to 500 characters. **Actions** runs a command, a pipeline or an action instead. |
 | **Send the reply to** | Where a simple reply appears; the default is **Twitch chat**. |
 | **Seconds between replies** | The wait before the trigger answers again. |
 | **Who can set it off** | The lowest role that may fire it. |

@@ -24,14 +24,14 @@ The first reward you can change is therefore a copy:
 2. Choose **Edit** on its row, then choose **Duplicate**.
    The copy belongs to the bot, and it starts switched off.
 3. Choose **Edit** on the copy.
-   For a simple first reaction, select **Simple reply**, enter `Thanks for redeeming this reward!` in **Chat reply**, and leave **Send the reply to** on **Twitch chat**.
+   For a simple first reaction, select **Text**, enter `Thanks for redeeming this reward!` in **Chat reply**, and leave **Send the reply to** on **Twitch chat**.
 4. Choose **Save**, switch the copy on, then redeem it from Twitch chat to check that the bot posts the reply.
 
 To make more rewards, use **Duplicate** on any reward, change the copy's name and settings, then switch it on when it is ready.
 A **Not on Twitch** badge means viewers cannot redeem that reward yet.
 
 For a reward that reads the viewer's own message, enable **Viewer must type a message**, then switch the reward on in **Rewards that speak** on [Text to speech](/reference/audio/text-to-speech).
-For a sound or a series of actions, choose **Pipeline** and pick a saved [pipeline](/reference/commands/pipelines), a command or an action.
+For a sound or a series of actions, choose **Actions** and pick a saved [pipeline](/reference/commands/pipelines), a command or an action.
 You can also choose **Create a new pipeline** to make an empty one named after the reward, then **Open in the pipeline editor** to build it.
 These approaches make the redemption the trigger; you do not need a separate chat command.
 
@@ -71,7 +71,7 @@ The dashboard uses "redeem" for spending Twitch points on a reward.
 | **Only lands in the queue** | See the text under this table. |
 
 **Only lands in the queue** shows for every reward that has no saved pipeline and no reply text.
-A command or an action picked under **Pipeline** is not a saved pipeline, so such a reward shows this line too.
+A command or an action picked under **Actions** is not a saved pipeline, so such a reward shows this line too.
 
 With a command or an action picked, the bot runs it.
 With nothing picked, the bot sends the channel's **Reward redeemed** line from [Event responses](/reference/automation/event-responses), until you save the reward once in the **Edit** dialog.
@@ -113,8 +113,8 @@ The **Reaction** group in the dialog has two choices.
 
 | Choice | What you fill in |
 | --- | --- |
-| **Simple reply** | **Chat reply**: "What the bot says in chat when someone redeems it." Up to 500 characters. **Send the reply to** chooses **Twitch chat**, **Chat overlay**, **Both** or **Nowhere**. |
-| **Pipeline** | **Pipeline**: the thing to run, which is a saved pipeline, a command or an action. Until you pick one, the dialog shows "This answers nothing until you pick a pipeline. The pipeline has its own reply step." |
+| **Text** | **Chat reply**: "What the bot says in chat when someone redeems it." Up to 500 characters. **Send the reply to** chooses **Twitch chat**, **Chat overlay**, **Both** or **Nowhere**. |
+| **Actions** | **Pipeline**: the thing to run, which is a saved pipeline, a command or an action. Until you pick one, the dialog shows "This answers nothing until you pick a pipeline. The pipeline has its own reply step." |
 
 The **Reaction** setting chooses either the simple reply or the selected command, pipeline or action.
 When you save, the unused reaction is cleared.
@@ -214,7 +214,7 @@ If some fail, they stay in the list, and the list reloads so you can see which o
 Check these, in order:
 
 1. The switch on the reward's row. A reward that is off runs nothing.
-2. The **Reaction** in the **Edit** dialog. A **Pipeline** with nothing picked answers nothing. A saved empty **Chat reply** sends nothing: type a reply and choose **Save**.
+2. The **Reaction** in the **Edit** dialog. An **Actions** reaction with nothing picked answers nothing. A saved empty **Chat reply** sends nothing: type a reply and choose **Save**.
 3. **Send the reply to**. **Chat overlay** and **Nowhere** send nothing to Twitch chat.
 
 ::
