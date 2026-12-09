@@ -134,6 +134,25 @@ The page title also carries one dot for the whole page.
 It shows the worst problem it finds: the link, the bridge, or an overlay that is not loaded or failed.
 When all is well, it reads **Everything is loaded**.
 
+## Add the overlays in one step
+
+**Add overlays to OBS** at the top of the page puts the supplied overlays into OBS scenes without copying an address.
+You need the right to control OBS, and a bridge page has to be open in OBS first.
+Until one is, the button is grayed out and the page says "Open the bot's bridge page in OBS first."
+
+1. Choose **Add overlays to OBS**.
+   The dialog asks you to tick the overlays you want and to choose the scene and the source name for each one.
+2. Pick a **Scene** at the top.
+   It sets the scene of every overlay, and **Scene for this overlay** changes it for one row.
+3. Change a **Source name** if you do not want the default.
+   An overlay that is not in OBS yet starts ticked, and one that is already loaded starts unticked.
+4. Choose **Add to OBS**.
+   The dialog lists each overlay as **Added**, **Updated** or **Failed**, and **Done** closes it.
+
+When a source lands in a scene that is not on stream, the dialog warns "Added, but its scene is not live right now. Switch to that scene to show it on stream." and **Send to stream** puts it on air.
+One overlay can also be added from its own setup dialog, as [Set up overlays](/reference/overlays/set-up-overlays#add-an-overlay-to-a-scene) explains.
+When you delete an overlay in the dashboard, the bot removes its browser sources from OBS while the link is on.
+
 ## Go live and record
 
 The **Outputs** panel on the **Live** tab has one row per output, with its state and how long it has run.

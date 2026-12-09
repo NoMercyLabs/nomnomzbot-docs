@@ -30,7 +30,7 @@ A script that makes a bot call is then denied.
 3. Save the pipeline.
 
 The step is the only way a pipeline runs a script.
-A chat command can also run a script directly, when its **What it does** is **Runs a code script**.
+A chat command can also run a script directly, when its **Reaction** is **Code script**.
 When a command runs the script directly, nothing from `bot.send` reaches chat.
 Use `nnz.api.chat.send` or `nnz.api.chat.reply` to post.
 If the run does not end cleanly, the bot tells the viewer in chat: "Sorry, that command hit a snag and didn't finish."

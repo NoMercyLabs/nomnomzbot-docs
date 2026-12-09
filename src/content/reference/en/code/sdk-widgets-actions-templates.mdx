@@ -32,6 +32,10 @@ Each call that registers a handler gives back `NomNomz`, so calls chain.
 | `NomNomz.onAny(handler)` | Calls `handler(eventType, data, meta)` for every event. |
 | `NomNomz.onSettings(handler)` | Calls `handler(settings)` at once, then again on every change in the dashboard. |
 | `NomNomz.settings` | The widget's settings now. |
+| `NomNomz.defineSettings(form)` | Declares the settings form and gives back the live values. [Settings in code](/reference/code/widget-settings) lists the field types. |
+| `NomNomz.defineCanvas({ width, height })` | Sets the size of the widget in pixels. |
+| `NomNomz.font(family)` | Loads a font from Bunny Fonts and gives back the `font-family` value. |
+| `NomNomz.asset(path)` | The link of an image or sound in the widget's own files. |
 | `NomNomz.widget.id` | The id of this widget. |
 | `NomNomz.widget.name` | The name of this widget. |
 | `NomNomz.reportError(message)` | Logs the message and reports it to the bot as a widget error. |
@@ -52,6 +56,17 @@ The widget gets only the events it registered with `on`.
 The action, data, template, Spotify-token and player-report methods return promises.
 Use `await` inside an asynchronous handler, and catch rejected promises so the widget can show a useful error.
 The event-registration methods and settings reads are synchronous.
+
+### Fonts and canvas size
+
+`NomNomz.font('Open Sans')` loads that font from Bunny Fonts and gives back the `font-family` value for your style.
+Any font Bunny Fonts has works by its name.
+A font file in the widget's own files needs no call: a file named `Bangers.woff2` is the font family `'Bangers'`.
+Add such a file with **Add files from your computer** in the [code editor](/reference/code/code-editor#work-with-files).
+
+`NomNomz.defineCanvas({ width: 800, height: 300 })` sets the size of the widget in pixels.
+The browser source in OBS and the editor's preview get that size when you save.
+Write numbers in the call, not variables, because the editor reads it without running the code.
 
 ### Live events and replays
 

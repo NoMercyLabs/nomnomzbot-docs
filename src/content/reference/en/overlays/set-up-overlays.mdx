@@ -7,9 +7,8 @@ An overlay puts part of the bot on your stream: an alert, a chat display, a capt
 It is a web page that OBS keeps open as a **Browser** source, so viewers can see or hear its output.
 You configure the bot in the dashboard and display that output in OBS; keeping the dashboard open by itself does not put anything on stream.
 
-There are two places to look.
-The **OBS** page has **Required overlays** for the bot's supplied alerts and players.
-The **Overlays** page holds your other overlays and their settings, health and code.
+The **Overlays** page lists every overlay of the channel, the supplied ones too, with their settings, health and code.
+The **OBS** page has **Required overlays**, the same supplied alerts and players as a short checklist for getting them into OBS.
 
 ## Who can use this page
 
@@ -21,18 +20,21 @@ A VIP can then copy an overlay's address, which carries its secret token, as [Le
 
 ## Create an overlay
 
-**New overlay** starts a custom overlay that you or someone helping you writes in code.
-For an existing overlay, changing its **Settings** is the simpler way to adjust its appearance.
+Most overlays start from the catalog, where ready-made overlays wait to be added and adjusted.
+**New overlay** also starts a blank one that you or someone helping you writes in code.
 The code path is optional; [Widgets, actions and templates](/reference/code/sdk-widgets-actions-templates) covers the programming tools.
 
 1. Open **Overlays** in the sidebar and choose **New overlay**.
    The **New overlay** dialog opens.
-2. Type a name in **Name**, for example `My alerts`.
-3. Choose a **Code language** (see the table below), or keep the default, **Vue**.
+2. To use a ready-made overlay, choose **Choose from the catalog**, search with **Search overlays**, pick one and choose **Add overlay**.
+   An overlay marked **Made by the community** comes from another author.
+   **Back** returns to the first view.
+3. To start blank, type a name in **Name**, for example `My alerts`, and choose a **Code language** (see the table below), or keep the default, **Vue**.
    You cannot change the code language after you create the overlay.
 4. Choose **Create overlay**.
    The dialog closes and the new overlay opens beside the list, switched on.
 
+When the catalog does not load, the dialog says "The ready-made overlays could not load. You can still start a blank one."
 The new overlay has its browser source address at once.
 **Copy browser source address** and **Connect** work right after **Create overlay**, before any **Save & Compile**.
 
@@ -50,7 +52,7 @@ What an overlay can react to is explained on [Widgets and alerts](/reference/ove
 
 ## Find an overlay
 
-The list shows the channel's overlays, except the overlays the bot needs, which are on the OBS page.
+The list shows every overlay of the channel, including the required ones the **OBS** page also lists.
 The tabs above it filter the list, and each tab shows its count.
 
 | Tab | What it shows |
@@ -58,7 +60,7 @@ The tabs above it filter the list, and each tab shows its count.
 | **All** | Every overlay of your channel. |
 | **On** | Overlays that are switched on. |
 | **Off** | Overlays that are switched off. |
-| **Has a problem** | Overlays whose last run failed. |
+| **Failed** | Overlays whose last run failed. |
 
 **Search overlays** filters the list by name.
 Choose an overlay in the list to open it beside the list.
@@ -73,6 +75,15 @@ It opens the OBS setup dialog for that overlay, with **Copy address**.
 An overlay you made yourself shows no size and no OBS boxes in that dialog.
 Give its browser source 1920 x 1080, tick **Control audio via OBS** only when it plays sound, and leave **Shutdown source when not visible** off, as [OBS browser source](/reference/overlays/obs-browser-source) explains.
 The button is disabled when the overlay has no address.
+
+### Add an overlay to a scene
+
+While the [OBS link](/reference/integrations/obs) is on and you may control OBS, the dialog also asks for a **Scene** and a **Source name**.
+**Scene** starts on the scene that is on air.
+**Source name** starts as the name of the overlay.
+Choose **Add to scene**, and the bot makes the browser source in that scene at the overlay's own size.
+When the source is not on stream yet, the dialog warns you, for example "Added, but its scene is not live right now.", and **Send to stream** puts it on air.
+To add all the supplied overlays at once, use **Add overlays to OBS** on the **OBS** page, as [OBS](/reference/integrations/obs#add-the-overlays-in-one-step) explains.
 
 ## What an open overlay shows
 
@@ -128,6 +139,18 @@ Every browser source that has the overlay open gets the new settings at once.
 
 When the save fails, your changes stay in the panel, so you can try again.
 A value that differs from its default has a reset button.
+The form comes from the overlay's own code, as [Settings in code](/reference/code/widget-settings) explains.
+
+An overlay that draws has a **Layout** group.
+**Position on screen** is one of nine anchors, from **Top left** to **Bottom right**, and says which edge or corner of the browser source the overlay sticks to.
+**Distance from the edge (px)** is the gap to that edge, 4 by default.
+**Top margin (px)**, **Right margin (px)**, **Bottom margin (px)** and **Left margin (px)** each replace that distance on one side, and an empty box keeps the distance from the edge.
+**Size (%)** makes the whole overlay smaller or bigger, from 50 to 200, with 100 as the normal size.
+
+An overlay you edited keeps its own code when the system version changes.
+It then shows "A newer system version exists. Your edited code keeps the old one." with **Update to system version**.
+The dialog says the system code replaces your edited code, your settings stay, and your edited code stays in the version history so you can go back.
+Choose **Update overlay** to take it.
 
 ### Change the code
 
@@ -137,7 +160,7 @@ A value that differs from its default has a reset button.
    The bot turns the code into the version the overlay runs.
    The editor shows "Saved and compiled. The overlay now runs this version."
 
-The code SDK is described in the separate [Code and SDK section](/reference/code/sdk-widgets-actions-templates).
+[The code editor](/reference/code/code-editor) describes the editor itself, and the code SDK is described in the separate [Code and SDK section](/reference/code/sdk-widgets-actions-templates).
 
 ### Switch an overlay on or off
 
@@ -174,10 +197,10 @@ Choose **Copy address**, paste it into an OBS **Browser** source and follow the 
 
 The stage source is a transparent full-screen layer for one-off effects that a command or pipeline triggers, such as text running across the screen, confetti, a shake or a flash.
 It draws nothing while idle.
-The raid recap is not in this list: once your channel installs it, it has its own address on the **Overlays** page.
+**Raid recap** shows the stream recap as the closing scene of a raid.
 The **OBS control** row is the bridge page the bot needs when OBS runs on another computer.
 
-These supplied sources are separate from the custom list on **Overlays**.
+The supplied sources are overlays like your own: each one is also in the list on **Overlays**, with its settings, health and **Test**.
 You do not need to make a new blank overlay or edit code to connect them.
 
 ## Delete an overlay
@@ -188,18 +211,24 @@ You do not need to make a new blank overlay or edit code to connect them.
    The overlay leaves the list.
 
 The overlay stops working in every browser source that uses it.
+While the [OBS link](/reference/integrations/obs) is on, the bot also removes the browser sources of that overlay from OBS.
 This cannot be undone.
 
-## Set the audio levels
+## Set the audio levels and the theme color
 
-**Audio levels** at the top of the page opens **Music vs Bot audio levels**.
-It sets how loud the music plays against the bot voice and sounds on your overlays.
+**Audio and theme color** at the top of the page opens a side panel with two parts.
+The first part, **Music vs Bot audio levels**, sets how loud the music plays against the bot voice and sounds on your overlays.
 The levels are the same for every overlay and on every streaming PC.
-**Audio levels** follows the Sounds permission instead of the widget one: you need to read sounds to see it, and to change sounds to move its sliders.
+The button follows the Sounds permission instead of the widget one: you need to read sounds to see it, and to change sounds to move its sliders.
+
+The second part, **Theme color**, is one color for every overlay.
+Set it with **Theme color for all overlays**.
+A color you set on a single overlay still wins, and without one each overlay uses the color of its own theme.
+**Reset to the theme's own color** clears it.
 
 | Setting | What it sets |
 | --- | --- |
-| **Master volume** | The loudness of your sound clips and text-to-speech. It does not change the music. |
+| **Master volume** | The loudness of everything your overlays play. |
 | **Voice volume** | The loudness of the text-to-speech voice. |
 | **Music duck percent** | How loud the music stays while the voice speaks. 100 means no ducking. |
 

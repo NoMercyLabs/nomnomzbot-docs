@@ -1,0 +1,131 @@
+---
+title: The code editor
+description: Open the code editor, find its tool windows, preview a widget, keep drafts, fix warnings with one click and set the editor up the way you like.
+---
+
+**Edit code** on an overlay or on a script opens the same editor.
+It runs in your browser, with the files of the project, type information from the bot's SDK and a save step that builds the code on the server.
+Only the first part of this page depends on what you open: an overlay gets a live preview, and a script gets a test run.
+
+## Open it
+
+On the **Overlays** page, open an overlay and choose **Edit code**.
+On the **Scripts** page, open a script and choose **Edit code**.
+Both buttons are for roles that may change overlays or author scripts, as [Set up overlays](/reference/overlays/set-up-overlays) and [Code scripts](/reference/code/scripts) explain.
+
+Choose **Save & Compile** to save.
+The bot builds the code first, and a save that fails to build changes nothing.
+A build that works becomes the next version, and the editor reports it.
+For an overlay it says "Saved and compiled. The overlay now runs this version."
+
+## The tool windows
+
+The stripe at the edge of the editor opens a tool window.
+A tool window opens beside the code or under it, and the stripe button hides it again.
+Which windows you get depends on what you are editing.
+
+| Tool window | Shortcut | What it holds | Where |
+| --- | --- | --- | --- |
+| **Explorer** | Ctrl+Shift+E | The files of the project. | Overlays and scripts |
+| **Search** | Ctrl+Shift+F | **Search in files**, with a **Match case** switch. | Overlays and scripts |
+| **Run & test** | Ctrl+Shift+D | **Run in sandbox**: runs what is in the editor now, with sample events, without publishing anything. | Scripts |
+| **Widget settings** | Ctrl+Shift+X | The settings form your code declares, beside the code. | Overlays |
+| **SDK reference** | Ctrl+Shift+U | **Search the SDK**, grouped as **Events**, **Actions**, **Bot calls**, **Settings**, **Template helpers** and **JavaScript**. **Insert in code** puts a call into the file. | Overlays and scripts |
+| **History** | Ctrl+Shift+H | Every saved version, newest first. | Projects that have saved versions |
+| **Problems** | Ctrl+Shift+M | Errors and warnings of every file. | Overlays and scripts |
+| **Console** | Ctrl+Shift+Y | What your code logs. **Clear** empties it. | Overlays and scripts that run in the editor |
+| **Widget preview** | Ctrl+Shift+D | The overlay as it draws, with the fire bar. | Overlays |
+
+Ctrl+P opens a file by name, F1 opens the command palette and Ctrl+S saves.
+When the SDK types do not load, the editor says "SDK types could not load. Type checking is off until you reopen this file."
+Close the file and open it again to try once more.
+
+## Work with files
+
+**Explorer** shows the files of the project.
+The entry file is where the build starts, and **Entry file** marks it.
+You can add a file with **New file** and a path such as `lib/helper.ts`, rename a file, or delete one.
+A delete shows "Deleted" with **Undo** beside it for a moment.
+Splitting code into several files of your own is fine, and every file imports the others with a relative path.
+
+An overlay can also take files from your computer.
+Choose **Add files from your computer**, or drag files onto the editor: "Drag files here to add them."
+Pictures (`png`, `jpg`, `gif`, `webp`, `svg`), sounds (`mp3`, `ogg`, `wav`) and fonts (`woff2`, `woff`, `ttf`, `otf`) open as a viewer instead of as text.
+When a file of the same name exists, the editor asks "Replace" before it overwrites it.
+A script cannot hold pictures, sounds or fonts: the editor says "You cannot add pictures, sounds and fonts here."
+
+A widget can import `vue`, VueUse (`@vueuse/core`), its own files and your [shared libraries](/reference/code/shared-libraries).
+A script can import its own files and shared libraries.
+Any other import is refused at the build.
+
+## Preview an overlay
+
+The **Widget preview** draws the overlay on a stage beside the code and reloads it as you type.
+**Refresh** starts it again.
+The **Background** of the stage is **Checkered**, **Dark**, **Light** or **Game scene**.
+**Widget size** is **OBS size**, **16:9 (1080p)**, **16:9 (720p)**, **9:16 (vertical)** or **Custom size**, and **Fit in the panel** or **Show at actual size** changes the zoom.
+
+Under the stage, the fire bar is labeled **Fire event:**.
+Each event the overlay listens to has a button, and a click sends a sample of that event to the preview only.
+**Edit** opens the data of the sample, and **Fire with this data** sends your version.
+**Reset to default** brings the original sample back.
+Nothing you fire reaches your stream.
+The one exception is a speech clip: the preview makes a real text-to-speech clip, so it can speak aloud.
+
+The settings you change in **Widget settings** show in the preview at once.
+A widget that listens to no event yet shows "This widget listens to no events yet."
+
+## Test a script
+
+**Run & test** runs the code in the editor, not the saved version, with a sample event and a role to run as.
+Pick the **Event**, change the values if you like, and choose **Run test**.
+The result lists the chat output, the variables that were set, the effects the script would have and the console.
+The sandbox note says it plainly: "Runs what is in the editor right now, with sample events. Nothing is published and your live channel is never touched."
+
+## Drafts
+
+The editor keeps your unsaved code in this browser while you work.
+Close the editor, or lose the page, and the next time you open the same project it asks "You have unsaved code from" a time, with **Restore** and **Discard**.
+When the saved code changed since, it warns "The saved code changed since. Restoring puts your unsaved code in its place."
+**Discard** drops the draft.
+Closing the editor with unsaved edits asks you first, with **Keep editing** and **Discard changes**.
+
+## Strict rules and one-click fixes
+
+The editor holds your files to strict rules and shows a warning for each place that breaks one.
+A warning never stops a save.
+When the editor can fix a warning, the quick-fix menu on that place offers **Fix this** with the name of the rule, and **Fix the whole file**.
+**Problems** also offers a button with the count, for example "Fix 3 warnings", that fixes every such warning at once.
+Open **Problems** to see every warning and error.
+Strict rules is a switch in the editor settings and is on by default.
+
+## History
+
+**History** lists every saved version of the project, newest first, with the current one marked.
+**Publish** on a valid earlier version makes it the version that runs again.
+The version that runs now cannot be deleted, so publish another one first.
+A delete asks "Delete this saved version?" and cannot be undone.
+
+## Editor settings
+
+**Editor settings** opens a dialog with choices that apply at once and stay in this browser.
+
+| Group | Settings |
+| --- | --- |
+| **Appearance** | **Theme**, **Font size** |
+| **Indentation** | **Tab size**, **Indent with** (**Spaces** or **Tabs**) |
+| **Display** | **Show whitespace**, **Word wrap**, **Minimap**, **Line numbers**, **Sticky scroll**, **Bracket pair colors**, **Font ligatures** |
+| **Keyboard** | **Vim motions** |
+| **Checks** | **Strict rules** |
+
+**Theme** is **Match the dashboard**, **Light**, **Dark**, **High contrast dark**, **High contrast light**, **One Dark**, **GitHub Light**, **Dracula** or **Monokai**.
+**Vim motions** gives the editor Vim keys and a Vim status line; it is off by default.
+**Reset to defaults** puts every choice back, and **Done** closes the dialog.
+**Format document** in the command palette formats the open file.
+
+## Related pages
+
+- [Settings in code](/reference/code/widget-settings)
+- [Shared libraries](/reference/code/shared-libraries)
+- [Set up overlays](/reference/overlays/set-up-overlays)
+- [Code scripts](/reference/code/scripts)

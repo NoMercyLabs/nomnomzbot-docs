@@ -1,0 +1,96 @@
+---
+title: Settings in code
+description: Declare the settings form of an overlay or a script with defineSettings and the field calls, and read the live values in your code.
+---
+
+An overlay or a script can give its owner a settings form without any form code.
+You list the settings in the code with `defineSettings`, and the dashboard builds the form from that list.
+The call gives back the values, so the same line that declares a setting is the one that reads it.
+
+Use `NomNomz.defineSettings` in an overlay and `nnz.defineSettings` in a script.
+Both take the same list and the same field calls.
+
+## Declare a setting
+
+Give each setting a name and a start value.
+This overlay declares three settings:
+
+```vue
+<script setup lang="ts">
+const settings = NomNomz.defineSettings({
+  title: 'Thanks for the follow!',
+  showAvatar: true,
+  fadeOutSeconds: field.number(8, { min: 1, max: 60, label: 'Fade out after (s)' }),
+});
+</script>
+
+<template>
+  <p v-if="settings.showAvatar">{{ settings.title }}</p>
+</template>
+```
+
+A text, a number, a switch or a list of texts written as a plain value becomes a setting of that kind.
+`field` is a global, so the code needs no import for it.
+The values work like Vue props: when the streamer changes a setting on the dashboard and saves, the template shows the new value at once, and an open browser source reloads its settings.
+A script reads the saved values when it runs, over the start values it declares.
+
+The editor reads the declaration without running your code.
+Write literal values in the call, not variables or the result of a function.
+When the editor cannot read it, the form says "This form does not follow your code yet." with the reason, and a save that cannot read it stops with the file and the line.
+
+## Field types
+
+A plain value is enough for a switch, a number, a text or a list of texts.
+A `field` call adds limits, choices and words.
+
+| Call | The streamer sees | Your code reads |
+| --- | --- | --- |
+| `field.toggle(true)` | A switch. | `true` or `false`. |
+| `field.number(5, { min: 1, max: 10, step: 1 })` | A number box with limits. | A number. |
+| `field.number(null)` | A number box that starts empty. | A number, or `null` while it is empty. |
+| `field.text('Hello')` | A text box. | A text. |
+| `field.color('#ff2d6f')` | A color picker. | A text with the color. |
+| `field.select('dark', ['dark', 'light'])` | One choice out of a list. | The chosen value. |
+| `field.select('dark', { dark: 'Dark', light: 'Light' })` | One choice, with your own words for each value. | The chosen value. |
+| `field.multiselect(['a'], ['a', 'b'])` | Any number of choices out of a list. | A list of the chosen values. |
+| `field.list(['one'])` | A list of texts the streamer adds to and reorders. | A list of texts. |
+| `field.group({ fadeIn: 500 })` | A group of settings under one name. | An object with the values inside. |
+| `field.pick('reward')` | A picker for something the channel has, such as a reward, a sound clip, a voice or a pipeline. | The id of the pick, or an empty text. |
+| `field.json({})` | Free JSON. | The value. |
+
+Every call takes a last argument with the words and rules the form needs.
+
+| Option | What it does |
+| --- | --- |
+| `label` | The name the streamer sees. Left out, it is made from the setting's own name. |
+| `help` | A short hint behind the info icon. |
+| `section` | The heading the setting sits under. |
+| `showWhen` | Shows the setting only while another setting has this value, as in `{ mode: 'dark' }`. |
+| `min`, `max`, `step` | The limits of a number and how far one press on the arrows moves it. |
+
+The editor checks the declaration while you type.
+A misspelled option, or a default that is not one of the choices, gets a red line.
+
+## What the form looks like
+
+The form shows up in three places: the **Settings** part of an open overlay, the **Widget settings** tool window in the [code editor](/reference/code/code-editor), and the **Settings** part of a script card.
+Changes in the editor show in the preview before you save.
+A value that differs from its start value has a reset button.
+A setting with a `showWhen` is hidden until its condition is true.
+For a script, choose **Save settings** to keep the values.
+
+The supplied overlays declare their settings the same way.
+Their code is open to you: choose **Duplicate** on one and read its `defineSettings` call.
+
+## A settings.json file
+
+Older projects can describe the form in a `settings.json` file instead.
+The bot still reads that file.
+A project that has both a `settings.json` and a `defineSettings` call stops at the build with the message "This widget declares its settings twice" and asks you to keep one.
+Write new projects with `defineSettings`.
+
+## Related pages
+
+- [The code editor](/reference/code/code-editor)
+- [Widgets, actions and templates](/reference/code/sdk-widgets-actions-templates)
+- [Set up overlays](/reference/overlays/set-up-overlays)

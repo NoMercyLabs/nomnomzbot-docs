@@ -1,0 +1,63 @@
+---
+title: Shared libraries
+description: Write a function once in a library and import it into your scripts and Vue overlays with an at-lib import.
+---
+
+A shared library is code you write once and use in many places.
+Put a helper that formats a time, picks a line or builds a message in a library, and every script and Vue overlay of the channel can import it.
+Libraries belong to one channel, and only that channel's code can import them.
+
+## Make a library
+
+1. Open **Scripts** and choose **New script**.
+2. Set **Kind** to **Library**.
+   The dialog says "Shared code. Write a function once, and use it in all your scripts and Vue widgets."
+3. Type a **Name** and choose **Create library**.
+   The new library opens with a small example that exports a `greet` function.
+4. Choose **Edit code**, write your functions with `export`, and choose **Save & Compile**.
+
+A library has no on or off switch and no test, because it never runs by itself.
+Its card shows **Use it in your code**, **Used by**, and the line to copy.
+
+The name becomes the import name.
+The bot lowercases it, turns every run of other characters into one dash, and drops a dash at the start or the end: "My Greetings!" becomes `my-greetings`.
+A name needs at least one letter or digit, and no two libraries of a channel may share an import name.
+The bot refuses a name that is taken: it says which library already uses that import name.
+
+## Import it
+
+Write the import with the library's import name after `@lib/`:
+
+```js
+import { greet } from '@lib/my-greetings';
+
+nnz.api.chat.send(greet('chat'));
+```
+
+The same line works in a script and in a Vue overlay.
+A library may import another library.
+A library that imports itself, directly or through others, stops the build with "Import cycle".
+
+A library has to be saved with **Save & Compile** once before anything can use it.
+Until then the build says the library "has no published version yet".
+An import name that no library has gives "Unknown library" with the name.
+
+## Change a library
+
+When you save a library, every script and overlay that imports it is built again with the new code.
+The card says "Saved. These now use the new code:" and lists them.
+When one of them fails with the new code, it keeps its old code, and the card names it with the reason.
+**Used by** shows what imports the library, so check it before you change an export.
+
+## What else an import can reach
+
+Scripts and overlays can import their own files and shared libraries.
+Overlays can also import `vue` and VueUse (`@vueuse/core`).
+Any other import is refused at the build with "only the project's own files can be imported."
+Nothing is downloaded from outside: there is no npm install.
+
+## Related pages
+
+- [The code editor](/reference/code/code-editor)
+- [Code scripts](/reference/code/scripts)
+- [Widgets, actions and templates](/reference/code/sdk-widgets-actions-templates)

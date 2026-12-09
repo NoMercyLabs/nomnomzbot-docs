@@ -13,8 +13,8 @@ An [event response](/reference/automation/event-responses) can add a chat reply,
 
 ## Set up the supplied alerts
 
-The **Alerts** source is not in the **Overlays** list, so it has no **Test** button.
-To check it on stream, replay a past follow or sub, as [Replay an alert](#replay-an-alert) shows.
+The **Alerts** overlay is in the **Overlays** list like every other overlay, so it has **Settings** and a **Test** button beside each event it reacts to.
+Open it there to change how the cards look, and use **Test** to see one on stream, as [Test an alert](#test-an-alert) shows.
 
 In the dashboard, open the **OBS** page, choose **Overlays in OBS**, and find **Alerts** under **Required overlays**.
 Choose **Connect**, copy the address, and add it as an OBS **Browser** source using the dimensions and settings in the dialog.
@@ -24,10 +24,6 @@ The supplied alert source handles follows, subscriptions, gifts, cheers, raids a
 It queues its cards so they appear one at a time.
 Keep the browser source loaded while you stream so it can receive those events.
 
-The required alert source has a connection dialog on the **OBS** page, but the current dashboard does not expose its settings in the custom **Overlays** editor.
-The **Configure** button on its row opens the same **Set up Alerts in OBS** dialog as **Connect**: the address, the size and the OBS boxes.
-It does not change the colors, the events or the alert text.
-
 ## Customize an overlay you already have
 
 For an overlay listed on **Overlays**, start with **Settings** to change the options it exposes.
@@ -36,7 +32,7 @@ When the available options are not enough, duplicating it gives you a copy whose
 
 1. Open that overlay and choose **Duplicate**, as [Copy an overlay](/reference/overlays/set-up-overlays#copy-an-overlay) explains.
    The copy opens with the same code.
-   Its **Settings** show only the settings its own code declares in a `settings.json` file.
+   Its **Settings** show the settings its own code declares with `defineSettings`, as [Settings in code](/reference/code/widget-settings) explains.
 2. Choose **Edit code** on the copy and change its code, as [Change the code](/reference/overlays/set-up-overlays#change-the-code) explains.
    After you save, the editor shows "Saved and compiled. The overlay now runs this version."
    What the code can use is on [Widgets, actions and templates](/reference/code/sdk-widgets-actions-templates).
@@ -95,7 +91,7 @@ A label shows the test name only for a short time.
 ## Preview a change
 
 The code editor that **Edit code** opens has a fire bar.
-Open the **Run & test** view of the editor to find it, under the label **Fire event:**.
+It sits under the **Widget preview**, with the label **Fire event:**, as [The code editor](/reference/code/code-editor#preview-an-overlay) explains.
 The preview runs no bot actions, with one exception.
 When the widget's code asks for a speech clip, the editor makes a real text-to-speech clip, so the preview can speak aloud.
 Only a **Moderator** or higher can make that clip.
@@ -140,16 +136,13 @@ A replayed gift bomb shows the gifter first, then each recipient, in the origina
 
 ## Pick a theme
 
-A supplied widget that draws something and is listed on **Overlays** has a **Theme** setting.
-Find it under **Settings** of that overlay.
+A supplied widget that draws something has a **Theme** setting.
+Find it under **Settings** of that overlay, in the **Appearance** group.
 A copy made with **Duplicate**, or a new overlay, shows only the settings its own code declares.
-The required overlays on the **OBS** page are not listed on **Overlays**, so you do not set their theme in the dashboard.
-The ones that draw keep the default, **Sticker**.
 
 The help text says: "The look of this widget. Pick the same theme on every widget for one matching set."
-The **Chat box** has a second **Theme** setting with **Dark**, **Light** and **Transparent**.
-That one sets the chat colors.
-The overlay theme is the one with **Sticker**, **Ink**, **Print** and **Classic**.
+To recolor every overlay at once, set one **Theme color for all overlays** under **Audio and theme color** on the **Overlays** page, as [Set up overlays](/reference/overlays/set-up-overlays#set-the-audio-levels-and-the-theme-color) explains.
+The **Chat box** also has **Line width** (**Follow the theme**, **All lines equally wide** or **Fit each line to its text**), **Message flow** (**Newest at the bottom** or **Newest on top**) and **7TV paint style** (**On the name, with its glow** or **Fill the name tag**).
 
 | Theme | Look |
 | --- | --- |

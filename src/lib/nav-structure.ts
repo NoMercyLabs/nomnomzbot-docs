@@ -200,6 +200,9 @@ export const navStructure: Record<string, NavGroupDef[]> = {
       pages: [
         'code/overview',
         'code/scripts',
+        'code/code-editor',
+        'code/widget-settings',
+        'code/shared-libraries',
         'code/how-a-script-runs',
         'code/sdk-script-basics',
         'code/sdk-chat-music-voice',
