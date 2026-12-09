@@ -113,6 +113,20 @@ A badge under the song name shows a special state.
 | **Starting** | The song is starting. |
 | **Music muted** | The music is muted. |
 
+### Crossfade between Spotify and YouTube
+
+When a Spotify song is followed by a YouTube request, or the other way round, the two songs overlap for 3 seconds while one fades out and the other fades in.
+The 3 seconds are fixed, with no setting.
+There is no crossfade when the level is muted.
+When Spotify refuses the volume change, or the YouTube fade fails, the bot hands over without a fade and puts every volume back.
+
+### Ease the volume
+
+A volume change of more than 10 points moves in steps instead of jumping, in at most 5 steps 300 ms apart, and the last step is the exact value you asked for.
+A newer volume change replaces the one that is still running.
+The **Music** page has two switches for this, **Ease volume up** and **Ease volume down**, above the request rules, and each saves as soon as you flip it.
+**Ease volume up** is on by default, and **Ease volume down** is off.
+
 ### Pick the Spotify device
 
 The device button sits in the **Request queue** header when Spotify has a device you can move playback to.

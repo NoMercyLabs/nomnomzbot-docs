@@ -151,6 +151,11 @@ When it is off, the bot answers a request with "The song queue is closed."
 | **Allow explicit songs** | Whether a song marked explicit may be requested. | On |
 | **Songs per person** | "How many songs one viewer can have in the queue at a time." From 1 to 50. | 5 |
 | **Songs per person per stream** | How many songs one viewer may request in one stream, from 0 to 100. "Counts songs that already played. 0 turns the cap off." | 0 (off) |
+| **Remove songs when the requester leaves (minutes)** | How long a requester may stay away from Twitch chat before their waiting songs leave the queue, from 0 to 240. 0 keeps the songs. | 15 |
+
+The bot reads who is in Twitch chat every 5 minutes, so a song can stay a few minutes past the limit.
+Coming back or chatting restarts the clock.
+The broadcaster, requesters from Kick or YouTube, and the song already at the player are left alone.
 
 The **By role** group sets **Songs per person** for one role.
 It has five boxes:

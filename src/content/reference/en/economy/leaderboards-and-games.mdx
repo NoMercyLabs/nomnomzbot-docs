@@ -95,6 +95,25 @@ Use your channel's command prefix if it differs from `!`.
    The dialog **Delete this leaderboard?** shows "The ranking stops. Balances stay."
    Choose **Delete leaderboard** to confirm.
 
+## Play the drop game
+
+The **Games** page lists the chat games under **Start a game**.
+Each game shows its chat words, for example "Chat words: !drop", the length of its lobby, and an **Entry fee** when it has one.
+**Start** opens a round, and **Running now** shows the round with **Cancel game**.
+Canceling stops the game and refunds every entry fee.
+
+**Drop Game** has one chat word, `!drop`.
+The first `!drop` in chat starts a round when none is running, and the lobby then stays open for 90 seconds, unless the channel's game settings change it.
+The bot picks a random target spot on a track of 100, and each viewer drops once per round.
+A second `!drop` from the same viewer does nothing.
+The bot decides where each drop lands, and the overlay only shows the fall.
+Drops that land on the same spot can bump each other, so the spot a drop rests on can differ from where it first came down.
+
+A drop wins when it rests within the win radius of the target.
+The radius starts at 10 on the 100 track, and the payout multiplier starts at 2.
+A viewer who drops out of range wins nothing.
+The game asks for no entry fee, and the round shows on stream through the **Drop Game** widget, in one of two looks: the parachute or the seedling.
+
 ## Related pages
 
 - [Currency and balances](/reference/economy/currency-and-balances)

@@ -223,6 +223,27 @@ To replace the key, paste the new one and choose **Save key**.
 **Remove key** deletes the stored key, and the badge changes to **No key**.
 For Azure, it also clears the region.
 
+## Set a monthly budget for each provider
+
+The **Provider budgets** card sits under the keys on the **Keys** tab.
+It reads "Set monthly character limits and choose which provider speaks when one runs out or fails."
+
+1. Choose the **Add … budget** button of the provider, which carries the provider's name.
+   Each provider you have not added yet has its own button.
+2. Type the limit in **Characters per month**.
+   Under it, "Used" and "left" show the characters spent so far.
+3. Optional: choose **Add share** to split the limit.
+   Give the share a **Share name** and its own **Characters per month**.
+   The shares together cannot pass the provider's limit, and the rest is the **Default share**, which the card counts in characters too.
+4. Under **Fallback order**, choose **Add** followed by a provider to put it in the list, and use **Move up** and **Move down** to order it.
+   The channel provider speaks first, and the providers in this list are tried in order if it cannot.
+5. Choose **Save budgets**.
+   A message says "Provider budgets saved."
+
+Every limit and share must be a whole number above 0, and a share name cannot be `default` or repeat.
+**Save budgets** stays off until every value passes.
+**Remove** drops a budget, a share or a fallback.
+
 ## Set how your channel name is spoken
 
 The **Keys** tab also holds **How to say the channel name**.
@@ -280,8 +301,16 @@ A text block has `text`, and optionally `voice`, `rate`, `pitch`, `volume`, `str
 `rate`, `pitch` and `volume` are a percent change from normal, such as `20` or `-10%`.
 Each one is limited to -50 to 50; a bigger value counts as 50.
 `stress` set to `true` marks the block that carries the stress; `breakAfterMs` is silence after the block, up to 5000 ms.
+A text block can also have `style` and `sayAs`.
+`style` is one of `cheerful`, `excited`, `sad`, `whispering`, `shouting`, `friendly`, `unfriendly`, `terrified` and `hopeful`.
+`sayAs` is one of `spell-out`, `cardinal`, `ordinal`, `digits`, `date`, `time` and `telephone`.
 A pause block has only `pause`, in milliseconds, and adds silence after the block before it.
 Blocks go in any order.
+
+In the step's block editor, opened with **Edit blocks**, these are the **Speaking style** and **Read as** lists, with **Natural reading** as the empty choice.
+**Edit JSON or template** switches back to the list above.
+Azure uses a style only when the chosen voice supports it, and other providers approximate the delivery with the controls they have.
+For dates and times, use an unambiguous format.
 
 ```json
 [

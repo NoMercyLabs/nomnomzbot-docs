@@ -104,6 +104,7 @@ If Twitch refuses it, the list goes back to the value it had before.
 | **Description** | "Viewers see this under the reward on Twitch." Up to 200 characters. |
 | **Color** | The reward's color on Twitch, as a hex code such as `#9146FF`. An empty box keeps the color it has. |
 | **Viewer must type a message** | "The viewer types a message with each redeem." |
+| **Auto accept** | "The bot completes each redeem after its run. A failed run refunds the points." When the reward's run ends, the bot marks the redeem fulfilled after a good run, and cancels it, which refunds the points, after a failed, timed-out or cancelled run. A run that already fulfilled or refunded the redeem is left alone, and a reward with the switch off is left alone. |
 | **Enabled** | At the top of the dialog. "Viewers can redeem it only while it is on." |
 | **Paused** | At the top of the dialog. "A paused reward stays visible but viewers cannot redeem it." |
 
