@@ -7,26 +7,26 @@ Scripts can combine live channel information with values you keep between runs.
 For example, you can read a viewer's balance for a reply, remember a channel-wide count, or schedule a pipeline to run after a delay.
 The reference below covers viewers, balances, statistics, rewards, storage, web fetches and scheduling.
 
-Each call needs its grant, and a failed call leaves its reason in `nnz.lastError`.
+Each call needs its grant, and a failed call leaves its reason in `NomNomz.lastError`.
 [Script basics](/reference/code/sdk-script-basics) explains grants and errors; the [worked example](/reference/code/worked-example) puts storage and chat together.
 
 ## Overview
 
 | Call | Gives | When it fails |
 | --- | --- | --- |
-| `nnz.api.user.get(id)` | A viewer's public profile | `null` |
-| `nnz.api.user.lookup(login)` | A Twitch account | `null` |
-| `nnz.api.economy.balance(userId)` | A viewer's balance | `0` |
-| `nnz.api.stats.viewer(userIdOrLogin)` | A viewer's channel stats | Zeros |
-| `nnz.api.stats.stream(options)` | Metrics of one stream | `null` |
-| `nnz.api.reward.get(rewardIdOrTitle)` | A channel-point reward | `null` |
-| `nnz.api.reward.update(rewardIdOrTitle, patch)` | `true` when the reward changed | `false` |
-| `nnz.api.storage.get(key)` | The stored text | `null` |
-| `nnz.api.storage.set(key, value)` | `true` when the value is stored | `false` |
-| `nnz.api.storage.delete(key)` | `true` when the call succeeded | `false` |
-| `nnz.api.storage.list(prefix)` | The stored keys | An empty list |
-| `nnz.api.http.fetch(url)` | The response body as text | `null` |
-| `nnz.api.schedule.pipeline(name, delaySeconds, variables, dedupeKey)` | `true` when the run is scheduled | `false` |
+| `NomNomz.api.user.get(id)` | A viewer's public profile | `null` |
+| `NomNomz.api.user.lookup(login)` | A Twitch account | `null` |
+| `NomNomz.api.economy.balance(userId)` | A viewer's balance | `0` |
+| `NomNomz.api.stats.viewer(userIdOrLogin)` | A viewer's channel stats | Zeros |
+| `NomNomz.api.stats.stream(options)` | Metrics of one stream | `null` |
+| `NomNomz.api.reward.get(rewardIdOrTitle)` | A channel-point reward | `null` |
+| `NomNomz.api.reward.update(rewardIdOrTitle, patch)` | `true` when the reward changed | `false` |
+| `NomNomz.api.storage.get(key)` | The stored text | `null` |
+| `NomNomz.api.storage.set(key, value)` | `true` when the value is stored | `false` |
+| `NomNomz.api.storage.delete(key)` | `true` when the call succeeded | `false` |
+| `NomNomz.api.storage.list(prefix)` | The stored keys | An empty list |
+| `NomNomz.api.http.fetch(url)` | The response body as text | `null` |
+| `NomNomz.api.schedule.pipeline(name, delaySeconds, variables, dedupeKey)` | `true` when the run is scheduled | `false` |
 
 A call that needs a value and gets none stops the script with an error, for example "storage.get needs a key".
 
@@ -34,7 +34,7 @@ A call that needs a value and gets none stops the script with an error, for exam
 
 ### Get a viewer
 
-`nnz.api.user.get(id)` gives the public profile of a viewer of the channel.
+`NomNomz.api.user.get(id)` gives the public profile of a viewer of the channel.
 Leave out `id` for the viewer who started the script.
 The `id` may be the bot's own viewer id, the Twitch id or the login.
 
@@ -52,7 +52,7 @@ A viewer the bot does not know gives `null` and the code `not_found`.
 
 ### Look up a Twitch account
 
-`nnz.api.user.lookup(login)` finds a Twitch account by login, also when that user never chatted in the channel.
+`NomNomz.api.user.lookup(login)` finds a Twitch account by login, also when that user never chatted in the channel.
 A leading `@` and capital letters are fine.
 It gives `id`, `login` and `displayName`.
 
@@ -62,7 +62,7 @@ The fourth call gives `null` and the code `limit_exceeded`.
 
 ## Points
 
-`nnz.api.economy.balance(userId)` gives a viewer's balance in the channel's currency, as a number.
+`NomNomz.api.economy.balance(userId)` gives a viewer's balance in the channel's currency, as a number.
 Leave out `userId` for the viewer who started the script.
 The value may be an id or a login.
 A viewer the bot does not know gives `0`.
@@ -72,7 +72,7 @@ A viewer the bot does not know gives `0`.
 
 ### Viewer stats
 
-`nnz.api.stats.viewer(userIdOrLogin)` gives a viewer's totals in the channel.
+`NomNomz.api.stats.viewer(userIdOrLogin)` gives a viewer's totals in the channel.
 Leave out the value for the viewer who started the script.
 A viewer the bot never saw gets zeros and a `firstSeen` of `null`, never `null` itself.
 
@@ -88,17 +88,17 @@ A viewer the bot never saw gets zeros and a `firstSeen` of `null`, never `null` 
 This script answers with the viewer's own numbers:
 
 ```js
-const stats = nnz.api.stats.viewer();
-const balance = nnz.api.economy.balance();
+const stats = NomNomz.api.stats.viewer();
+const balance = NomNomz.api.economy.balance();
 
-nnz.api.chat.send('Messages: ' + stats.messages + ', points: ' + balance);
+NomNomz.api.chat.send('Messages: ' + stats.messages + ', points: ' + balance);
 ```
 
 The bot posts that line in chat in the channel's one bot voice.
 
 ### Stream stats
 
-`nnz.api.stats.stream(options)` gives metrics of one stream.
+`NomNomz.api.stats.stream(options)` gives metrics of one stream.
 `options.metrics` is the list of metric keys to read.
 `options.stream` is a stream id; leave it out for the latest stream, live or ended.
 
@@ -136,12 +136,12 @@ An empty metrics list gives every metric.
 An unknown key, or a channel with no such stream, gives `null`.
 
 ```js
-const stats = nnz.api.stats.stream({
+const stats = NomNomz.api.stats.stream({
   metrics: ['chat', 'peakViewers'],
 });
 
 if (stats && stats.chat) {
-  nnz.api.chat.send('Chatters today: ' + stats.chat.uniqueChatters);
+  NomNomz.api.chat.send('Chatters today: ' + stats.chat.uniqueChatters);
 }
 ```
 
@@ -173,7 +173,7 @@ A record without a numeric level counts as a train at level 0.
 
 ### Read a reward
 
-`nnz.api.reward.get(rewardIdOrTitle)` finds a channel-point reward by its id or its title.
+`NomNomz.api.reward.get(rewardIdOrTitle)` finds a channel-point reward by its id or its title.
 A title matches without regard to capital letters.
 
 | Field | Meaning |
@@ -187,7 +187,7 @@ A title matches without regard to capital letters.
 
 ### Change a reward
 
-`nnz.api.reward.update(rewardIdOrTitle, patch)` changes the fields that the patch sets.
+`NomNomz.api.reward.update(rewardIdOrTitle, patch)` changes the fields that the patch sets.
 The patch may set `title`, `cost`, `prompt`, `isEnabled` and `isPaused`.
 A field you leave out keeps its value, and other fields are ignored.
 
@@ -197,7 +197,7 @@ The change goes through the same path as the dashboard.
 [Channel-point rewards](/reference/automation/rewards) explains how the bot makes a reward.
 
 ```js
-const changed = nnz.api.reward.update('Hydrate', {
+const changed = NomNomz.api.reward.update('Hydrate', {
   cost: 500,
   isPaused: false,
 });
@@ -220,11 +220,11 @@ To keep separate viewer values, include the viewer's identifier in the key you c
 
 ### Store a value
 
-`nnz.api.storage.set(key, value)` stores the text under the key.
+`NomNomz.api.storage.set(key, value)` stores the text under the key.
 A key that has no value yet counts toward the 200-key limit.
 Replacing an existing key does not consume another key, but its new value must still fit the value-size limit.
 A value over the size limit, or a new key when the channel is full, gives `false` and stores nothing.
-Store a number or an object as text, for example with `nnz.json.stringify`.
+Store a number or an object as text, for example with `NomNomz.json.stringify`.
 The byte limit is not a character limit: emoji and many non-English characters use more than one byte.
 
 A read followed by a write is two separate operations.
@@ -232,29 +232,29 @@ If two runs read the same count before either writes, one increment can overwrit
 
 ### Read a value
 
-`nnz.api.storage.get(key)` gives the stored text, or `null` when the key has no value.
+`NomNomz.api.storage.get(key)` gives the stored text, or `null` when the key has no value.
 A key longer than 128 characters also gives `null`, with no error code.
 
 ### Delete a value
 
-`nnz.api.storage.delete(key)` removes the key.
+`NomNomz.api.storage.delete(key)` removes the key.
 A key that has no value still gives `true`.
 
 ### List the keys
 
-`nnz.api.storage.list(prefix)` gives the stored keys, sorted by key.
+`NomNomz.api.storage.list(prefix)` gives the stored keys, sorted by key.
 With a prefix, it keeps only the keys that start with it.
 
 ```js
-const raw = nnz.api.storage.get('hugs.count');
+const raw = NomNomz.api.storage.get('hugs.count');
 const count = Number(raw || '0') + 1;
 
-nnz.api.storage.set('hugs.count', String(count));
+NomNomz.api.storage.set('hugs.count', String(count));
 ```
 
 ## Fetch a web page
 
-`nnz.api.http.fetch(url)` asks for an `https` address and gives the response body as text.
+`NomNomz.api.http.fetch(url)` asks for an `https` address and gives the response body as text.
 Any other address gives `null` and the code `invalid_argument`.
 A server that does not answer with success gives `null` and the code `upstream_failed`.
 A request that is blocked or fails before an answer does the same.
@@ -269,7 +269,7 @@ Use a read-only HTTPS endpoint when testing a fetch.
 
 ## Schedule a pipeline
 
-`nnz.api.schedule.pipeline(name, delaySeconds, variables, dedupeKey)` runs a saved pipeline of the channel once, after a delay.
+`NomNomz.api.schedule.pipeline(name, delaySeconds, variables, dedupeKey)` runs a saved pipeline of the channel once, after a delay.
 The name matches without regard to capital letters, and the pipeline must be switched on.
 A pipeline that is not found gives `false` and the code `not_found`.
 
@@ -280,7 +280,7 @@ A pipeline that is not found gives `false` and the code `not_found`.
 | `dedupeKey` | Optional. A new schedule with the same key replaces the run that still waits. |
 
 ```js
-nnz.api.schedule.pipeline('voice-reset', 300, {
+NomNomz.api.schedule.pipeline('voice-reset', 300, {
   reason: 'timeout',
 });
 ```

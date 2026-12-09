@@ -5,7 +5,7 @@ description: Use the widget SDK and its events, run a pipeline action from a wid
 
 Widget code runs in a browser source and responds to events from the bot.
 Script code runs in the bot's sandbox when a command or pipeline calls it.
-They can use the same action types, but they use different SDK objects: `NomNomz` in a widget and `nnz` in a script.
+They can use the same action types, and both use the name `NomNomz`, but a widget calls `NomNomz.actions.invoke` and a script calls `NomNomz.api.actions.invoke`.
 
 Start with the widget methods and event payloads below when you are building an on-screen response.
 For a script, jump to [Run a pipeline action](#run-a-pipeline-action), [Send a widget an event](#send-a-widget-an-event-from-a-script), or [Render a template](#render-a-template).
@@ -228,18 +228,18 @@ It comes back as `success: false` with `errorCode` set to `null`, and it makes a
 
 ### From a script
 
-`nnz.api.actions.invoke('type', params, variables)` runs one action from a script.
+`NomNomz.api.actions.invoke('type', params, variables)` runs one action from a script.
 Its grant is `actions.invoke:` and the type, so the type must be text in quotes.
 It gives back `success`, `output`, `error` and `variables`.
 
-When the action fails, the script goes on, and `nnz.lastError` says why.
+When the action fails, the script goes on, and `NomNomz.lastError` says why.
 `params` and `variables` must each be an object.
 
 ```js
-const result = nnz.api.actions.invoke('tts_synthesize', { text: 'Thanks for the raid!' });
+const result = NomNomz.api.actions.invoke('tts_synthesize', { text: 'Thanks for the raid!' });
 
 if (!result.success) {
-  nnz.api.chat.send('No voice line: ' + nnz.lastError.message);
+  NomNomz.api.chat.send('No voice line: ' + NomNomz.lastError.message);
 }
 ```
 
@@ -383,7 +383,7 @@ A pause block adds silence after the block before it.
 A pause at the start of the list does nothing.
 When `segments` is set, it replaces `text`.
 It may be a JSON list, or a variable that holds a whole list handed over by a program; words in a whole list from one variable are used as they are, with no template resolved a second time.
-The block fields are the same as for [`nnz.api.tts.speakSequence`](/reference/code/sdk-chat-music-voice).
+The block fields are the same as for [`NomNomz.api.tts.speakSequence`](/reference/code/sdk-chat-music-voice).
 
 Four more things change what a `play_tts` call does.
 
@@ -394,12 +394,12 @@ Four more things change what a `play_tts` call does.
 
 ## Send a widget an event from a script
 
-`nnz.api.widget.emit(widgetIdOrName, eventType, data)` sends an event to one widget of the channel.
+`NomNomz.api.widget.emit(widgetIdOrName, eventType, data)` sends an event to one widget of the channel.
 The widget gets it in its `NomNomz.on(eventType, ...)` handler.
 `data` is optional and is sent as the event's payload.
 
 It gives `true` when the event is sent, and `false` when it is not.
-Then `nnz.lastError` says why.
+Then `NomNomz.lastError` says why.
 
 | Code | When |
 | --- | --- |
@@ -409,10 +409,10 @@ Then `nnz.lastError` says why.
 | `upstream_failed` | The event could not be sent to the overlay. |
 
 ```js
-const sent = nnz.api.widget.emit('Alerts', 'hug', { from: bot.args[0] || 'chat' });
+const sent = NomNomz.api.widget.emit('Alerts', 'hug', { from: bot.args[0] || 'chat' });
 
 if (!sent) {
-  nnz.api.chat.send('The widget did not get it: ' + nnz.lastError.message);
+  NomNomz.api.chat.send('The widget did not get it: ' + NomNomz.lastError.message);
 }
 ```
 
@@ -425,7 +425,7 @@ The bot renders the template for this channel.
 | Call | Gives |
 | --- | --- |
 | `NomNomz.template.render(template, values)` | A promise of the text. |
-| `nnz.template.render(template, values)` | The text. |
+| `NomNomz.template.render(template, values)` | The text. |
 
 `values` fills the plain names of the template.
 Each value must be text, a number, or `true` or `false`.
@@ -434,7 +434,7 @@ More values, or a value of another type, is refused the same way as a template t
 
 A template can be at most 4096 characters.
 An empty template or a longer one is refused.
-In a widget the promise fails with an error, and in a script the call gives empty text and `nnz.lastError` says why.
+In a widget the promise fails with an error, and in a script the call gives empty text and `NomNomz.lastError` says why.
 
 ## Related pages
 

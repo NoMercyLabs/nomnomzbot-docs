@@ -1,9 +1,9 @@
 ---
 title: Chat, music and voice
-description: Use the nnz.api calls that post in chat, read and request music, and speak text aloud, with their parameters, results and grants.
+description: Use the NomNomz.api calls that post in chat, read and request music, and speak text aloud, with their parameters, results and grants.
 ---
 
-Use `nnz.api.chat` to type in chat, `nnz.api.music` to read or control music, and `nnz.api.tts` to speak through the overlay.
+Use `NomNomz.api.chat` to type in chat, `NomNomz.api.music` to read or control music, and `NomNomz.api.tts` to speak through the overlay.
 They are separate outputs: sending a chat reply does not also play it aloud, and a spoken line does not also appear in chat.
 [Script basics](/reference/code/sdk-script-basics) explains the grants and how to inspect a failed call.
 
@@ -22,18 +22,18 @@ The bot posts every line in chat in the channel's one bot voice.
 
 | Call | Result | Grant |
 | --- | --- | --- |
-| `nnz.api.chat.send(text)` | nothing | `chat.send` |
-| `nnz.api.chat.reply(text)` | nothing | `chat.reply` |
+| `NomNomz.api.chat.send(text)` | nothing | `chat.send` |
+| `NomNomz.api.chat.reply(text)` | nothing | `chat.reply` |
 
 ### Send a line
 
-`nnz.api.chat.send(text)` posts `text` in the channel's chat.
+`NomNomz.api.chat.send(text)` posts `text` in the channel's chat.
 Empty text is a failed call with the code `invalid_argument`, and the script goes on.
 A line that does not reach chat sets the code `upstream_failed`.
 
 ### Reply to a message
 
-`nnz.api.chat.reply(text)` answers the chat message that started the script, as a threaded reply.
+`NomNomz.api.chat.reply(text)` answers the chat message that started the script, as a threaded reply.
 When the platform refuses the thread, the bot posts the line with a mention of the viewer instead.
 When no chat message started the script, the bot posts a normal line.
 
@@ -60,15 +60,15 @@ A script that a chat command or a chat trigger runs can read these values with `
 
 | Call | Result | Grant |
 | --- | --- | --- |
-| `nnz.api.music.nowPlaying()` | the track, or `null` | `music.nowPlaying` |
-| `nnz.api.music.queue(uri)` | `true` or `false` | `music.queue` |
-| `nnz.api.music.playNow(uri)` | `true` or `false` | `actions.invoke:play_track_once` |
+| `NomNomz.api.music.nowPlaying()` | the track, or `null` | `music.nowPlaying` |
+| `NomNomz.api.music.queue(uri)` | `true` or `false` | `music.queue` |
+| `NomNomz.api.music.playNow(uri)` | `true` or `false` | `actions.invoke:play_track_once` |
 
 The player itself is on [Music player](/reference/music/music-player).
 
 ### Read the track that plays now
 
-`nnz.api.music.nowPlaying()` gives the track that plays now, or `null` when nothing plays.
+`NomNomz.api.music.nowPlaying()` gives the track that plays now, or `null` when nothing plays.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ The player itself is on [Music player](/reference/music/music-player).
 
 ### Request a song
 
-`nnz.api.music.queue(uri)` requests a song. Pass a title, an artist or a link as `uri`.
+`NomNomz.api.music.queue(uri)` requests a song. Pass a title, an artist or a link as `uri`.
 It gives `true` when the song is in the queue, and `false` when it was refused.
 
 Use this for a normal song request that should wait in the queue.
@@ -94,7 +94,7 @@ A music service that the channel limits to a higher role refuses it.
 
 ### Play a track now
 
-`nnz.api.music.playNow(uri)` plays a track at once and skips the song-request queue.
+`NomNomz.api.music.playNow(uri)` plays a track at once and skips the song-request queue.
 It gives `true` when the track plays, and `false` when it was refused.
 When the track ends, the bot plays the track that played before again, from the point where it stopped.
 It runs the pipeline action that plays one track, so its grant is the grant of that action: `actions.invoke:play_track_once`.
@@ -103,18 +103,18 @@ It runs the pipeline action that plays one track, so its grant is the grant of t
 
 | Call | Result | Grant |
 | --- | --- | --- |
-| `nnz.api.tts.speak(text, voiceId, ratePercent, pitchPercent, asUser)` | the result, or `null` | `tts.speak` |
-| `nnz.api.tts.speakSequence(segments)` | the result, or `null` | `tts.speakSequence` |
-| `nnz.api.tts.getVoice(userIdOrLogin)` | the voice, or `null` | `tts.voice.get` |
-| `nnz.api.tts.setVoice(userIdOrLogin, voiceId)` | `true` or `false` | `tts.voice.set` |
-| `nnz.api.tts.listVoices(provider, locale)` | a list of voices | `tts.voice.list` |
+| `NomNomz.api.tts.speak(text, voiceId, ratePercent, pitchPercent, asUser)` | the result, or `null` | `tts.speak` |
+| `NomNomz.api.tts.speakSequence(segments)` | the result, or `null` | `tts.speakSequence` |
+| `NomNomz.api.tts.getVoice(userIdOrLogin)` | the voice, or `null` | `tts.voice.get` |
+| `NomNomz.api.tts.setVoice(userIdOrLogin, voiceId)` | `true` or `false` | `tts.voice.set` |
+| `NomNomz.api.tts.listVoices(provider, locale)` | a list of voices | `tts.voice.list` |
 
 The channel's speech settings are on [Text to speech](/reference/audio/text-to-speech).
 A spoken line passes the same checks as any other line of text to speech.
 
 ### Speak a line
 
-`nnz.api.tts.speak(text)` speaks `text` on the overlay.
+`NomNomz.api.tts.speak(text)` speaks `text` on the overlay.
 Only `text` is required.
 
 | Parameter | Meaning |
@@ -145,7 +145,7 @@ Otherwise it gives this result:
 
 ### Speak in several voices
 
-`nnz.api.tts.speakSequence(segments)` speaks a list of blocks as one audio clip.
+`NomNomz.api.tts.speakSequence(segments)` speaks a list of blocks as one audio clip.
 The list holds 1 to 20 blocks, in any order.
 A block is either a text block, which has words and its own voice, or a pause block.
 
@@ -190,7 +190,7 @@ The call gives `null`, and the script goes on.
 
 ### Read a viewer's voice
 
-`nnz.api.tts.getVoice(userIdOrLogin)` gives the voice a viewer has, as `voiceId` and `displayName`.
+`NomNomz.api.tts.getVoice(userIdOrLogin)` gives the voice a viewer has, as `voiceId` and `displayName`.
 Leave out `userIdOrLogin` for the viewer who started the script.
 It gives `null` when the viewer uses the channel's normal voice, and when the name matches no viewer.
 Both cases are a failed call with the code `not_found`, and the script goes on.
@@ -198,7 +198,7 @@ The error message tells them apart: "No viewer matches that user." means the nam
 
 ### Set a viewer's voice
 
-`nnz.api.tts.setVoice(userIdOrLogin, voiceId)` gives a viewer a voice.
+`NomNomz.api.tts.setVoice(userIdOrLogin, voiceId)` gives a viewer a voice.
 Leave out `voiceId` to put the viewer back on the channel's normal voice.
 `userIdOrLogin` is required: leave it out and the run stops with "tts.setVoice needs a user id or login".
 A name that matches no viewer is a failed call with the code `not_found`: the call gives `false`, and the script goes on.
@@ -206,7 +206,7 @@ It also gives `false` when the voice is not known.
 
 ### List the voices
 
-`nnz.api.tts.listVoices(provider, locale)` gives at most 100 voices.
+`NomNomz.api.tts.listVoices(provider, locale)` gives at most 100 voices.
 Both parameters are optional.
 `provider` keeps the voices of one service, for example `Edge`.
 
@@ -222,20 +222,20 @@ This script requests a spoken line, waits for up to five seconds of its reported
 It demonstrates combining outputs, rather than waiting for a confirmed playback-complete event.
 Overlay playback and approval can affect when a viewer actually hears the line.
 
-`nnz.time.sleep` caps each pause at five seconds and counts against the script's own execution budget.
+`NomNomz.time.sleep` caps each pause at five seconds and counts against the script's own execution budget.
 If the reported duration is longer, the chat message can appear while the audio is still playing.
 When `durationMs` is 0, or `speak` returns `null`, the script posts at once.
 
 ```js
 const line = 'Welcome to the stream!';
 
-const spoken = nnz.api.tts.speak(line);
+const spoken = NomNomz.api.tts.speak(line);
 
 if (spoken) {
-  nnz.time.sleep(spoken.durationMs);
+  NomNomz.time.sleep(spoken.durationMs);
 }
 
-nnz.api.chat.send(line);
+NomNomz.api.chat.send(line);
 ```
 
 The bot speaks and posts in the channel's one bot voice.

@@ -5,7 +5,8 @@ description: Look up exact script and widget signatures, action parameters, even
 
 Use this reference when you know which call or event you need and want its exact types.
 The [script guides](/reference/code/sdk-script-basics) explain grants, errors and practical use; [Widgets, actions and templates](/reference/code/sdk-widgets-actions-templates) explains widget setup and event handling.
-Scripts run synchronously inside the bot and use `nnz`; widgets run in the browser and use `NomNomz`, whose remote calls return promises.
+Scripts run synchronously inside the bot, and widgets run in the browser. Both use the name `NomNomz`, but each gets its own set of calls.
+Only a script has `NomNomz.api` and `NomNomz.lastError`; only a widget has `NomNomz.on` and `NomNomz.data`. The remote calls of a widget return promises.
 
 In the declarations below, `?` means a property or argument can be omitted, `null` is an explicit empty result, and `A | B` allows either type.
 Time values whose names end in `Ms` use milliseconds; date-time values are strings.
@@ -22,8 +23,8 @@ Maintainers can find the comparison and regeneration steps in the [documentation
 
 ## Script calls and result types
 
-These interfaces describe the objects under `nnz.api`, the grant-free helper namespaces and their result values.
-The namespace names show which calls belong together: for example, `NnzApiStorageNamespace` describes `nnz.api.storage`.
+These interfaces describe the objects under `NomNomz.api`, the grant-free helper namespaces and their result values.
+The namespace names show which calls belong together: for example, `NnzApiStorageNamespace` describes `NomNomz.api.storage`.
 They do not install an event bus in the script sandbox.
 Use [Script basics](/reference/code/sdk-script-basics#the-bot-name) for the primitive `bot` facade, arguments and pipeline variables.
 
@@ -499,10 +500,10 @@ interface NnzApi {
 </details>
 
 <details>
-<summary>nnz</summary>
+<summary>NomNomz in a script</summary>
 
 ```ts
-declare const nnz: {
+declare const NomNomz: {
   readonly lastError: NnzApiError | null;
   units: NnzUnits;
   time: NnzTime;
@@ -669,7 +670,7 @@ interface NnzOverlayWidget {
 
 ## Action parameters
 
-Both `nnz.api.actions.invoke` and `NomNomz.actions.invoke` use this parameter map.
+Both `NomNomz.api.actions.invoke` and `NomNomz.actions.invoke` use this parameter map.
 `NnzActionParams[T]` is the parameter object in the row for action type `T`.
 Pass the action type as the first argument and its parameter object as the second.
 An action with no required fields permits the second argument to be omitted.
@@ -2268,7 +2269,7 @@ interface NnzChatEmoteOwnerDto {
 
 ## Stream metric types
 
-These types are shared by `nnz.api.stats.stream` and `NomNomz.data.streamStats`.
+These types are shared by `NomNomz.api.stats.stream` and `NomNomz.data.streamStats`.
 The result always contains `stream` plus the metrics requested in `metrics`; an empty metrics list selects all metrics.
 See [Stream stats](/reference/code/sdk-data-and-storage#stream-stats) for collection windows, limits and data sources.
 

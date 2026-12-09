@@ -32,7 +32,7 @@ A script that makes a bot call is then denied.
 The step is the only way a pipeline runs a script.
 A chat command can also run a script directly, when its **Reaction** is **Code script**.
 When a command runs the script directly, nothing from `bot.send` reaches chat.
-Use `nnz.api.chat.send` or `nnz.api.chat.reply` to post.
+Use `NomNomz.api.chat.send` or `NomNomz.api.chat.reply` to post.
 If the run does not end cleanly, the bot tells the viewer in chat: "Sorry, that command hit a snag and didn't finish."
 
 ## What happens in a run
@@ -54,7 +54,7 @@ A script that stops at one of the first five checks does not run at all.
 
 ## What a script gets
 
-The sandbox gives the script three names: `bot`, `nnz` and `console`.
+The sandbox gives the script three names: `bot`, `NomNomz` and `console`.
 The script has no access to files, the network or the server, except through bot calls.
 
 | Name | What it does |
@@ -67,8 +67,8 @@ The script has no access to files, the network or the server, except through bot
 | `console.log(...)` | Writes a line to the run's log. `console.info` does the same. `console.warn` and `console.error` keep their lines with a `warn: ` or `error: ` prefix. |
 
 The script works on its own copy of the pipeline variables.
-Calls such as `nnz.api.chat.send` reach the bot, and the bot posts in chat in the channel's one bot voice.
-The calls under `nnz` are listed on [Script basics](/reference/code/sdk-script-basics).
+Calls such as `NomNomz.api.chat.send` reach the bot, and the bot posts in chat in the channel's one bot voice.
+The calls a script has under `NomNomz` are listed on [Script basics](/reference/code/sdk-script-basics).
 
 This script reads the first word after the command, keeps it in a variable and greets that viewer in chat:
 
@@ -77,7 +77,7 @@ const target = bot.args[0] || 'chat';
 
 bot.setVar('hug.target', target);
 
-nnz.api.chat.send('Hugs for ' + target + '!');
+NomNomz.api.chat.send('Hugs for ' + target + '!');
 ```
 
 ## What comes back to the pipeline
@@ -108,7 +108,7 @@ Every run has the same limits.
 | Depth of nested function calls | 64 |
 | Items in one list | 10,000 |
 | Time for one regular expression | 1 second |
-| One `nnz.time.sleep` pause | 5 seconds |
+| One `NomNomz.time.sleep` pause | 5 seconds |
 | Log lines kept | 200; the rest are counted |
 
 The script's 8-second clock pauses while a bot call waits for its answer.
@@ -117,7 +117,7 @@ With at most 64 calls, the outer elapsed-time bound is 968 seconds; it is a safe
 A script cannot build code from text: `eval` and `new Function` do not work.
 The script runs in strict mode.
 A bot call that takes longer than 15 seconds does not fail the run.
-That call gives back `null`, `nnz.lastError` says the call took too long, and the script goes on.
+That call gives back `null`, `NomNomz.lastError` says the call took too long, and the script goes on.
 The log keeps 200 lines.
 After that, the log ends with a line such as "5 more console line(s) not shown."
 

@@ -31,10 +31,10 @@ Write the import with the library's import name after `@lib/`:
 ```js
 import { greet } from '@lib/my-greetings';
 
-nnz.api.chat.send(greet('chat'));
+NomNomz.api.chat.send(greet('chat'));
 ```
 
-The same line works in a script and in a Vue overlay.
+The same import works in a script and in a Vue overlay. Only a script has the `NomNomz.api.chat.send` call around it.
 A library may import another library.
 A library that imports itself, directly or through others, stops the build with "Import cycle".
 
