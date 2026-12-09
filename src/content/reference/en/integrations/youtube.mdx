@@ -50,25 +50,22 @@ The **Connected services** list has a **YouTube** row.
 | **Sign in again** | The saved YouTube login no longer works. |
 | **Sign in again (the saved login is unreadable)** | The bot cannot read the saved login. |
 
-Choose **Details** on the row to see the permission sets the channel allowed, such as **Permission sets: Manage your channel**.
-After you allow the analytics, the list also shows **Read your channel**, because the analytics need it.
 Choose **Reconnect** to sign in to Google again.
 
 ### Allow the member list and the analytics
 
 **Connect** asks only for **Manage your channel**.
 Two more permissions are separate, so a channel that does not need them never grants them.
-When you may connect services, **Details** shows **You can also allow:** with one button for each permission not yet granted.
+When you may connect services, a connected YouTube row says **Reconnect to also allow** and names each permission not yet granted.
 
-| Button | What it unlocks |
+| Permission | What it unlocks |
 | --- | --- |
 | **See your channel members** | The **YouTube members** tab on [People](/reference/community/people), the **\{channel.members\}** template value and the YouTube member count on the Supporters page. |
 | **See your YouTube analytics** | The **YouTube** view on [Analytics](/reference/community/analytics): views, watch time, subscribers gained and lost, and estimated revenue per day. |
 
-A button opens Google's consent page for that one permission.
-What the channel already allowed stays allowed.
-**Reconnect** on a connected channel asks for **Manage your channel** and both extra permissions on one consent page, so use it when you want all three.
-Until a permission is allowed, the **YouTube members** tab on People and the **YouTube** view on Analytics say so and point you back to **Details** on the YouTube row.
+**Reconnect** opens Google's consent page for **Manage your channel** and both extra permissions at once.
+You can untick one there, and what the channel already allowed stays allowed.
+Until a permission is allowed, the **YouTube members** tab on People and the **YouTube** view on Analytics say so and point you back to the YouTube row.
 The Supporters page leaves out the YouTube members count.
 Google must also give the bot access to the member list.
 Until it does, the members stay hidden even after you allow **See your channel members**.

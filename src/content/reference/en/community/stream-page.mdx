@@ -49,8 +49,9 @@ The **What viewers see** panel on the **Overview** tab holds "The title, categor
    The chosen category shows above the search box.
 3. Type a tag in **Tags** and press Enter.
    The tag shows above the box.
-4. Switch on each content label your stream has, under **Content labels**.
-5. Choose **Save changes**.
+4. Pick the stream language under **Language**.
+5. Under **Content labels**, choose **Change** and switch on each label your stream has.
+6. Choose **Save changes**.
    The changes go to the channel.
 
 **Discard** puts every field back as it was saved.
@@ -58,11 +59,11 @@ If the save fails, your edits stay in the form.
 
 | Field | What it holds |
 | --- | --- |
-| **Title** | Up to 140 characters. **Recent titles** lists the title **Set on your channel now** and up to five titles of earlier streams. Choose one to use it again. |
+| **Title** | Up to 140 characters. **Recent titles** unfolds up to five titles of earlier streams. Choose one to use it again. |
 | **Category** | The category Twitch knows. **Recent categories** lists the categories of earlier streams. |
 | **Tags** | Up to 10 tags. The box turns off at 10: "10 of 10 tags. The most Twitch allows." A tag that is already there is not added again. |
-| **Language** | Shown only: "Twitch sets the language. Change it in Twitch." |
-| **Content labels** | "Twitch shows these to viewers. Switch on what your stream has." |
+| **Language** | The language Twitch shows for the stream. The list has a **Find a language** search, and **Other** and **American Sign Language** among the choices. A moderator or the broadcaster changes it, and a VIP only reads it. |
+| **Content labels** | Closed, the line under the heading names the labels that are on, or says "None are on". **Change** opens the switches, and **Show** opens them read-only for someone who may not change them. |
 
 The content labels are **Politics and sensitive social issues**, **Strong language**, **Violent or graphic scenes**, **Gambling**, **Drugs or alcohol**, **Sexual themes** and **Paid promotion**.
 **Paid promotion** "Tells viewers the stream has a paid sponsor or ad."
@@ -146,7 +147,9 @@ If not, the tab shows "Pick a start and an end after it to save."
 
 **Raid a channel** on the **Raid rules** tab sends your viewers to another channel.
 
-1. Type the channel's name in the **Channel name** box and choose **Raid**.
+1. Type the channel's name in the **Channel name** box.
+   Once you pause, a list suggests Twitch channels that match what you typed, up to eight of them.
+   Choose one, or finish typing the name and choose **Raid**.
    The bot looks the channel up on Twitch.
 2. The dialog asks "Raid" with the channel name: "Your viewers go to this channel when the countdown ends, and your stream ends for them."
 3. Choose **Start raid**.
@@ -161,34 +164,35 @@ If Twitch cannot be reached, a message says "Twitch could not be asked. Try agai
 
 ## Set the raid rules
 
-The **Raid rules** panel lets you save preferences for scoring possible raid targets.
-For example, a preferred category can receive positive points, while a viewer band can favor channels of a size that suits your community.
-Each rule has **Points** and a **Reason** to explain that preference.
+The **Raid rules** card says "How the bot ranks channels to raid."
+Higher points are suggested first, and a rule at 0 does nothing.
+Each rule is a sentence with a points control and a short reason, filled in after "and show this reason:".
 
-The current **Raid a channel** form still asks you to enter a channel yourself; it does not display ranked suggestions or choose a target from these rules.
-Saving scoring preferences does not start or schedule a raid.
+The **Raid a channel** form still asks you to enter a channel yourself; its suggestions come from a Twitch search of what you typed, not from these rules.
+Saving the rules does not start or schedule a raid.
 
 A new channel starts with no rules and every point at 0.
+Beside each points value, the minus and plus buttons change it by 5, and a word names the strength, from **No effect** through **Small plus**, **Medium plus** and **Strong plus** to the same three for minus.
+The buttons stop at 100 and -100.
+You can also type an exact value, and the bot accepts anything from -1000 to 1000.
 
-| Group | What the rule sets |
+| Section | What the rule sets |
 | --- | --- |
-| **Preferred categories** | Points for each category you pick. **Points for other categories** holds the points for any other category. |
-| **Keywords** | Points for words, separated by commas, matched in a channel's **Tags**, **Title** or both. |
-| **Viewer bands** | Points for a viewer count between **Minimum viewers** and **Maximum viewers**. |
-| **Time since your last raid** | **Points if never raided**, points for each step of **Within days** since your last raid to a channel, and **Points for older raids**. |
-| **Who owes whom a raid** | **Points for one raid owed**, **Extra points per further raid owed**, and **Points when level**. |
-| **Points if you follow them** | Points for a channel you follow. |
+| **Games you like** | "When they play" a category you pick, the rule gives points. **Add category** adds a row, and "Any other game gives" holds the points for every other category. |
+| **Words in the title or tags** | Words you type and confirm with Enter, matched in the stream's **Title**, **Tags** or both. **Add keyword** adds a row, and **Show all words** unfolds a long list. |
+| **How big they are** | Points for a viewer count from **Fewest viewers** to **Most viewers**. **Add band** adds a row. |
+| **How long ago you raided them** | "A channel you never raided gives", points for each step of "Raided less than" a number of **Days** ago, and "Raided longer ago than every step above gives". **Add step** adds a row. |
+| **You and them** | Points for raids you owe each other, for being even, and for a channel you follow. |
 
-**Add category**, **Add keyword**, **Add band** and **Add step** add a row.
 **Remove** on a row removes it.
 Choose **Save rules** to save the whole set.
 
 The bot refuses a set that breaks a limit, and keeps the old rules.
-The reason shows in red beside the field.
+The reason shows in red under the rule.
 
 | Limit | The red text |
 | --- | --- |
-| Points stay between -1000 and 1000. | "Points must stay between -1000 and 1000." with the value. |
+| Points stay between -1000 and 1000. | "Points must stay between -1000 and 1000. Now:" with the value. |
 | A category rule needs a category. | "Pick a category for this rule." |
 | A keyword needs at least one word, and no empty word. | "Add at least one word to this keyword." or "One of the words is empty. Remove it." |
 | A keyword matches tags, the title, or both. | "Turn on tags or title, or this keyword never matches." |
@@ -212,7 +216,7 @@ The **Ads** tab holds **Run an ad**: "Starts an ad break on your channel."
 
 ## Put a clip on YouTube
 
-The **Clips** tab lists your Twitch clips, most viewed first, with the author, the date and the views.
+The **Clips** tab lists your Twitch clips, newest first, with the author, the date and the views.
 The tab shows to a moderator and up.
 The video goes to the broadcaster's YouTube channel.
 Choose **Show more clips** to load more.
@@ -238,6 +242,30 @@ At 0, every **Upload to YouTube** button is off until midnight Pacific time, whe
 | "Twitch gave no download for this clip." | The bot needs your permission to manage clips on Twitch. |
 | "The YouTube upload limit for today is used up." | Try again tomorrow. |
 | "The upload did not finish." | Try again. |
+
+## Run Guest Star
+
+Guest Star has its own page, **Guest Star**, under **Connections** in the settings sidebar.
+It lets guests join your stream from Twitch: you start a session, invite people and place them in slots, and Twitch holds all of it.
+A **Moderator** and up may read the page, and a **Lead moderator** and up may change anything on it.
+When Twitch has not allowed it yet, the page says to connect Twitch again and accept the Guest Star permission.
+
+The **Channel settings** card holds these settings, and **Save settings** saves them:
+
+| Setting | What it does |
+| --- | --- |
+| **Moderators can send guests live** | A moderator can move a ready guest onto the stream. |
+| **Separate audio in the browser source** | Each guest has their own audio channel in OBS. |
+| **Number of slots** | How many guests fit at once. |
+| **Group layout** | **Tiled**, **Screen share**, **Horizontal** or **Vertical**. |
+| **Make new browser source links** | The old links stop working when you save. |
+
+The **Session** card says "No session is running. Start one to invite guests." and offers **Start session**.
+**End session** asks first, because every guest leaves the session.
+The **Invites** and **Slots** cards show only while a session runs.
+**Invite a guest** asks for the guest's **Twitch user id**, and **Send invite** sends it.
+**Assign a guest** puts a guest who is ready in the waiting room into a **Slot**, and a slot's **Move** and **Remove** change the placement.
+**Remove** also offers to send the guest back to the waiting room.
 
 ## Related pages
 

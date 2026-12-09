@@ -15,7 +15,7 @@ So for an announcement when a poll ends, use the event values in that event resp
 
 The bot reads polls and predictions from your Twitch channel. For that, your Twitch connection needs two Twitch permissions: `channel:read:polls` for polls and `channel:read:predictions` for predictions. Your first Twitch sign-in does not ask for them. Without them, the helpers that read the running poll or prediction give nothing. The exceptions are `{poll.isActive}`, `{poll.isTie}` and `{prediction.isActive}`, which give `false`. These helpers read Twitch only, not other platforms.
 
-To check and grant them, open **Settings**, then **Integrations**. The page opens with a notice such as "1 more Twitch permission to grant" that lists every permission still missing. If `channel:read:polls` or `channel:read:predictions` is on that list, choose **Grant permissions**, open the link, enter the code on Twitch and approve. Sign in to Twitch as the streamer's own account when you approve, because the bot saves the permission on the account that approves the code.
+To check and grant them, open **Settings**, then **Integrations**. The page opens with a notice such as "1 more Twitch permission to grant" that counts the permissions still missing. Choose **Grant permissions**, and **Show the Twitch permission names** in the dialog lists them. If `channel:read:polls` or `channel:read:predictions` is on that list, choose **Continue to Twitch**, then **Open Twitch**, enter the code if Twitch asks for one, and select **Authorize**. Sign in to Twitch as the streamer's own account when you approve, because the bot saves the permission on the account that approves the code.
 
 ## The poll running now
 

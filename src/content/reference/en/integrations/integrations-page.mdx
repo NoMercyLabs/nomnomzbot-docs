@@ -1,13 +1,13 @@
 ---
 title: Integrations page
-description: See every outside service your channel uses, connect or reconnect one, allow more permissions, and disconnect it safely.
+description: See every outside service your channel uses, connect or reconnect one, and disconnect it safely.
 ---
 
 The **Integrations** page lists the outside services your channel uses, such as Spotify, YouTube, Kick, Patreon, Treatstream and Shopify.
-Each service has one row that shows whether it works, which account it uses, and what it may do for you.
+Each service has one row that shows whether it works and which account it uses.
 You open it under **Settings**, and its heading reads **Connected services**.
 
-Use this page to connect a service, fix one that stopped working, give it more permissions, or cut it off.
+Use this page to connect a service, fix one that stopped working, or cut it off.
 Each service keeps its own setup guide: [Spotify](/reference/integrations/spotify), [YouTube](/reference/integrations/youtube), [Discord](/reference/integrations/discord), [OBS](/reference/integrations/obs), [VTube Studio](/reference/integrations/vtube-studio) and [supporter sources](/reference/integrations/supporter-sources).
 This page explains what the rows and buttons have in common.
 
@@ -16,14 +16,17 @@ This page explains what the rows and buttons have in common.
 | What | Who may do it |
 | --- | --- |
 | Open the page and see the rows | A **Moderator** and up |
-| Connect, reconnect, allow more permissions, disconnect, and manage the Spotify app | An **Editor** and up |
+| Connect, reconnect, disconnect, and enter the Spotify app | An **Editor** and up |
 
 Without that right, you see the rows but no buttons.
 The roles are explained on [Permissions](/reference/settings/permissions).
 
 ## Read a row
 
-A row shows the service's logo and name, a short description, a status badge, and the account it is connected as.
+The list has two groups.
+**In use** holds the services that are connected, and **You can add** holds the rest.
+A row shows the service's logo and name, a status badge, and one line under the name.
+For a connected service that line is the account it uses, and for the others it says what the service does.
 The badge tells you what to do next.
 
 | Badge | What it means | What to do |
@@ -34,49 +37,63 @@ The badge tells you what to do next.
 | **Sign in again (the saved login is unreadable)** | The bot could not read the sign-in it saved. | Choose **Reconnect**. |
 | **Signed in only** | You signed in, but the service holds no permissions for the bot to act. | Choose **Reconnect** and accept the permissions. |
 
-Sign in again and the unreadable login both show the row in the attention color.
+The two sign-in badges draw the row in the attention color.
 You can fix both yourself, so they appear here and not only in a log.
-Twitch is your main account and always shows as the signed-in account.
-It has no **Disconnect** button on this page.
 
-## See the details
-
-When the bot knows more about a service, the row has a **Details** button.
-It opens a short list.
-
-- **Permission sets** names the groups of permissions you gave the service, in plain words. For Spotify these are **Control playback**, **Read your library** and **Play in the browser**.
-- **Can do** lists what the service allows right now, such as control playback or read your library.
-- **Last sync** shows the date and time of the last successful sync.
-- **You can also allow** shows buttons for permissions you have not given yet. Today YouTube offers **See your channel members** and **See your YouTube analytics**.
-
-A permission set is a bundle you accept on the service's own page.
-Giving only what a feature needs keeps the rest closed.
-Choosing one **You can also allow** button sends you to the service to approve that one set.
+A connected row can also say **Reconnect to also allow**, followed by the permissions the service still offers.
+Today only YouTube does, with **See your channel members** and **See your YouTube analytics**.
+A reconnect asks for the main permissions and every extra one in one go, and you can still untick one on the service's own page.
 
 ## Connect a service
 
 1. Find the row and choose **Connect**.
 2. A window opens on the service's own sign-in page.
 3. Sign in and accept the permissions.
-4. Return to the dashboard. The badge changes to **Connected**.
+4. Return to the dashboard. The row moves to **In use** and shows the account.
 
 The bot never sees your password.
 It only keeps the permission the service gives it.
 If something goes wrong, a red line appears under the list with the reason.
 
-### Reconnect
-
 On a connected service the same button reads **Reconnect**.
 Use it when the badge says **Sign in again**, or when you want to grant more permissions.
-A reconnect asks for the main permission set and every extra one the service offers in one go.
-You can still untick a set on the service's own page.
 
-### Shopify needs your shop name
+### Services that ask for details first
 
-The Shopify row has a **Shop name** field.
-Type your shop name first.
-**Connect** stays grayed out until the field has text.
-The field disappears once the shop is connected.
+Spotify and Shopify ask for one thing before the sign-in page opens, so **Connect** opens a dialog first.
+The dialog is titled **Connect** followed by the service name, or **Reconnect** followed by the name on a connected service, and its button reads **Continue to** followed by the name.
+
+The Shopify dialog has a **Shop name** field.
+Type the part before `.myshopify.com`; for `my-store.myshopify.com`, type `my-store`.
+The button stays grayed out until the field has text.
+
+The Spotify dialog asks for the **Client ID** and **Client secret** of your own Spotify app, and it opens only when it is needed.
+A bot with a shared Spotify app goes straight to Spotify, unless you already saved your own app, and then the dialog shows its **Client ID**.
+Above the two fields, numbered setup steps say where to go in Spotify, what to select and which redirect address to paste, with a copy button beside the address.
+With an app already saved, the steps start folded behind **Show the setup steps**, and **Hide the setup steps** folds them again.
+A step that sends you to the service's developer page has an **Open this page** button.
+The saved secret is never shown again, so the field says "Saved. Type a new one to replace it." and stays empty unless you type a new one.
+The button grays out until both fields have text, or until the saved app is complete and you changed nothing.
+[Spotify](/reference/integrations/spotify) walks through the steps.
+
+### Twitch
+
+Twitch is the account you signed in with, so its row sits under **In use**.
+**Reconnect** on the Twitch row opens a guided dialog titled **Reconnect Twitch**, and **Connect** opens one titled **Connect Twitch**.
+Choose **Continue to Twitch**, then **Open Twitch** and sign in as the channel owner.
+If Twitch asks for a code, enter the one the dialog shows; the **Copy code** button copies it.
+Select **Authorize** on Twitch, and the dialog updates by itself and says **Twitch is connected**.
+Close it with **Done**, or stop with **Cancel**.
+These buttons show for an **Editor** and up.
+
+### Missing Twitch permissions
+
+Some features need Twitch permissions the connection does not have yet, such as the ads and charity reads.
+Then a notice at the top of the page counts them, for example "1 more Twitch permission to grant".
+Choose **Grant permissions** to open the same guided dialog, titled **Give the bot more Twitch permissions**.
+It lists in plain words what the bot gains, and **Show the Twitch permission names** unfolds the exact names.
+Nothing you already allowed changes.
+The notice shows for a **Moderator** and up.
 
 ### OBS shows Set up
 
@@ -87,7 +104,7 @@ See [OBS](/reference/integrations/obs) for the steps.
 ## Disconnect a service
 
 1. Choose **Disconnect** on the row.
-2. The bot counts what depends on the service right now and shows it in a dialog titled **Disconnect** followed by the service name.
+2. The bot counts what depends on the service right now and shows it in a dialog titled **Disconnect** followed by the service name and a question mark.
 3. Read the list. The dialog says these parts of your channel stop working until you connect again.
 4. Confirm with **Disconnect**, or close the dialog to keep the service.
 
@@ -96,27 +113,11 @@ A count that reads "at least" is a minimum, because the bot could not count ever
 After you confirm, a message says the service is disconnected.
 You can connect it again at any time.
 
-## The Spotify app panel
+Twitch has a **Disconnect** button too.
+Its dialog says the bot leaves your Twitch chat, that Twitch alerts, channel points and moderation stop until you connect it again, and that you can still sign in with Twitch.
 
-The Spotify row has an extra panel for the Spotify app the bot uses to ask for permission.
-It is shown only to people who can manage integrations.
-Its title tells you which app is in use.
-
-| Title | Meaning | Button |
-| --- | --- | --- |
-| **Your own Spotify app** | Your own app is saved. The detail shows the last four characters of its client ID. | **Edit** |
-| **The shared Spotify app** | Every channel on this bot uses the operator's app. | **Use your own Spotify app** |
-| **No Spotify app yet** | No shared app exists and you saved none. | **Add your Spotify app** |
-
-The button opens a dialog with **Client ID** and **Client secret**.
-**Save** replaces both values.
-The secret is stored sealed and never shown again, so the field only says a secret is stored.
-Leave the secret blank in the field only if you plan to type a new one.
-**Remove my app** deletes your own app.
-When a shared app exists, the button reads **Use the shared app** and returns you to it.
-
-When Spotify is not connected, no shared app exists and you saved no app, the dialog opens by itself, because nothing else can make Spotify work.
-For the Spotify side of setup, see [Spotify](/reference/integrations/spotify).
+One streaming platform always stays connected.
+On the last one, **Disconnect** is grayed out, and the row says this is your only streaming platform and to connect another one first.
 
 ## Related pages
 
