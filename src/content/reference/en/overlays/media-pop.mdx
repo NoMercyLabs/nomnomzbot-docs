@@ -9,9 +9,21 @@ Each step says what to show, where, and how big.
 
 ## Set it up
 
-1. Open **OBS**, choose **Overlays in OBS**, find **Media Pop**, and choose **Connect**.
-2. Add the address as an OBS **Browser** source at 1920 x 1080 (or your canvas size).
-3. Add a **Show media** step to a reward, command or any other [pipeline](/reference/commands/pipelines).
+1. In the dashboard, open **OBS** in the left menu and choose **Overlays in OBS**.
+2. Find **Media Pop** and choose **Connect**.
+3. Add the address as an OBS **Browser** source at 1920 x 1080 (or your canvas size).
+
+## Add it to a channel point reward
+
+1. In the dashboard, open **Channel points** in the left menu.
+2. Click your reward, or make one with **New reward**.
+3. Under **Reaction**, choose **Actions**.
+4. Choose **Add actions instead**.
+5. In the step list, pick **Show media**.
+6. The step opens under the reward. Paste your link in **Links**, or pick a file.
+7. Choose **Save changes**.
+
+A command, a timer or any other [pipeline](/reference/commands/pipelines) can use the same **Show media** step.
 
 The first time a **Show media** step runs, the bot adds the Media Pop widget to your channel if it is missing.
 If no browser source has the widget open, the step fails with a message that says so.
@@ -35,11 +47,11 @@ Link fields accept template variables, so a command can pass what a viewer typed
 
 All numbers are pixels of the browser source.
 
-- **X** and **Y**: distance from the left and top edges. Leave blank to center the pop.
+- **X position** and **Y position**: distance from the left and top edges. Leave blank to center the pop.
 - **Width** and **Height**: the size of the box. Leave blank to use the defaults in the widget settings (480 x 270).
-- **Fit**: **contain** shows the whole picture, **cover** fills the box and crops, **fill** stretches it.
-- **Animation**: pop, fade, slide up or none.
-- **Duration**: how long it stays, 500 to 60000 milliseconds. The default is 5000.
+- **Fit**: **Whole picture** shows all of it, **Fill and crop** fills the box and cuts the edges, **Stretch** changes its shape.
+- **Animation**: Pop, Fade, Slide up or None.
+- **Duration (ms)**: how long it stays, 500 to 60000 milliseconds. The default is 5000.
 - **Volume**: 0 to 100 for video sound. The default is 0, which is silent.
 
 Several pops can be on screen at once, each in its own place.
@@ -47,7 +59,7 @@ Several pops can be on screen at once, each in its own place.
 ## Example: one reward, one clip
 
 Make a channel point reward named "Desperate Jim Carrey".
-Add a **Show media** step with the link `https://klipy.com/gifs/insane-insanity-1`.
+Follow [the steps above](#add-it-to-a-channel-point-reward) and paste `https://klipy.com/gifs/insane-insanity-1` in **Links**.
 Set a width and height, then choose where it sits.
 Redeem the reward to test it.
 Other rewards use their own **Show media** steps with their own sources and places, all through the same widget.
