@@ -178,6 +178,7 @@ export const navStructure: Record<string, NavGroupDef[]> = {
         'settings/permissions',
         'settings/readability',
         'settings/white-label-bot',
+        'settings/ad-scheduler',
         'settings/your-data-and-privacy',
         'settings/resource-limits',
         'settings/channel-management',

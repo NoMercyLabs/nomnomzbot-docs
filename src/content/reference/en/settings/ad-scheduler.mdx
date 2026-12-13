@@ -1,0 +1,87 @@
+---
+title: Ad scheduler
+description: Let the bot delay an ad while chat is busy, run one when chat is quiet, and aim for a number of ads per hour.
+---
+
+The **Ad scheduler** page decides when ads run on your Twitch channel.
+Open **Settings** in the sidebar, then **Ad scheduler** in the **Bot** group.
+
+The bot acts only while you are live.
+When you are offline, it does nothing and makes no calls to Twitch.
+
+## Who can use this page
+
+Only the **Broadcaster** can open the page.
+The page can start ads on your channel, so moderators and editors do not see it.
+
+## Platforms
+
+Ad control works on Twitch.
+Kick, YouTube and X Live show "Not supported", because those platforms give the bot no ad control.
+On those platforms the page only shows the chat numbers.
+
+## Right now
+
+The **Right now** panel shows:
+
+| Row | What it shows |
+| --- | --- |
+| **Chat messages per minute** | How busy chat is, with a recent average. |
+| **Different chatters** | How many people are talking. |
+| **Next ad** | When Twitch plans the next ad. |
+| **Last decision** | What the bot did last, and why. |
+
+If Twitch refuses a request, the panel shows the refusal.
+If the bot stopped trying, save the page again to let it retry.
+
+## Mode
+
+| Mode | What the bot does |
+| --- | --- |
+| **Off** | Leaves your ads alone. |
+| **Warn only** | Tells chat and your overlays that an ad is coming. Nothing else changes. |
+| **Delay only** | Snoozes the next ad while chat is busy, or just after a big moment. |
+| **Full** | Does all of Delay only, and also runs an ad when chat is quiet and one is due. |
+
+**Full** needs the switch **Yes, the bot may start ads on my channel**.
+Without that switch, the page does not save Full mode.
+
+## When
+
+| Setting | Default | Range |
+| --- | --- | --- |
+| **Busy above (messages per minute)** | 20 | up to 1000 |
+| **Quiet below (messages per minute)** | 5 | must be lower than Busy |
+| **Hold off after an event (minutes)** | 10 | up to 60 |
+| **Most snoozes per stream** | 3 | up to 10 |
+| **Ads per hour to aim for** | 0 (no target) | 0 to 6 |
+
+The bot snoozes an ad only when the ad is less than 5 minutes away.
+Twitch also limits snoozes; when none are left, the bot cannot delay the ad.
+
+## Ads per hour
+
+The target works only in **Full** mode, with the switch on.
+
+Say you set 2 ads per hour.
+That is one ad every 30 minutes.
+If 30 minutes have passed since the last ad (or since you went live), and Twitch's next ad is more than 5 minutes away, the bot runs an ad.
+It does this only when chat is quiet and no hold-off is active.
+
+Set it to 0 to switch the target off.
+
+## Never run an ad after
+
+Tick the moments when an ad must wait:
+
+- **A raid**
+- **A hype train**
+- **A burst of Twitch gift subs**
+- **A goal reached**
+
+After a ticked moment, the bot holds off for the minutes set in **Hold off after an event**.
+
+## Save
+
+Select **Save**.
+If a value is out of range, or Quiet is not lower than Busy, the page refuses to save and says why.
