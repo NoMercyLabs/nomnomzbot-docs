@@ -103,6 +103,7 @@ export const navStructure: Record<string, NavGroupDef[]> = {
         'overlays/set-up-overlays',
         'overlays/obs-browser-source',
         'overlays/widgets-and-alerts',
+        'overlays/media-pop',
       ],
     },
     {

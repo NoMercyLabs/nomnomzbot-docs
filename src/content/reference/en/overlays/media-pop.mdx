@@ -1,0 +1,53 @@
+---
+title: Media Pop
+description: Show any picture, GIF or video clip on stream from a channel point reward, a command or any pipeline, at the place and size you choose.
+---
+
+Media Pop shows one picture, GIF or video clip on your stream each time a **Show media** step runs.
+One Media Pop widget serves every reward and command on your channel.
+Each step says what to show, where, and how big.
+
+## Set it up
+
+1. Open **OBS**, choose **Overlays in OBS**, find **Media Pop**, and choose **Connect**.
+2. Add the address as an OBS **Browser** source at 1920 x 1080 (or your canvas size).
+3. Add a **Show media** step to a reward, command or any other [pipeline](/reference/commands/pipelines).
+
+The first time a **Show media** step runs, the bot adds the Media Pop widget to your channel if it is missing.
+If no browser source has the widget open, the step fails with a message that says so.
+That way nobody is told a clip played when nobody could see it.
+
+## What a step can show
+
+| Source | Notes |
+| --- | --- |
+| An uploaded file | Pick a picture or video from your files, or upload one right in the step. Videos (MP4 or WebM) can be up to 25 MB, pictures up to 8 MB. |
+| A Klipy page link | For example `https://klipy.com/gifs/insane-insanity-1`. The bot reads the real file link from the page. |
+| A direct file link | A `.gif`, `.webp`, `.png`, `.jpg`, `.mp4` or `.webm` file on Klipy, Tenor or Giphy. |
+
+Only HTTPS links on those sites are accepted.
+Tenor and Giphy page links are not supported yet. Use their direct file links.
+
+Add several sources to one step and the bot picks one at random each time.
+Link fields accept template variables, so a command can pass what a viewer typed.
+
+## Place and size
+
+All numbers are pixels of the browser source.
+
+- **X** and **Y**: distance from the left and top edges. Leave blank to center the pop.
+- **Width** and **Height**: the size of the box. Leave blank to use the defaults in the widget settings (480 x 270).
+- **Fit**: **contain** shows the whole picture, **cover** fills the box and crops, **fill** stretches it.
+- **Animation**: pop, fade, slide up or none.
+- **Duration**: how long it stays, 500 to 60000 milliseconds. The default is 5000.
+- **Volume**: 0 to 100 for video sound. The default is 0, which is silent.
+
+Several pops can be on screen at once, each in its own place.
+
+## Example: one reward, one clip
+
+Make a channel point reward named "Desperate Jim Carrey".
+Add a **Show media** step with the link `https://klipy.com/gifs/insane-insanity-1`.
+Set a width and height, then choose where it sits.
+Redeem the reward to test it.
+Other rewards use their own **Show media** steps with their own sources and places, all through the same widget.
