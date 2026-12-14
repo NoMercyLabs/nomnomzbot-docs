@@ -10,25 +10,27 @@ The two panels serve different jobs.
 **Rewards** defines what viewers can request and what the bot does; **Pending rewards** is the list you work through during the stream.
 Twitch channel points are separate from the bot's own [channel currency](/reference/economy/currency-and-balances).
 
-## Start with a reward you can manage
+## Make a new reward
 
 Before trying this, check [what the bot needs from Twitch](#what-the-bot-needs-from-twitch) and [who can use this page](#who-can-use-this-page).
 Changing a reward requires the **Editor** or **Broadcaster** role by default, and the reward must be available on Twitch before you can redeem it.
 
-Rewards get into the **Rewards** list when you make them on Twitch: the bot imports them from your channel.
-A reward made on Twitch is imported as one another app made, so the bot cannot change it, but it can copy it.
-The bot imports your Twitch rewards when you open the list, at most once every six hours, so a new reward can take up to about six hours to show up.
-The first reward you can change is therefore a copy:
-
-1. Make the reward on Twitch, and wait for it to appear in **Rewards**.
-2. Choose **Edit** on its row, then choose **Duplicate**.
-   The copy belongs to the bot, and it starts switched off.
-3. Choose **Edit** on the copy.
+1. Choose **New reward**.
+2. Type the **Name** and the **Cost in points**.
+3. Under **Reaction**, choose what the bot does.
    For a simple first reaction, select **Text**, enter `Thanks for redeeming this reward!` in **Chat reply**, and leave **Send the reply to** on **Twitch chat**.
-4. Choose **Save**, switch the copy on, then redeem it from Twitch chat to check that the bot posts the reply.
+4. Check the [limits](#set-limits). A new reward starts with them filled in.
+5. Choose **Create reward**, then redeem it on Twitch to check that the bot posts the reply.
 
-To make more rewards, use **Duplicate** on any reward, change the copy's name and settings, then switch it on when it is ready.
 A **Not on Twitch** badge means viewers cannot redeem that reward yet.
+
+### Rewards you made on Twitch
+
+The bot imports the rewards you made on Twitch.
+It does so when you open the list, at most once every six hours, so a new one can take up to about six hours to show up.
+Twitch lets only the app that made a reward change it, so the bot cannot change these.
+To get one you can change, choose **Edit** on its row, then **Duplicate**.
+The copy belongs to the bot, and it starts switched off.
 
 For a reward that reads the viewer's own message, enable **Viewer must type a message**, then switch the reward on in **Rewards that speak** on [Text to speech](/reference/audio/text-to-speech).
 For a sound or a series of actions, choose **Actions** and pick a saved [pipeline](/reference/commands/pipelines), a command or an action.
@@ -128,9 +130,14 @@ It can use helpers in braces, listed on [Variables and templates](/reference/com
 
 ### Set limits
 
-The **Limits** group is collapsed each time the dialog opens.
-Its header shows the limits that are set, and **Paused** when the reward is paused, for example "5 per stream · 30s cooldown".
-With none of these, it shows "No limits".
+The **Limits** group is at the end of the form and is collapsed when the dialog opens.
+Its header shows the limits that are set, for example "5 per stream · 30s cooldown".
+With none, it shows "No limits".
+
+A new reward starts with limits, because they are easy to forget:
+100 redeems per stream, 5 per viewer per stream, and a 60 second cooldown.
+Open **Limits** to change them, or empty a box for no limit.
+The timer starts empty.
 
 | Field | What it sets |
 | --- | --- |
@@ -139,7 +146,7 @@ With none of these, it shows "No limits".
 | **Cooldown in seconds** | "Seconds to wait between any two redeems." |
 | **Timer in seconds** | A countdown that starts when a viewer buys the reward. The longest timer is 86,400 seconds (24 hours); a longer value is cut to that. |
 
-An empty box keeps the limit the reward has now. Type 0 to clear a limit.
+An empty box means no limit. When you empty a box that had a limit and choose **Save**, the limit is cleared.
 For a **Not on Twitch** reward, **Color** and the per-stream, per-viewer and cooldown limits do not save. The timer and the other fields do.
 
 <details>
