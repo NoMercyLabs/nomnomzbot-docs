@@ -3,30 +3,37 @@ title: Bans and blocked terms
 description: See who is banned in your channel and unban them, and block or unblock the words and phrases Twitch holds back from chat.
 ---
 
-Use a ban when a person should no longer be able to chat, and a blocked term when a word or phrase needs Twitch's moderation check wherever it appears.
-NomNomzBot shows Twitch's current lists on **Banned people** and **Blocked terms**, both in the **Access** group of **Settings**.
-These pages manage what Twitch enforces, rather than a separate list kept only by the bot.
+To let someone chat again, open **Banned people** in the **Moderation** group of the sidebar.
+The words and phrases Twitch holds back from your chat are on **Blocked terms**, in the same group.
+Both pages show Twitch's own lists, so a ban made on Twitch itself is there too, and what you change here changes on Twitch right away.
 
-You apply a new ban from a person's [profile](/reference/community/people) or the [Chat page](/reference/community/chat-page).
-Return to **Banned people** when you want to review the list or let someone chat again.
-For rules that delete messages or trigger a timeout automatically, use [chat filters](/reference/moderation/automod-and-chat-filters).
-
-| Page | What it holds |
-| --- | --- |
-| **Banned people** | Everyone permanently banned in your channel, as Twitch holds the list. |
-| **Blocked terms** | The words and phrases Twitch holds back from your chat. |
+You give a new ban somewhere else: on a person's [profile](/reference/community/people) or on the [Chat page](/reference/community/chat-page).
 
 ## What must be connected first
 
-**Banned people** reads the list through your own Twitch connection as broadcaster.
-When that connection is stale or missing, the panel shows an error instead of an empty list.
+Both pages need Twitch permissions, and which ones you still have to give depends on how you signed in.
 
-**Unban**, **Block**, **Unblock** and the **Blocked now** list run on the Twitch account of the person who uses them.
-Twitch must have made that person a moderator of your channel, or Twitch refuses the action.
+As the streamer, your first sign-in does not ask for them, so you grant them once:
+
+1. Open **Settings** and go to **Integrations**.
+2. Choose **Grant permissions** in the notice at the top.
+3. Approve on Twitch, signed in as the channel owner.
+
+[Missing Twitch permissions](/reference/integrations/integrations-page#missing-twitch-permissions) shows each step.
+This also lets your moderators see **Banned people**, because Twitch gives that list only through the streamer's own connection.
+
+As a moderator, you unban people and work with blocked terms through your own Twitch account.
+You must be a moderator of the channel on Twitch.
+If you have no channel of your own on this bot, **Continue as moderator** on the [sign-in page](/reference/getting-started/sign-in) asks for the permissions you need.
+If you signed in another way, sign out and choose it there.
+
+If you do have your own channel on this bot, the bot uses the Twitch permissions you gave there, also when you moderate for someone else.
+Open your own channel with the channel switcher at the top of the sidebar, and follow the three steps above as its streamer.
 
 ## Who can use these pages
 
-The roles below are the defaults and can be adjusted on [Permissions](/reference/settings/permissions).
+Your role in NomNomzBot decides which buttons you see.
+These are the defaults:
 
 | Who | What they may do |
 | --- | --- |
@@ -35,76 +42,123 @@ The roles below are the defaults and can be adjusted on [Permissions](/reference
 | An **Editor** | All of the above. |
 | The **Broadcaster** | All of the above. |
 
-Someone who may not unban sees the list without the **Unban** button.
-Someone who may not block sees the **Blocked now** list only, without the **Block a word or phrase** panel and without **Unblock**.
+The streamer can give you a higher role on [Permissions](/reference/settings/permissions).
+You can also moderate a channel whose streamer has not set up NomNomzBot, and [other rules apply there](#moderate-a-channel-that-has-not-set-up-nom-nomz-bot).
 
 ## See who is banned
 
-1. Open **Banned people** in the settings.
-   The page shows the **Banned people** panel.
-2. Read each row.
-   A row shows the person's name and a line like "Banned by Stoney_Eagle 2 hours ago", with the name of the moderator who banned them.
-   When the ban has a reason, the line shows the reason, then a dot, then "Banned by Stoney_Eagle 2 hours ago".
-
-The list shows permanent bans only.
-A timeout does not appear here.
+Open **Banned people**.
 The newest ban is at the top.
+Under each name you read which Twitch account the ban came from and when, for example "Twitch · Banned by your_moderator 2 hours ago".
+A Twitch ban the bot gives by itself comes from the streamer's account, so it shows the streamer's name.
+If the ban has a reason, from a person or from the bot, it stands before "Banned by".
 
-When nobody is banned, the panel shows "Nobody is banned in your channel."
+These are permanent bans only, so someone in a timeout is not in the list.
+[Kick bans](#kick-bans) are not in it either.
 
 ## Unban a person
 
+**Unban** works at once, without asking you to confirm.
+If you pick the wrong person, ban them again.
+An unban lifts only the ban, so Twitch's own AutoMod and your [chat filters](/reference/moderation/automod-and-chat-filters) still act on what the person writes next.
+
 1. On **Banned people**, find the person's row.
 2. Choose **Unban**.
-   The person can chat again, and the row leaves the list.
-
-**Unban** asks for no confirmation.
-Banning the person again undoes it.
-If the unban fails, the page shows "`{name}` could not be unbanned." with the person's name in place of `{name}`.
+   The row leaves the list, and the person can chat again on the platform the row names.
 
 ## Block a word or phrase
 
-For example, you can add an unwanted promotional phrase here instead of deleting each occurrence by hand.
-This adds the phrase to Twitch's blocked terms; it does not create one of NomNomzBot's custom filters.
+A blocked term is a Twitch rule: Twitch itself holds back messages that contain it.
+If you want the bot to delete messages or time people out by your own rules, use [chat filters](/reference/moderation/automod-and-chat-filters) instead.
 
-1. Open **Blocked terms** in the settings.
-   The page shows the **Block a word or phrase** panel and the **Blocked now** list.
-2. Type the word or phrase in the field.
-   **Block** becomes active.
+You need the **Lead moderator** role or higher to block a term.
+
+1. Open **Blocked terms**.
+2. Under **Block a word or phrase**, type the text, for example a promotional phrase that keeps coming back.
 3. Choose **Block**, or press Enter.
-   The term appears in **Blocked now**, and the field empties.
-
-Spaces at the start and end of the text drop out.
-A field with only spaces keeps **Block** off.
-If Twitch refuses the term, the page shows "The term could not be blocked:" with the reason.
-
-When the list is empty, it shows "Nothing is blocked yet."
+   The term appears in **Blocked now**, and the field empties for the next one.
 
 ## Unblock a word or phrase
 
+You need the **Lead moderator** role or higher here too.
+
+**Unblock** works at once, without asking you to confirm.
+If you remove the wrong term, block it again.
+Unblocking changes only the blocked terms, so anyone who is banned stays banned.
+Twitch's own AutoMod or one of your [chat filters](/reference/moderation/automod-and-chat-filters) can still stop a message with that phrase.
+
 1. On **Blocked terms**, find the term in **Blocked now**.
 2. Choose **Unblock**.
-   The term leaves the list, and Twitch no longer holds it back.
+   The term leaves **Blocked now**, and is no longer a blocked term on Twitch.
 
-**Unblock** asks for no confirmation.
-Blocking the term again undoes it.
-If it fails, the page shows "The term could not be unblocked:" with the reason.
+## YouTube bans
+
+**Banned people** also lists the permanent YouTube bans the bot gave.
+YouTube gives the bot no list of its bans, so a ban made in YouTube itself is missing here.
+
+A YouTube row says "YouTube · Banned through the bot 2 hours ago", without a reason or a moderator.
+When the bot does not know the person's YouTube name, you see their YouTube channel ID instead.
+
+**Unban** on such a row uses the channel's [YouTube connection](/reference/integrations/youtube), and it works while you are offline too.
+
+## Kick bans
+
+**Banned people** does not show Kick bans, not even the ones the bot gave.
+Look them up and lift them on Kick itself.
+
+## Moderate a channel that has not set up NomNomzBot
+
+When the streamer has not set up NomNomzBot, every Twitch moderator of the channel may block and unblock terms, as Twitch allows.
+You do not need to be a lead moderator there.
+
+**Banned people** cannot load in that channel, because the bot has no Twitch connection from the streamer to read the list with.
 
 ## Troubleshooting
 
 ::Troubleshooting
 
-**A list shows an error instead of rows.**
-The page shows "The banned people could not be loaded." or "The blocked terms could not be loaded."
-Choose **Try again** in the panel to load the list from Twitch again, which helps when Twitch was briefly unreachable.
-Trying again does not help when the broadcaster's Twitch connection is stale or missing, or when the Twitch account you use is not a Twitch moderator of the channel.
-In the first case, the broadcaster signs out and signs in again with **Continue as broadcaster**, as [Sign in](/reference/getting-started/sign-in) explains.
-The **Connections** panel on **Home** shows the Twitch row for that connection, as [Connect platforms](/reference/getting-started/connect-platforms) explains.
-In the second case, have the broadcaster make that account a moderator on Twitch.
+**"The banned people could not be loaded."**
+Choose **Try again** first, which helps when Twitch was briefly unreachable.
+If the error stays, the streamer's Twitch connection has stopped working or lacks a permission.
+The streamer opens **Settings**, goes to **Integrations** and chooses **Grant permissions** in the notice at the top.
+If there is no notice, **Reconnect** on the **Twitch** row does the same job.
+The **Connections** panel on **Home** also has a Twitch row for that connection, as [Connect platforms](/reference/getting-started/connect-platforms) explains.
+
+**"The blocked terms could not be loaded."**
+Choose **Try again** first here too.
+If the error stays, your own Twitch account is the one to check.
+It must be a moderator of the channel on Twitch, or the broadcaster's own account, and it needs the permissions from [What must be connected first](#what-must-be-connected-first).
+
+**An unban, block or unblock fails.**
+A message names the person who "could not be unbanned", or says "The term could not be blocked:" or "The term could not be unblocked:" with the reason.
+On a YouTube row, check the channel's [YouTube connection](/reference/integrations/youtube).
+On a Twitch row or a term, check your own Twitch account.
+It must be a moderator of the channel on Twitch, or the broadcaster's own account, and it needs the permissions from [What must be connected first](#what-must-be-connected-first).
+
+**An unban, block or unblock still fails, and you moderate here with your own channel on this bot.**
+First grant the permissions in your own channel, as [What must be connected first](#what-must-be-connected-first) describes.
+Then try again.
+If it still fails, sign out and choose **Continue as moderator**.
+
+**"Banned by" shows the streamer, but the streamer did not give the ban.**
+The bot gave it by itself, or a moderator gave it from a person's [profile](/reference/community/people).
+Both kinds of ban go out through the streamer's Twitch account.
+
+**The Unban or Unblock button is missing.**
+Your role may not use it, as [Who can use these pages](#who-can-use-these-pages) shows.
+On **Blocked terms**, a **Moderator** sees only the **Blocked now** list, without the **Unblock** button and without the **Block a word or phrase** panel.
+
+**The Block button is grayed out.**
+The field is empty or holds only spaces.
+Spaces before and after your text are dropped when you block it.
+
+**The list is empty.**
+"Nobody is banned in your channel." and "Nothing is blocked yet." mean the list loaded and has nothing in it.
+Someone can still be banned on Kick, because [Kick bans](#kick-bans) do not show here.
 
 ::
 
 ## Related pages
 
-- [Linked channels](/reference/moderation/linked-channels) covers shared bans and network blocks of accounts from other servers. It does not share blocked terms.
+- [Linked channels](/reference/moderation/linked-channels) covers bans shared with other channels and servers, and accounts an admin of your own NomNomzBot server blocks.
 - [AutoMod and chat filters](/reference/moderation/automod-and-chat-filters) covers the bot's own filters, which delete messages on top of the Twitch list.

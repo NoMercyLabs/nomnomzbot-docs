@@ -5,13 +5,13 @@ description: Read your saved pick lists, a list typed in the reply, or a named c
 
 Helpers on this page: `{list.*}`, `{count.*}`.
 
-Most of these helpers read a list you saved on [Pick lists](/reference/commands/pick-lists); three read a list you type into the helper itself, and `{count.<key>}` reads a named counter.
+Most of these helpers read a [pick list](/reference/commands/pick-lists) you saved on the **Random Responses** page; three read a list you type into the helper itself, and `{count.<key>}` reads a named counter.
 They work in commands, event responses, timers, pipeline steps, Discord notifications and webhook bodies.
 They do not work in a viewer's own text.
 
 ## Before you use them
 
-A saved list is found by its name, so type the name exactly as it is saved on **Pick lists**.
+A saved list is found by its name, so type the name exactly as it is saved on **Random Responses**.
 When no list has that name, the helper reads it as an empty list: `{list.length:snacks}` gives `0`, `{list.contains:snacks|chips}` gives `false`, and a helper that gives an entry gives empty text.
 
 That is different from a helper written the wrong way.

@@ -5,6 +5,8 @@ dist/
 !.yarn/releases
 !.yarn/plugins
 *.log
+# Atlas acceptance results are the audit trail; they belong in git.
+!docs-work/results/*.log
 # NomNomzBot has no Kotlin or Gradle code; the KMP app is gone (2026-10-21).
 *.kt
 *.kts

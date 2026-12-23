@@ -3,40 +3,55 @@ title: Store
 description: Add, edit, switch off and delete store items that viewers buy with the channel currency, and see what a purchase does.
 ---
 
-The store connects [channel currency](/reference/economy/currency-and-balances) to things a viewer can trigger, such as a command or pipeline.
-An item sets the price, who can buy it, and limits such as stock or a cooldown.
-You configure items on the **Store** tab of **Economy**.
+You set up store items on the **Store** tab of **Economy**, each with a price in your [channel currency](/reference/economy/currency-and-balances) and something to run when a viewer buys it.
 
-The dashboard currently provides item management, but the viewer store still shows **Coming soon** and there is no built-in purchase command.
-A working purchase flow therefore needs an integration that submits purchases for signed-in viewers.
-If you are setting up everyday viewer rewards entirely through the dashboard, start with [channel-point rewards](/reference/automation/rewards) while that store interface is incomplete.
+Viewers buy through an integration, a separate program that a developer builds for your channel.
+Without one, nobody can buy: the viewers' own store page shows **Coming soon**, and no chat command buys an item.
+If you have no developer, use [channel-point rewards](/reference/automation/rewards) instead.
+
+## Connect purchases to an integration
+
+The integration lets a viewer sign in to NomNomzBot and buys the item for them.
+The dashboard has nothing to install for this, so point your developer to [Work on the application](/reference/code/overview#work-on-the-application).
+
+You still set the price and limits on the **Store** tab.
+The bot checks them on every purchase, whatever the integration sends.
 
 ## Who can use this tab
 
-Anyone who may open the **Economy** page sees the **Store** tab.
-A **Moderator**, **Lead moderator**, **Editor** or **Broadcaster** may add, edit, switch and delete items.
-The **New item** button, the edit button and the delete button show only to them.
-Everyone else sees each item's on or off state in place of the switch, but cannot change it.
+You need to be a **Moderator** or higher to add, edit, switch or delete items.
+Anyone else who may open the **Economy** page can read an item's settings and see whether it is on, but not change anything.
 
 ## Add a store item
 
-1. Open **Economy** in the sidebar and choose the **Store** tab.
-   The **Store items** list shows "Things viewers buy with the currency."
-2. Choose **New item**.
-   The **New store item** dialog opens.
-3. Type a name in **Item name**.
-4. Type any short label in **Effect kind**, for example `sound`.
-5. Set **Cost** and the other fields (see the table below).
-6. Choose **Save item**.
-   The dialog closes and the item shows in the list, switched on, with its cost under the name, such as "50 to buy".
+An item is on sale as soon as you save it.
+If its linked action fails, the buyer still pays, so start with a free item that only moderators can buy.
 
-**Effect kind** must hold a word before the item saves.
-No part of the bot acts on this word.
+1. In [Currency and balances](/reference/economy/currency-and-balances), check that **Currency on** is switched on.
+   While it is off, every purchase is refused.
+2. Open **Economy** in the sidebar and choose the **Store** tab.
+3. Choose **New item** and type a name in **Item name**.
+4. Type any short word in **Effect kind**, for example `sound`.
+   You cannot change it after saving, but any word will do, because it has no effect on what the item does.
+5. Leave **Cost** at 0 and set **Who can buy** to **Moderator**, so only you and your moderators can buy it while you test.
+6. In **Command or pipeline to run**, pick what the buyer gets, such as a [pipeline](/reference/commands/pipelines) that plays a sound.
+7. Choose **Save item**.
+   The item shows in the list, switched on, with "0 to buy" under its name.
 
-The bot refuses a second item with the same name in the channel.
-It compares names without case and without spaces at the start or end.
-A negative cost is refused.
-For a first test, save an item with **Cost** 0 and **Who can buy** set to **Moderator**, so only moderators can buy it and nobody pays.
+If your integration is not ready yet, stop here.
+Nobody can buy the item, but you can already check what it does: [run the linked pipeline live](/reference/commands/pipelines#run-it-live), or use the linked command in chat.
+
+### Test a purchase
+
+Once the integration works, use it to buy the item yourself or ask a moderator to.
+When the linked action runs, open the item and set the real **Cost**.
+Set **Who can buy** to the lowest role that may buy it, and stay at **Moderator** or below, because [the roles above it](#who-can-buy) let everyone buy.
+Then choose **Save changes**.
+
+Buy it again with enough currency in your balance.
+With a cost of 50, the balance drops by 50.
+
+## Choose the item's settings
 
 | Label | What it sets | Default |
 | --- | --- | --- |
@@ -47,104 +62,138 @@ For a first test, save an item with **Cost** 0 and **Who can buy** set to **Mode
 | **Who can buy** | The lowest role that may buy the item. | **Everyone** |
 | **Command or pipeline to run** | A command, pipeline or bot action to run for the buyer after a successful purchase. | None |
 | **Cooldown (seconds)** | The time after a purchase before the item can be bought again. 0 is no cooldown. | 0 |
-| **Stock** | How many can be bought in total. Empty is no limit. | Empty |
-| **Per viewer per stream** | How many one viewer can buy since the channel's latest stream started. Empty is no limit. | Empty |
-| **Sort order** | A number saved with the item for its place in the list. | 0 |
+| **Stock** | How many can be bought in total. A new item left empty has no limit. | Empty |
+| **Per viewer per stream** | How many one viewer can buy since the channel's latest stream started. A new item left empty has no limit. | Empty |
+| **Sort order** | The item's place when the list is sorted by **Store order**. The lowest number comes first. | 0 |
 | **Item icon URL** | A link to an image for the item. | Empty |
 | **Cooldown per viewer** | On: each viewer has their own cooldown. Off: one cooldown covers everyone. | Off |
 
-**Who can buy** lists the roles lowest first, written as the list shows them:
+Decide on **Stock** and **Per viewer per stream** before you fill them in.
+You can change the number later, but you cannot go back to no limit on that item.
 
-- **Everyone**
-- **Subscriber**
-- **Vip** (a VIP)
-- **Artist**
-- **Moderator**
-- **LeadModerator** (a lead moderator)
-- **Editor**
-- **Broadcaster**
+### Who can buy
 
-There is a current mismatch between this list and the store's purchase check.
-The check recognizes **Everyone**, **Subscriber**, **Vip**, **Artist** and **Moderator**.
-Choosing **LeadModerator**, **Editor** or **Broadcaster** currently falls back to **Everyone** for the item's role requirement; do not use those three choices to restrict purchases.
-The integration still has to pass the bot's separate `economy:catalog:purchase` permission, which every signed-in viewer has by default.
+The list goes from **Everyone** through **Subscriber**, **Vip** and **Artist** to **Moderator**.
+Each of these also lets in the roles above it, so an item for **Vip** can be bought by moderators too.
 
-The **Command or pipeline to run** list holds commands, bot actions and [pipelines](/reference/commands/pipelines).
-For example, an item can run a pipeline that plays a sound after the purchase succeeds.
-The binding is what makes that happen; the required **Effect kind** text does not choose the action.
-The linked action gets the purchase details as variables a pipeline can use: `{catalog.item.name}`, `{catalog.item.cost}`, `{catalog.item.id}` and `{catalog.purchase.id}`.
+::Callout
 
-## Connect purchases to an integration
+Do not pick **LeadModerator**, **Editor** or **Broadcaster**, although the list offers them.
+The store does not recognize a role above **Moderator** and treats the item as open to everyone.
 
-An integration submits each purchase for the viewer who is signed in.
-It does this by sending `POST /api/v1/channels/{channelId}/economy/catalog/{itemId}/purchase`, where `{itemId}` is the store item's ID.
-The bot resolves that viewer's permissions itself, then applies the item's price and purchase limits.
-Configuring an item in **Store** prepares those rules; your integration still needs to give viewers a way to submit the purchase.
+::
+
+The viewer also needs the right **Buy from the shop**, which every signed-in viewer has unless you change it on [Permissions](/reference/settings/permissions).
+
+### What the item runs
+
+**Command or pipeline to run** can hold a command, a bot action or a pipeline.
+A linked command skips its own role and cooldown settings.
+If you link a moderator-only command to an item for **Everyone**, any buyer can run it.
+Limit it with the item's own **Who can buy** and **Cooldown (seconds)** instead.
+
+To mention the item in the message of a linked command or pipeline, write `{catalog.item.name}` for its name and `{catalog.item.cost}` for its price.
+The bot fills them in at each purchase, so they stay right when you rename the item or change its price.
+They are filled in only when the store runs the command or pipeline.
 
 ## What a purchase does
 
-When a purchase comes in, these checks run in order.
-The first check that fails stops the purchase, and the viewer pays nothing.
-The channel currency must also be switched on with **Currency on** in [Currency and balances](/reference/economy/currency-and-balances); while it is off, every purchase and refund is refused.
+The bot first checks that the item is switched on and that the viewer may buy it.
+Then it checks the cooldown, the stock and the limit per stream, and last whether the viewer has enough currency.
+If any check fails, the viewer pays nothing.
 
-1. The item exists and is switched on.
-2. The buyer's role is at least **Who can buy**.
-3. The cooldown has run out.
-4. Stock is left, when **Stock** is set.
-5. The buyer is under **Per viewer per stream**, when it is set.
-   The bot counts purchases since the channel's latest stream started.
-   It keeps counting after that stream ends, until the next stream starts.
-   A channel with no stream record has no per-stream limit.
-6. The buyer's wallet is not frozen and holds the cost.
-   A frozen wallet cannot spend.
-   See [Currency and balances](/reference/economy/currency-and-balances).
+When everything passes, the bot takes the cost from the buyer's balance and one from the **Stock**, if you set it.
+Then it runs the linked action as if the buyer had used it.
+The purchase itself posts nothing in chat, so if you want a line there, let the linked action send it.
 
-When every check passes, the bot takes the cost from the buyer's balance.
-It takes one from the stock, when **Stock** is set.
-It saves the purchase with the item's name at that moment.
-The purchase sends no chat line of its own.
+## See past purchases
 
-When the item links a command, pipeline or bot action, the bot runs it with the buyer as the person who used it.
-Any chat output uses the channel's bot account.
-If the linked action fails, the purchase still stands and the cost is not automatically refunded, so test the linked behavior before offering the item to viewers.
+The dashboard has no list of purchases.
+An integration can read them for a **Moderator** or higher, for the whole channel or for one item or viewer.
+Each purchase has the item's name, the price paid, who bought it and when.
+The right for this is **See shop purchases** on [Permissions](/reference/settings/permissions), where you can keep it for a higher role.
 
-The dashboard has no button to refund a purchase.
-An authorized integration can submit a refund through the API, which credits the paid amount and restores one unit of limited stock.
-A refund does not undo a sound, command or other linked action that already ran.
+## Refund a purchase
 
-The current refund path leaves the original purchase marked completed and adds a separate refund record.
-The original purchase still counts toward its cooldown and per-stream limit.
+The dashboard has no refund button.
+You can give the currency back by hand on the viewer's balance, as [Currency and balances](/reference/economy/currency-and-balances) shows.
 
-The endpoint does not prevent another refund of that original purchase: a repeat call can credit the amount and restore stock again.
-If a response is lost, check the balance and purchase history before retrying through an integration.
+An integration can also refund a purchase for a **Lead moderator** or higher.
+The viewer gets back the price they paid, and a limited item gets one back in stock.
+For this too, **Currency on** must be switched on and the viewer's wallet must not be frozen.
+
+A refund does not undo a sound or anything else that already ran.
+The refunded purchase also still counts toward the cooldown and **Per viewer per stream**.
 
 ## Edit a store item
 
-1. Choose the edit button on the item's row.
-   The **Edit store item** dialog opens with the item's values.
+1. Choose the item in the **Store items** list.
+   Its settings open beside the list.
+   On a phone they take the place of the list, and **Back** returns to it.
 2. Change the fields.
    **Effect kind** is grayed out and cannot change.
-3. Choose **Save item**.
-   The dialog closes and the list shows the change.
+3. Choose **Save changes**, or **Discard** to go back to the saved values.
+   The item stays open and the list shows the change.
 
-Emptying **Stock**, **Per viewer per stream**, **About this item** or **Item icon URL** keeps the old value.
-Changing **Stock** changes the limit, but does not refill what is left.
-Do not add **Stock** to an item that had none, because every later purchase then fails as out of stock.
-Make a new item instead.
+A new price counts only for purchases after you save it.
+If a viewer paid 50 and you raise the cost to 80, their purchase stays at 50, and a refund through an integration gives back 50.
+Past purchases also keep the item's old name.
+
+When you change **Stock**, the items already sold still count.
+With a **Stock** of 5 and one sold, raising it to 8 leaves 7 to buy.
+An item that had no **Stock** before starts with the full number you enter.
+
+In a long list, type part of the name in **Search items**.
+**Sort by** orders the list by **Store order**, **A to Z** or **Cost**, and the button beside it turns the order around.
 
 ## Switch an item off or on
 
-Use the switch at the end of the item's row.
+Use the switch at the end of the item's row, or **Enabled** at the top of the open item.
+It saves at once.
 A switched-off item stays in the list, and no viewer can buy it.
 
 ## Delete a store item
 
-1. Choose the delete button on the item's row.
+1. Choose the item in the list, then choose **Delete** below its settings.
    A dialog asks "Delete" with the item's name, and says "Viewers can no longer buy it. Past purchases stay."
 2. Choose **Delete item**.
    The item leaves the list.
 
-Past purchases keep the name the item had when they were bought.
+Deleting an item or switching it off does not refund anyone or undo what already ran.
+
+## When something goes wrong
+
+::Troubleshooting
+
+**The item does not save.**
+Give it an **Item name** and an **Effect kind**, and a **Cost** of 0 or more.
+The name must also differ from every other item in the channel; capitals and spaces at the start or end do not make it different.
+
+**The buyer paid, but nothing happened.**
+Check that the linked pipeline or custom command still exists and is switched on.
+The purchase stands and the bot does not refund it, so give the currency back yourself.
+
+**A viewer with enough currency cannot buy.**
+Check that **Currency on** is switched on and that their wallet is not frozen.
+Then check the item's **Who can buy**, cooldown and stock.
+
+**A viewer is still at the Per viewer per stream limit after the stream ended.**
+The count starts again when your next stream starts, not when the last one ends.
+If the bot has no stream on record for your channel yet, this limit does nothing.
+
+**Stock or Per viewer per stream comes back after you empty it.**
+A saved limit cannot be removed.
+Note the item's settings, delete it, then add it again without the limit.
+Delete it first, because two items cannot share a name.
+
+**An integration that uses an automation key cannot buy.**
+A key from **API and devices** never buys an item.
+Each viewer has to sign in to NomNomzBot through the integration.
+
+**An integration did not hear back about a refund.**
+Check the viewer's balance before trying again, because a second refund of the same purchase pays them twice and adds to the stock twice.
+
+::
 
 ## Related pages
 

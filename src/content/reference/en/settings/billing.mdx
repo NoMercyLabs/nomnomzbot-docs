@@ -1,11 +1,117 @@
 ---
 title: Billing
-description: Read the channel's plan, compare the NoMercy Labs plans, use an invite code and open your invoices on the Billing page.
+description: Read the channel's plan on the hosted bot, compare the plans and use an invite code for a higher one.
 ---
 
-The **Billing** page is the channel's account screen for plans, invite codes and invoices on a NoMercy Labs service.
-It sits in the **Account** group of the settings sidebar.
-If you are trying to understand a refused upload or a usage allowance, start with [Resource limits](/reference/settings/resource-limits); billing explains the account behind those limits.
+**Billing** is the account screen of the hosted bot that NoMercy Labs runs.
+It shows the plan your channel is on and the plans on offer, and it is where you use an invite code.
+You find it in the settings sidebar, in the **Account** group, right under **Resource limits**.
+
+On the hosted bot, every channel has its own plan, so a friend's channel shows its own plan and uses its own invite code.
+A bot you run on your own server has no Billing page and no plans to choose.
+
+## Who can use this page
+
+Only the broadcaster opens Billing.
+Moderators and editors do not see it in the sidebar and cannot open it, unless you give one of them access with a [permit](/reference/settings/permits).
+
+## What the page holds
+
+| Panel | What it holds |
+| --- | --- |
+| **Your plan** | The plan this channel is on and what it includes. |
+| **Plans** | The plans on offer, side by side. |
+| **Invite code** | A field for a code, and the channel's **Founders badge**. |
+| **Invoices** | The place for bills. It stays empty today. |
+
+## Read your plan
+
+**Your plan** shows the plan's name with a state badge next to it.
+The badge reads **Active** while the plan runs, and **Canceled** after it was ended.
+Under the name, two lines say whether the plan gives you a **Custom bot name** and **Priority support**.
+Each line reads **Included** or **Not included**.
+
+The numbers behind your plan, and how much of them you have used, are on [Resource limits](/reference/settings/resource-limits).
+
+## Compare the plans
+
+**Plans** puts every plan on offer side by side.
+On a phone, each plan is a card instead of a column.
+Each plan shows its price, either **Free** or an amount per month, and your own plan is marked **Current plan**.
+
+Below the prices, each row compares one thing the plan gives you.
+
+| Row | What it compares |
+| --- | --- |
+| **Sound clip storage** | How much space your sound clips may take. |
+| **Channel asset storage** | How much space your channel's files may take. |
+| **Script run time per month** | How long your code scripts may run in a month. |
+| **Length of one TTS line** | How many characters one text-to-speech message may have. |
+| **TTS characters this month** | How many text-to-speech characters the channel gets in a month. |
+| **Custom bot name** | Whether the plan lets you give the bot a name of your own. |
+| **Priority support** | Whether the plan comes with priority support. |
+
+In a cell, **No limit** means the plan has no cap on it, and **Not included** means the plan does not give it at all.
+
+## Use an invite code
+
+An invite code from NoMercy Labs can put your channel on a higher plan, and there is nothing to pay.
+A code can also give the founders badge, which shows on this page.
+
+A plan from a code starts the moment you use it, and using a code takes up one of its uses.
+Checking a code first uses nothing.
+The code decides how many months the plan lasts, and some codes have no end date.
+
+1. Type the code in **Code**.
+2. Choose **Check code**, or press Enter in the field.
+   The panel shows "This code is valid." with what the code unlocks.
+   You also see how many uses are left, and the last day the code works when it has one.
+3. Choose **Use code**.
+   The field empties and the panel shows "The code is used." with the plan it unlocked.
+   When the code gave the badge, it also says "Founders badge granted."
+
+Open [Resource limits](/reference/settings/resource-limits) to see the new plan with its limits.
+Its **Change plan** button brings you back here.
+
+When the plan ends, your channel goes back to the plan it had without the code.
+
+Under the field, **Founders badge** says whether your channel has the badge and since when.
+A badge that came from a code shows that code too.
+
+## Change your plan
+
+To get a higher plan, use an invite code.
+Leave **Choose plan**, **Switch to this plan** and **Switch at the end of the period** alone, because none of them changes your plan today, even if you pay.
+If a payment page opens, close it without paying.
+Your plan stays as it is.
+
+## Manage or cancel your plan
+
+You do not have to cancel a plan from a code you used here.
+It has no payment, and it ends by itself when it has an end date.
+**Cancel plan** still shows at the bottom of **Your plan**, but it is refused for a plan like that.
+
+**Cancel plan** works for a plan that NoMercy Labs put your channel on directly, as long as **Your plan** shows the button.
+Canceling right away drops your limits at once to those of a channel without a subscription.
+Your data stays, and a higher plan from a code still counts.
+Canceling here does not stop a payment, so if you did pay on a payment page, ask NoMercy Labs to stop it.
+
+1. Choose **Cancel plan**.
+2. Switch on **Cancel right away**.
+   Without it, the plan keeps running.
+3. Give a reason if you like, or leave it empty.
+4. Choose **Cancel plan** in the dialog.
+   The badge next to the plan's name changes to **Canceled**.
+
+## Read your invoices
+
+**Invoices** shows "No invoices yet."
+An invoice belongs to a paid subscription, so the list stays empty today, even if you paid on a payment page.
+
+## A plan is not permission to sell
+
+The plans on this screen are NoMercy Labs' own hosted service.
+Seeing a price here does not mean you may charge for the bot yourself.
 
 ::Callout
 
@@ -13,113 +119,105 @@ Running it for yourself, your friends and your community is free. You may not ea
 
 ::
 
-The plain rule about use is on the [overview](/reference/overview).
-The page shows the same rule at the bottom of **Your plan**.
+Overlay widgets, assets and designs you make are yours to sell.
 
-Self-hosting does not require buying a plan.
-Use the account controls below when they apply to the service you are using; the prices and available plans are the ones shown by that service.
+## Troubleshooting
 
-## Who can use this page
+::Troubleshooting
 
-Only the **Broadcaster** may open the page and change the plan.
-Moderators and editors do not see billing.
+**The code is used, but Your plan still shows the old plan.**
+NoMercy Labs put your channel on a plan directly at some point.
+**Your plan** and the **Current plan** mark keep showing that plan, also after you cancel it.
+A higher plan from the code still sets your limits, and [Resource limits](/reference/settings/resource-limits) shows it.
+A code for a plan that is not higher than yours changes nothing.
 
-## What the page holds
+**Your plan shows a price, but you pay nothing.**
+Your plan can show a price even when you pay nothing for it.
 
-| Panel | What it holds |
+**A limit has no row under Plans.**
+A limit that no plan sets has no row.
+
+**"This code is not valid."**
+The code has expired or has no uses left.
+Ask NoMercy Labs for a new one.
+
+**"The code could not be used."**
+The reason follows in the same line.
+The code can be mistyped, expired or used up, or your channel has used it before.
+Each code works once per channel.
+
+**"The payment page could not be opened." or "The plan could not be changed."**
+Your plan stays as it is.
+You see this when the plan is not set up for payment, or because your channel has no paid subscription.
+Use an invite code to get a higher plan.
+
+**"The plan could not be canceled."**
+NoMercy Labs did not put your channel on a plan directly, so there is nothing to cancel.
+You see this on a plan from a code you used here, and on the plan a channel has by default.
+
+**You canceled, but the plan keeps running.**
+**Cancel right away** was off.
+The panel then says "This plan is set to end. You keep it until the date above.", but there is no date and the plan does not end.
+Choose **Keep my plan** to take the cancel back.
+That also brings back the **Cancel plan** button.
+If you do want to end the plan, choose **Cancel plan** then, and switch on **Cancel right away**.
+
+**Your plan has no buttons.**
+The panel says "This plan came from an invite code. It has no payment to manage."
+That line means NoMercy Labs put your channel on a plan directly and marked it as an invite plan.
+It mentions an invite code even though you typed none here.
+A plan you unlocked yourself with **Use code** never shows that line, and it keeps its buttons.
+There is nothing you need to do, and you cannot cancel an invite plan on this screen.
+
+**Your sign-up trial is gone.**
+A sign-up trial is a number of free days on the **Base** plan that a new channel can get when the account is made.
+Using a code that unlocks a plan ends the trial, and the plan from the code takes over.
+
+**The Billing address opens the home page.**
+The dashboard says "Billing exists only on the hosted bot. This bot runs on your own server, so there is no billing page."
+Your own server has no plans to choose, so there is nothing to set up here.
+
+**Your own server still stops you at a limit.**
+Every channel on your own server, yours and your friends', gets the limits of the **Base** plan, unless the server is set to another default plan.
+On **Base**, one text-to-speech message can have 500 characters, and code scripts can run for 10 minutes a month.
+Sound clips and channel files can each take 100 MB.
+[Resource limits](/reference/settings/resource-limits) shows how much of this your channel has used.
+
+::
+
+## Dates and states of a plan
+
+Some buttons, dates and states on this screen belong to a paid subscription.
+No channel has one today, so there is nothing here you need to set or watch.
+
+<details>
+<summary>Look up a button, date or state of a paid subscription</summary>
+
+| Button or switch | When you see it | What it does today |
+| --- | --- | --- |
+| **Choose plan** | Your current plan is free. It sits on the plans with a price. | It can open a payment page, but paying there does not give you the plan. |
+| **Switch to this plan** | Your current plan has a price. It sits on every other plan, **Free** included. | It is refused. |
+| **Switch at the end of the period** | Your current plan has a price. It is on by default. | It changes nothing. It is meant to choose when a switch is charged: on for the next renewal, off for right away. |
+| **Manage payment** | At the bottom of **Your plan**, unless the plan is an invite plan from NoMercy Labs. | It is refused. |
+
+These dates and states do not show today.
+
+| Label | What it stands for |
 | --- | --- |
-| **Your plan** | The plan this channel is on, its state and its dates. |
-| **Plans** | The plans on offer, with their price and what each includes. |
-| **Invite code** | A field for a code that can unlock a plan or the founders badge. |
-| **Invoices** | What you were billed and what you paid, newest first. |
-
-## Read your plan
-
-**Your plan** shows the plan name and a state badge.
-
-| State | Meaning |
-| --- | --- |
-| **Active** | The plan runs. |
-| **Trial** | The plan runs as a trial. |
+| **Trial** | The subscription is in its trial. |
 | **Payment overdue** | A payment is late. |
-| **Canceled** | The plan has ended. |
-| **Not finished** | The plan was not set up to the end. |
+| **Not finished** | The subscription was started but is not complete. |
+| **Renews on** | The day the next period starts. |
+| **Ends on** | The day a canceled subscription stops. |
+| **Trial ends on** | The day the subscription's trial stops. |
+| **Pay before** | The last day to pay a late payment. |
 
-Under the name, the panel lists the dates that apply: **Renews on**, **Ends on**, **Trial ends on** or **Pay before**.
-It also shows **Custom bot name** and **Priority support**, each **Included** or **Not included**.
+**Invoices** is made to list the newest invoice first.
+A line has the invoice number, the amount, the status and the date it was issued.
+The due date, the date you paid and any refund follow when the invoice has them.
+**Open invoice** opens the invoice in a new tab, and **Previous page** and **Next page** take you through a long list.
 
-A plan from an invite code shows "This plan came from an invite code. It has no payment to manage."
-That plan has no payment buttons.
-
-## Compare and choose a plan
-
-**Plans** lists each plan with its price, **Free** or a price per month.
-Your own plan shows **Current plan**.
-
-| Row | What it shows |
-| --- | --- |
-| **Sound clip storage** | How much sound clip space the plan gives. |
-| **Channel asset storage** | How much space for channel files the plan gives. |
-| **Script run time per month** | How long code scripts may run each month. |
-| **Length of one TTS line** | How many characters one text-to-speech message may have. |
-| **TTS characters this month** | The total text-to-speech character allowance for a month. |
-| **Custom bot name** | **Included** or **Not included**. |
-| **Priority support** | **Included** or **Not included**. |
-
-A limit row shows only when at least one plan sets it.
-A cell reads **No limit** when the plan has no cap, and **Not included** when the plan does not have it.
-
-1. Without a paid plan, choose **Choose plan** under a paid plan.
-   The payment page opens.
-2. With a paid plan, choose **Switch to this plan** under another plan.
-   The plan changes at once.
-   You cannot switch back to the **Free** plan this way; the server refuses it with "This tier is not purchasable."
-   To go back to free, cancel your plan.
-
-With a paid plan, the panel also shows **Switch at the end of the period**.
-The plan changes at once in both cases; the switch only sets when you pay.
-Default: on. You pay the new price from the next renewal, with no extra charge now.
-Off: the price difference for the rest of the period is charged now.
-
-## Manage payment or cancel
-
-These buttons sit at the bottom of **Your plan**.
-They show for every plan that did not come from an invite code.
-On a channel with no paid plan, **Cancel plan** reports "No active subscription." and **Manage payment** reports an error.
-
-- **Manage payment** opens the payment page.
-- **Cancel plan** opens the "Cancel your plan?" dialog.
-- **Keep my plan** shows when the plan is set to end, and keeps it.
-
-The cancel dialog lists what happens: "Limits drop to the free plan.", "Paid features turn off." and "Your data stays."
-
-1. Leave **Cancel right away** off to keep the plan until the end of the period you paid for.
-   Switch it on to end the plan now.
-2. Type a reason in **Why are you leaving? (optional)**, or leave it empty.
-3. Choose **Cancel plan**.
-   With **Cancel right away** off, the panel shows "This plan is set to end. You keep it until the date above."
-
-## Use an invite code
-
-An invite code can grant account benefits without a payment checkout.
-Checking it lets you see what it unlocks before you redeem it; **Use code** is the step that consumes a use.
-
-1. Type the code in **Code**.
-2. Choose **Check code** to look at it without using it up.
-   The panel shows "This code is valid." or "This code is not valid.", what it unlocks, the uses left and the last valid date.
-3. Choose **Use code** to redeem it.
-   The panel shows "The code is used." and the plan or badge it gave.
-
-Below the field, **Founders badge** shows whether the channel has the badge, since when, and from which code.
-
-## Read your invoices
-
-**Invoices** lists each invoice with its number, amount and status.
-Each line shows its issue date, any due and payment dates, and any refunded amount.
-**Open invoice** opens the invoice page in a new tab, when the invoice has one.
-Use **Previous page** and **Next page** to move through older invoices.
-
-When there are none, the panel shows "No invoices yet."
+</details>
 
 ## Related pages
 

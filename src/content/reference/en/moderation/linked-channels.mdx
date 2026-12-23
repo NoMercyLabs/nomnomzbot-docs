@@ -3,108 +3,88 @@ title: Linked channels
 description: Choose what this channel accepts from other trusted NomNomzBot servers, and whether mass bans and network blocks reach it.
 ---
 
-When several communities work together, you may want a moderation decision made elsewhere to protect your own channel too.
-The **Federation** settings page controls which outside decisions your channel accepts.
-It is in the **Connections** group of **Settings**.
+You choose which moderation decisions from outside your channel also act on it, on the **Federation** settings page.
+You find it in **Settings**, in the **Connections** group.
 
-There are three separate choices here: accepting shared bans from trusted bot servers, accepting an admin's network blocks, and participating in a moderator's mass bans.
-Turning on one does not turn on the others.
-Other servers must already be trusted by an admin of your server before their shared bans can reach your channel.
+Everything there is off until you turn it on.
+Each card is its own choice, so turning on one leaves the others off.
 
 | Card | What it decides |
 | --- | --- |
 | **Sharing with other bots** | What this channel accepts from other trusted NomNomzBot servers. |
-| **Choices for one bot** | Choices that name one other server instead of every trusted one. The card shows only when such a choice exists. |
-| **Network blocks** | Whether an admin network block also bans its blocked actor in this channel. |
-| **Moderator mass bans** | Whether a mass ban from one of your moderators, or from an admin of your NomNomzBot server, also bans its accounts in this channel. |
-
-Everything on the page is off until you turn it on.
+| **Network blocks** | Whether an account that an admin of your NomNomzBot server blocks is also banned in this channel. |
+| **Moderator mass bans** | Whether a mass ban from one of your moderators also restricts its accounts in this channel. |
 
 ## Who can use this page
-
-The roles below are the channel roles of the dashboard.
 
 | Who | What they may do |
 | --- | --- |
 | A **Lead moderator** | Open the page, and change the **Accept** and **Share** switches. |
 | An **Editor** | All of the above. |
-| The **Broadcaster** | All of the above, and change the **Network blocks** and **Moderator mass bans** switches. |
+| The **Broadcaster** | All of the above, and see and change the **Network blocks** and **Moderator mass bans** switches. |
 
 A **Moderator** cannot open the page.
-
-A person who may not change a choice sees **On** or **Off** in place of the switch.
-A lead moderator or an editor sees the **Network blocks** and **Moderator mass bans** choices this way.
-
-Which other servers count as trusted is not set on this page.
-An admin of your NomNomzBot server sets it.
+A lead moderator or an editor does not see the **Network blocks** and **Moderator mass bans** cards.
 
 ## Accept a kind of data
 
-The **Sharing with other bots** card has one row for each kind of data.
-Each row has two switches: **Accept** and **Share**.
-**Accept** decides what your channel receives from trusted servers.
-Bans are the only kind of data accepted into your channel today.
-Use the **Shared chat bans** row: **Accept** on that row lets bans from trusted servers reach your channel.
+The **Shared chat bans** row on the **Sharing with other bots** card lets bans from other NomNomzBot servers reach your channel.
+Only servers that an admin of your NomNomzBot server trusts can send you bans.
+The dashboard does not show you which servers those are.
+Ask that admin which ones they trust, and name any other server whose bans you want.
 
-The bot does not send your channel's data to other servers today.
-Turning on **Share** keeps your choice on the row, but nothing is sent, so you can leave it off.
+An incoming ban is applied at once, and nobody is asked to approve it.
+You cannot review these bans one by one: while **Accept** is off, they do not reach your channel and the dashboard does not list them.
+So turn it on only if you trust those servers to ban for you.
 
-Before you turn it on, know two things.
-An incoming ban is applied at once, with no preview and no request to approve it.
-Turning **Accept** off later does not undo the bans already placed.
+Leave **Share** off, because the bot does not send your channel's data to other servers.
+You can leave the other rows off too: bans are the only kind of data your channel can receive.
 
 1. Open the **Federation** settings page.
 2. Find the **Shared chat bans** row.
 3. Turn on **Accept**.
    The choice is saved at once and holds for every trusted server.
-4. To stop, turn **Accept** off.
-   This stops later bans only.
-   A ban already placed stays until a moderator unbans the account by hand.
 
-An accepted ban is placed with your channel's own Twitch connection.
-The bot records the ban in the moderation history.
-When Twitch refuses the ban, the bot tells you in the inbox of things that need your action.
+From then on, a ban from a trusted server is placed in your channel, and the account shows up on [**Banned people**](/reference/moderation/bans-and-blocked-terms#see-who-is-banned).
 
-A message from an untrusted server is refused before it can affect the channel.
+### Stop accepting shared bans
 
-## Turn off a choice for one bot
-
-The **Choices for one bot** card lists choices that name one other server.
-Each row shows the kind of data, **Accept** or **Share**, and the id of that server.
-These choices are made through the bot's API, not on this page.
-This page can only list them and turn them off.
-
-1. Find the row.
-2. Choose **Turn this choice off** (the trash icon).
-   The row goes away, removing that individual permission.
-
-An enabled **Accept** choice for every trusted server still permits that server's incoming data.
-Removing an individual choice does not override the broader choice; turn off the matching general **Accept** switch too if you want to stop accepting it.
+Turn **Accept** off on the same row.
+This stops later bans only.
+A ban already placed stays until a moderator unbans the account by hand.
 
 ## Network blocks
 
-An admin network block bans a known bad actor on every channel of the network that says yes.
+An admin of your NomNomzBot server can block a known bad actor for the whole network.
+The block bans that account only in channels that turned this on.
 
 | Label | Default | When on |
 | --- | --- | --- |
 | **Ban blocked actors here** (switch **Ban here**) | Off | A network block also bans its blocked actor in this channel. |
 
-A block reaches your channel when an admin applies it while the switch is on.
-It also reaches your channel later, when the switch is on and the blocked actor chats in your channel.
-A block that is lifted, or that an admin started to lift, bans no one new.
+If the bot already knows the account in your channel when the admin applies the block, the ban is placed at once.
+Otherwise the ban comes when the blocked account first chats in your channel.
+The same goes for a block that was already there when you turned the switch on.
+
+Turning **Ban here** off stops later bans only, so an account that a block already banned stays banned.
+When the admin lifts the block, the bot also removes the bans that the block placed, including the one in your channel.
 
 ## Moderator mass bans
 
-A moderator can ban a list of accounts in every channel they moderate at once.
+A moderator can act on a list of accounts in many channels they moderate at once.
+The accounts are banned only in the moderator's own channel.
+In every other channel that takes part, they are restricted: Twitch hides their messages from chat until a moderator acts.
 
 | Label | Default | When on |
 | --- | --- | --- |
-| **Accept moderator mass bans** (switch **Accept**) | Off | A mass ban from one of your moderators, or from an admin of your NomNomzBot server, also bans its accounts in this channel. |
+| **Accept moderator mass bans** (switch **Accept**) | Off | A mass ban from one of your Twitch moderators also restricts its accounts in this channel. |
 
-For an ordinary participating channel that uses the bot, a mass ban is held while that channel is live.
-The bot posts a notice in the chat of that channel.
-The moderator's own channel and channels named as under attack are exceptions: their bans can run immediately, even while live.
-A live channel that does not use the bot cannot get the notice, so its bans wait until the channel goes offline.
+While your channel is live, a mass ban from another channel is held, and the bot asks for a decision in your chat.
+While you are offline, it starts at once, and the bot says in your chat who started it.
+It also starts at once when a [lockdown](/reference/moderation/spam-defense#raid-lockdown) is on in your channel, even while you are live.
+
+Turning **Accept** off does not stop a mass ban that is already held; decline that one in chat.
+Accounts already restricted stay restricted until a moderator lifts it, for example with [**Clear flag**](/reference/community/people#ask-twitch-to-watch-someone) on the person's page.
 
 ### Approve or decline a held mass ban
 
@@ -112,23 +92,67 @@ The broadcaster, a lead moderator or an editor answers the notice in chat.
 
 | Command | What it does |
 | --- | --- |
-| `!allow massban` | Runs the held bans now. |
-| `!disallow massban` | Stops the held bans. |
+| `!allow massban` | Restricts the accounts of every held mass ban now. |
+| `!disallow massban` | Stops every held mass ban. |
 
-When no one answers, the bans run when the stream ends.
+When no one answers, the accounts are restricted when the stream ends.
 Both commands are listed in [Built-in commands](/reference/commands/built-in-commands).
 
-<details>
-<summary>Other ways a mass ban can reach your channel</summary>
+### When a moderator adds your channel
 
-The switch is not the only way in.
-A mass ban also reaches your channel when the moderator names it as a channel under attack.
-It also reaches your channel when the moderator added your channel to their own mass ban list.
-A channel the moderator excludes is never banned in.
-
-</details>
+A mass ban can reach your channel while **Accept** is off.
+That happens when one of your Twitch moderators added your channel to their own mass ban list, with a note of where your permission came from.
+Ask that moderator to take your channel off the list if you did not agree to it.
 
 ## Troubleshooting
+
+::Troubleshooting
+
+**The Action required inbox shows "A shared ban was not applied".**
+The message names the account and the reason.
+When Twitch refused the ban, ban the account by hand if needed.
+The bot places a shared ban with the streamer's own Twitch connection, so making the bot a moderator does not fix this, even if the message asks for it.
+If the [Integrations page](/reference/integrations/integrations-page#missing-twitch-permissions) shows missing Twitch permissions, choose **Grant permissions** there.
+
+When the message says you do not trust the other channel, or that it is not in your shared chat, the ban came from a channel on your own NomNomzBot server.
+The switches on the **Federation** page do not change that.
+[Shared bans between channels on the same server](#shared-bans-between-channels-on-the-same-server) says what both channels need.
+
+::
+
+::Troubleshooting
+
+**Shared bans still arrive after you turned Accept off.**
+A choice for one server can still let that server's bans in.
+Look for the **Choices for one bot** card and [turn that choice off](#turn-off-a-choice-for-one-bot).
+
+::
+
+::Troubleshooting
+
+**An account is still banned after an admin lifted its network block.**
+Either the ban did not come from the block, or the bot could not remove it.
+If a moderator banned the account separately, unban it by hand.
+Otherwise, ask the admin to lift the block again, which retries the channels that failed.
+
+::
+
+::Troubleshooting
+
+**A mass ban restricted nobody in your channel.**
+The bot restricts accounts with the moderator's own Twitch connection.
+If that moderator has not given the bot the Twitch permission to restrict accounts, the mass ban stops and the bot tells the moderator.
+Your channel is also skipped when every account on the list is already banned there, or when the moderator left your channel out.
+
+::
+
+::Troubleshooting
+
+**A mass ban waits in a channel whose streamer does not use NomNomzBot.**
+A moderator can add such a channel to their own list, but the bot cannot ask for a decision in that streamer's chat.
+While that streamer is live, the mass ban waits until their stream ends.
+
+::
 
 ::Troubleshooting
 
@@ -140,11 +164,43 @@ Choose **Try again** on the **Sharing with other bots** card.
 
 ::Troubleshooting
 
-**You see On or Off instead of a switch.**
-Your role may not change this choice.
-Only the broadcaster changes **Ban here** and the mass ban **Accept** switch.
+**The Network blocks and Moderator mass bans cards are missing.**
+Only the broadcaster sees these two cards.
+Ask the broadcaster to make the choice.
 
 ::
+
+## Turn off a choice for one bot
+
+The **Choices for one bot** card is hidden unless your channel has such a choice.
+It appears when someone used a separate tool, outside the dashboard, to make a choice for your channel about one other server.
+You can only turn such a choice off here.
+Each row shows the kind of data, whether the choice is to accept, share or both, and the id of that server.
+
+1. Find the row.
+2. Choose **Turn this choice off** (the trash icon).
+   The row goes away.
+
+That server's bans still arrive while **Accept** is on in the **Shared chat bans** row, because that switch covers every trusted server.
+Turn it off too if you want them to stop.
+
+## Shared bans between channels on the same server
+
+Channels on your own NomNomzBot server can copy each other's bans while they are live together in the same Twitch shared chat.
+This is off by default and separate from the **Shared chat bans** row, which is about other servers.
+The dashboard has no screen for it, so a lead moderator, an editor or the broadcaster sets it up with a separate tool that works with the bot.
+
+The channel that places the ban must share its bans.
+The channel that receives it must accept them.
+It also keeps a list of the channels it trusts, and the channel that placed the ban must be on that list.
+
+## Other actions a moderator can start
+
+A channel that takes part in [moderator mass bans](#moderator-mass-bans), with the switch or through a moderator's list, also allows two other actions.
+The dashboard has no screen for them, so a moderator needs a separate tool that works with the bot.
+
+- A lead moderator or above can ban one account in their own channel and restrict it in other channels. Your channel is skipped while you are live, unless a lockdown is on.
+- A moderator can add or remove a blocked term in several channels. This does not wait for your stream to end.
 
 ## Related pages
 

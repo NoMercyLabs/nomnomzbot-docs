@@ -3,13 +3,13 @@ title: Viewer reports
 description: Review concerns about a person in chat, dismiss or escalate reports, and follow up through the channel's moderation tools.
 ---
 
-Reports give moderators a record of a concern about someone in chat, with a reason and the person who submitted it.
-Use the **Viewer reports** page in the **Access** group of **Settings** to decide which concerns need follow-up.
-Changing a report's status organizes that work; it does not punish the reported person.
+Reports about people in your chat wait on the **Viewer reports** page, in the sidebar's **Moderation** group.
+You read the reason, then dismiss the report or escalate it.
+Neither choice punishes the reported person. A timeout or a ban is a separate step.
 
 ## Who can use this page
 
-The following roles are the channel defaults; [Permissions](/reference/settings/permissions) can change access to individual actions.
+These are the default roles. You can change them in [Permissions](/reference/settings/permissions).
 
 | Who | What they can do |
 | --- | --- |
@@ -18,46 +18,75 @@ The following roles are the channel defaults; [Permissions](/reference/settings/
 
 ## Read the reports
 
-1. Open **Viewer reports** in the **Access** group of the settings sidebar.
-   The **Viewer reports** list shows the open reports, newest first.
-2. Choose a status in **Show reports that are**: **Open**, **Escalated** or **Dismissed**.
-   The list shows only the reports with that status.
+1. Open **Viewer reports** in the **Moderation** group of the main sidebar.
+   The list starts with the open reports, newest first.
+2. Read the row.
+   It shows the reported person's name, with the reason under it.
+   After the reason comes who filed the report and when, as "Filed by (name) 5 minutes ago".
 
-Each row shows the name of the reported chatter.
-Under the name, the row shows the reason and who filed it, for example "Filed by a viewer 5 minutes ago".
-When the bot does not know the reporter, the row says "a viewer".
-When a status has no reports, the list shows the text for that status.
-
-| Status | Text when the list is empty |
-| --- | --- |
-| **Open** | "No open reports. Nobody has asked for help." |
-| **Escalated** | "No escalated reports." |
-| **Dismissed** | "No dismissed reports." |
-
-## Open reports as notices
-
-Each open report also shows as a notice titled "(name) was reported by a viewer", with the line "Reason: (reason)".
-The notice appears in the **Needs attention** panel on the dashboard home and in the **Action required** inbox.
-Its **Open** link goes to [People](/reference/community/people), not to **Viewer reports**.
-The notice goes away when you dismiss or escalate the report.
-To hide only the notice, choose **Dismiss** on it in the **Needs attention** panel.
-This does not change the report: it stays **Open** in **Viewer reports**.
+To see reports that someone already decided on, choose **Escalated** or **Dismissed** in **Show reports that are**.
 
 ## Dismiss or escalate a report
 
-Dismiss a report when it needs no further work, or escalate it when someone should investigate.
-A report row has no link to the reported person.
-To review the person, open [People](/reference/community/people) or the [Chat page](/reference/community/chat-page).
-Then use the normal moderation controls if an action is needed.
+Look at the person before you decide.
+The report has no link to them, so find them in [People](/reference/community/people), where their profile shows their moderation history.
+If they need a timeout or a ban, give it there.
+If someone already dealt with them, you only need to dismiss the report.
 
-1. Show the **Open** reports.
-2. On the row, choose **Dismiss** for a report that needs no action.
-   Choose **Escalate** for a report that a moderator should look into.
-3. The page shows "The report about (name) is dismissed." or "The report about (name) is escalated."
-   The report leaves the **Open** list and moves to the list of its new status.
+Your choice saves at once, and you can't change it on this page afterward.
 
+1. Go back to **Viewer reports** and find the report in the **Open** list.
+2. Choose **Dismiss** if nothing more needs to happen.
+   Choose **Escalate** if a moderator should still look into it.
+
+The page confirms it with "The report about (name) is dismissed." or "The report about (name) is escalated."
+The report leaves the **Open** list, and you find it under its new status.
 The bot records who made the choice and when.
-The buttons show only on open reports.
+
+**Escalate** doesn't message anyone.
+Tell your moderators to check the **Escalated** list.
+
+## Open reports as notices
+
+An open report also appears as a notice in the **Needs attention** panel on the dashboard home, and in the **Action required** inbox.
+The notice says "(name) was reported by a viewer" and gives the reason.
+Its **Open** button takes you to [People](/reference/community/people), not to the report.
+
+The notice goes away once the report is dismissed or escalated.
+**Dismiss** on the notice itself hides only the notice. The report stays **Open** in **Viewer reports**.
+
+## How a report arrives
+
+By default, any signed-in viewer can report a person in your channel.
+The permission is called **Report a viewer**, and you can limit it in [Permissions](/reference/settings/permissions).
+The dashboard has no button for filing a report.
+
+## Troubleshooting
+
+::Troubleshooting
+
+**A report has no Dismiss or Escalate button.**
+The buttons show only on open reports, so a report that was already dismissed or escalated has none.
+If an open report has none either, your role can read reports but not decide on them.
+Ask the streamer for the **Handle reports** permission.
+
+::
+
+::Troubleshooting
+
+**The row says "Filed by a viewer" instead of a name.**
+The bot has no name for the person who filed it.
+You can handle the report as usual.
+
+::
+
+::Troubleshooting
+
+**The list is empty.**
+No report has the status you chose.
+The list then says "No open reports. Nobody has asked for help.", "No escalated reports." or "No dismissed reports."
+
+::
 
 ::Troubleshooting
 
@@ -74,15 +103,6 @@ The list did not load.
 Choose **Try again** in the **Viewer reports** list to load it again.
 
 ::
-
-## How a report arrives
-
-A report names one chatter and gives a reason.
-Any signed-in viewer of the channel can file a report through the bot's API.
-By default the action **Report a viewer** is open to Everyone, and [Permissions](/reference/settings/permissions) can change that.
-The bot saves the signed-in person as the reporter, so the row shows their name.
-
-A new report has the status **Open**.
 
 ## Related pages
 

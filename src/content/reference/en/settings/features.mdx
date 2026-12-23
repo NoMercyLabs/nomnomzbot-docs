@@ -1,105 +1,160 @@
 ---
 title: Features
-description: Switch the channel's features on and off, and read what each switch changes in chat, rewards and scripts.
+description: Switch the channel's features on and off, and read what each switch changes in chat, commands, rewards and scripts.
 ---
 
-The **Features** page lets you choose which optional parts of the bot your channel uses.
-For example, you can keep third-party emotes available while leaving code scripts off until you need them.
-Each switch takes effect immediately and applies to the channel, rather than just your browser.
+**Features** holds one switch for each optional part of the bot, and every switch applies to the whole channel.
+A switch saves the moment you flip it and takes effect right away, so there is no save button.
+Switching a feature off keeps everything you set up for it, so you can turn something off for a stream and switch it back on later without rebuilding it.
 
-Find **Features** in the **Bot** group of the settings sidebar (see [Dashboard tour](/reference/getting-started/dashboard-tour)).
-Turning a feature on makes it available; [permissions](/reference/settings/permissions) still decide who may use it, and [resource limits](/reference/settings/resource-limits) still apply.
-
-## Who can use this page
-
-By default, a moderator, a lead moderator, an editor or the broadcaster may open the page and flip a switch.
-A viewer or a VIP may not.
-
-Only the broadcaster sees **Settings** in the main sidebar.
-A moderator, a lead moderator or an editor does not see it, but may open **Features** from a direct link.
-
-The broadcaster can ask for a higher role.
-On the **Actions** tab of [Permissions](/reference/settings/permissions), the **Features** area holds two actions: "See which features are on" and "Turn features on and off".
-The broadcaster may raise the role of each one, but may not lower it below **Moderator**.
-A person who may see the features but not turn them on and off sees On or Off beside each feature instead of a switch.
+Open **Settings** in the sidebar and choose **Features** in the **Bot** group (the [Dashboard tour](/reference/getting-started/dashboard-tour) shows where the sidebars are).
+You need to be the broadcaster, an editor, a lead moderator or a moderator to flip a switch, unless you were given a permit for it.
 
 ## Switch a feature on or off
 
-1. Open **Settings** in the sidebar, then choose **Features** in the **Bot** group.
-   The page lists each feature with its name, a short description and a switch.
-2. Choose the switch beside a feature.
-   The switch saves at once, with no save button.
-3. Read the row again.
-   A feature that you switched on shows "On since" and the date it was last switched on.
-   A feature that is on by default and was never switched shows no date.
+Find the feature in the **Chat** or **Automation** group.
+A short description under each name says what it does.
+If a badge sits beside the name, you cannot flip that switch here; see [A feature the bot does not allow for this channel](#a-feature-the-bot-does-not-allow-for-this-channel).
 
-While one switch saves, you cannot use any switch on the page.
-If the bot refuses the change, red text under the list names the reason.
+Choose the switch beside the feature.
+Flip one switch at a time, because the other switches wait while a change saves.
 
-## The features
+When the feature is on, its row shows "On since" with the day you switched it on.
 
-The page groups the features under **Chat**, **Automation** and **More features**.
-A group with no features is not shown.
+## What each switch does
 
-| Feature | Group | What it changes | Default |
-| --- | --- | --- | --- |
-| **7TV Emotes** | **Chat** | Shows 7TV emotes in chat, animated emotes and emotes that sit on top of another emote included. | On |
-| **BetterTTV Emotes** | **Chat** | Shows BetterTTV emotes in chat. | On |
-| **FrankerFaceZ Emotes** | **Chat** | Shows FrankerFaceZ emotes in chat. | On |
-| **Link Previews** | **Chat** | Shows a preview card (title, description, image) for a link shared by a viewer who holds the link preview permission. Subscribers and higher hold it by default. | Off |
-| **Chat HTML Fragments** | **Chat** | Lets a viewer who holds the HTML permission post small, cleaned HTML pieces in chat. Subscribers and higher hold it by default. The overlay shows them. | Off |
-| **Viewer Templates** | **Chat** | Lets a viewer with the template permission use helpers such as `{stream.game}` in the text after a command or in a reward input. Subscribers and higher hold that permission by default. | On |
-| **Custom Code** | **Automation** | Lets you write JavaScript scripts and use them as pipeline actions. | Off |
+Out of the box, **7TV Emotes**, **BetterTTV Emotes**, **FrankerFaceZ Emotes** and **Viewer Templates** are on.
+**Link Previews**, **Chat HTML Fragments** and **Custom Code** are off.
 
-**Link Previews** is off by default because the bot fetches every shared link to build the card.
-A moderator's or the broadcaster's message meets the subscriber rule too.
-The broadcaster can change who holds the link preview and HTML permissions on [Permissions](/reference/settings/permissions).
-The `!permit` command can grant either one to a single viewer.
+The emote, link preview and HTML switches change the chat the bot shows: the chat in the dashboard, the viewer chat page and the chat box overlay.
+Chat on the platform itself does not change.
 
-## What happens when Custom Code is off
+### Third-party emotes
 
-With **Custom Code** off, requests to the script-management pages are refused with "Custom code is not enabled for this channel. Enable it on the Features page."
-A script that needs a host permission grant also cannot run with this feature off.
-Other requirements, such as enabling text to speech or connecting a music service, still apply to the action the script requests.
+**7TV Emotes**, **BetterTTV Emotes** and **FrankerFaceZ Emotes** are in the **Chat** group.
+Switch a service off and its emote names stay plain words in chat.
+Your emote sets on that service are not touched.
 
-There is a runtime exception: an already saved, enabled script that declares no host grants can still run its local JavaScript through an existing binding.
-Turning off **Custom Code** is therefore not a universal stop switch for every saved script.
-See [SDK script basics](/reference/code/sdk-script-basics) for the distinction between local helpers and calls into the bot.
+### Link previews
 
-## A feature outside the channel's plan
+**Link Previews** is in the **Chat** group.
+It adds a card under a link someone posts in chat, with the linked page's title, description and image.
+It is off out of the box, because the bot fetches every shared link to build the card.
+Switch the feature off and the bot stops fetching links and adds no cards.
 
-A feature that the channel's plan does not include shows a badge beside its name.
-The badge names the plan the feature needs, or reads **Higher plan**.
-A line under the description can give the reason.
+A card appears for a message from a subscriber, a VIP, a moderator or the broadcaster.
+Other viewers need the right **Show link previews in chat**, which you can give to more people on [Permissions](/reference/settings/permissions).
 
-A feature's switch and its availability are separate.
-The switch records your channel's choice, while the badge and explanation tell you whether this bot currently allows that choice to take effect.
-Read that explanation before looking for a missing setting elsewhere.
+### Chat HTML fragments
 
-The switch of such a feature shows whether the feature is on or off.
-You cannot change the switch of such a feature on this page, also when the feature is on.
+**Chat HTML Fragments** is in the **Chat** group.
+It lets a viewer post a small piece of HTML in chat, which the bot cleans and shows as formatted text.
+Subscribers, VIPs, moderators and the broadcaster can use it.
+Other viewers need the right **Show rich chat messages**; the right for link previews does not cover it.
+
+Switch the feature off and the message keeps the text the viewer typed, without formatting.
+
+### Viewer templates
+
+**Viewer Templates** is in the **Chat** group.
+It lets a viewer use text and info helpers, such as `{stream.game}` or `{text.repeat:3|ha}`, in the text they type after a command or in a reward input.
+The bot fills in the helper before the text goes on to text to speech, the command or the reward.
+Subscribers and higher hold the right to use it, and you can change who holds that right on [Permissions](/reference/settings/permissions).
+
+Switch the feature off and the bot passes the text on exactly as the viewer typed it, braces and all.
+
+### Custom code
+
+**Custom Code** is in the **Automation** group.
+It lets you write JavaScript scripts on the **Scripts** page and run them from commands and pipelines.
+[Code scripts](/reference/code/scripts) covers writing and testing them.
+
+Switch it off and your scripts stay saved, but the **Scripts** page shows a message that custom code is not enabled for this channel, instead of the list.
+While it is off, the bot does not run a script that uses any of its abilities, even when a command or a pipeline starts it.
+Nothing that script would post in chat, queue as a song or speak aloud happens.
+Switch **Custom Code** on again, and the list and your scripts come back as they were.
+
+## Who can change the switches
+
+Two actions on [Permissions](/reference/settings/permissions) decide this.
+Open its **Actions** tab and look in the **Features** area.
+
+- "See which features are on" lets someone open this page.
+- "Turn features on and off" lets someone flip a switch.
+
+Both actions start at **Moderator**, so viewers and VIPs cannot open the page.
+The broadcaster can raise either one to a higher role, but cannot lower it below **Moderator**.
+One person below **Moderator** can still get either action through a permit, as [Permits](/reference/settings/permits) explains.
+
+Someone who may see the features but not change them gets **On** or **Off** on each row instead of a switch.
+
+## A feature the bot does not allow for this channel
+
+Whoever runs the bot can hold a feature back from a channel, for example because the channel's plan does not include it.
+That row shows a badge beside the name.
+The switch still shows whether the feature is on, but you cannot change it here.
+
+When the badge names a plan, such as `base`, `pro` or `premium`, the channel needs that plan or a higher one.
+The broadcaster changes the plan on [Billing](/reference/settings/billing).
+When the badge says **Higher plan**, ask whoever runs the bot what unlocks it, because the reason may not be the plan at all.
 Usage limits per plan are on [Resource limits](/reference/settings/resource-limits).
 
-::Callout
+## Less common cases
 
-Running it for yourself, your friends and your community is free. You may not earn money with it: no selling it, and no paid hosting or paid service built on it.
+<details>
+<summary>When two services share an emote name</summary>
 
-::
+The bot looks for an emote in your channel's set on that service first, then in the service's global set.
+When two services have an emote with the same name, 7TV wins, then BetterTTV, then FrankerFaceZ.
+7TV includes its animated emotes and the emotes that sit on top of another emote.
+
+</details>
+
+<details>
+<summary>Links inside chat HTML</summary>
+
+A link inside a viewer's HTML stays a link when it leads to a site on the channel's link allowlist.
+It also stays a link when the sender holds the right to keep other links, which moderators and the broadcaster hold out of the box.
+For anyone else, such a link shows as its plain text.
+
+</details>
+
+<details>
+<summary>Link previews for one viewer</summary>
+
+You can give one viewer link previews for a while with `!permit`; see [Built-in commands](/reference/commands/built-in-commands).
+
+</details>
 
 ## Troubleshooting
 
 ::Troubleshooting
+
+**A line appears under the list after you flip a switch.**
+The bot refused the change, and the line gives the reason.
+
+**A feature is on, but its row has no "On since" date.**
+It has been on since the start and nobody has switched it yet.
+The date shows after someone switches it off and on again.
 
 **The page shows "The features could not be loaded."**
 Choose **Try again** under the message to load the list again.
 
 **The page shows "No features are available for this channel."**
 The bot sent no features for the channel that is open.
-Check that you have the right channel open.
+Check that you have the right channel selected.
+
+**The Scripts page says custom code is not enabled for this channel.**
+**Custom Code** is off.
+Switch it on here, and the list of scripts comes back.
 
 ::
 
+Running it for yourself, your friends and your community is free. You may not earn money with it: no selling it, and no paid hosting or paid service built on it.
+
 ## Related pages
 
-- [Dashboard tour](/reference/getting-started/dashboard-tour)
+- [Permissions](/reference/settings/permissions)
 - [Resource limits](/reference/settings/resource-limits)
+- [Billing](/reference/settings/billing)
+- [Code scripts](/reference/code/scripts)

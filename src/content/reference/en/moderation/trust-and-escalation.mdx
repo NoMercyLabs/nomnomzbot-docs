@@ -3,13 +3,15 @@ title: Trust and escalation
 description: Tune how the bot scores a viewer's trust, and set the ladder of warn, timeout and ban steps for repeat offenders.
 ---
 
-Trust and escalation answer different moderation questions.
-Trust and heat give context about a viewer and recent trouble; escalation decides which action to take when someone repeatedly breaks a rule.
-You can use either policy without treating a low score as a reason to ban someone.
+When a viewer keeps breaking your rules, the escalation ladder makes each punishment heavier, from a warning up to a ban.
+It is off until you switch it on, on the **Escalation** page in the **Moderation** group of the main sidebar.
 
-Both settings pages are in the **Access** group of **Settings**.
-**Trust policy** controls the score calculations, while **Escalation** defines a sequence of warnings, timeouts and bans.
-For most channels, it is easier to understand the existing scores first and introduce an escalation ladder only after deciding which filter offenses should count.
+A viewer's trust score has no part in this.
+It is a number on their profile that helps you judge them, and the bot never punishes anyone for a low one.
+So a new chatter starts on the ladder like everyone else, and their first offense runs the first step.
+You tune the score on **Trust policy**, in the **Access** group of **Settings**.
+
+Start with the ladder and leave **Trust policy** as it is.
 
 ## Who can use these pages
 
@@ -18,105 +20,42 @@ You can change who may do what on [Permissions](/reference/settings/permissions)
 
 | Page | Who may open it | Who may change it |
 | --- | --- | --- |
-| **Trust policy** | A **Moderator**, **Lead moderator**, **Editor** or **Broadcaster** | The **Broadcaster** |
+| **Trust policy** | The **Broadcaster** | The **Broadcaster** |
 | **Escalation** | A **Moderator**, **Lead moderator**, **Editor** or **Broadcaster** | A **Lead moderator**, **Editor** or **Broadcaster** |
 
-Someone who may only open a page sees every value but cannot change it.
+A **Moderator** sees every value on **Escalation** but cannot change it.
 The **Save** and **Reset to defaults** buttons show only to someone who may change the page.
-
-## Change a policy
-
-Both pages work the same way.
-
-1. Open the page in the **Access** group of the settings sidebar.
-   Each number field shows its default next to its name, for example "Default 168".
-   On **Trust policy**, the **Reputation boost** switch shows no default.
-2. Change one or more fields.
-   **Save** becomes active.
-3. Choose **Save**.
-   The bot stores all fields at once.
-
-If the bot refuses a value, the reason shows under the field it names.
-**Reset to defaults** puts every field back to its default.
-You still choose **Save** to store the reset.
-
-## Trust policy
-
-The bot keeps two numbers for a viewer in your channel, both from 0 to 100.
-The trust score combines the information currently available to the bot, while heat reflects moderation trouble that fades over time.
-The profile shows **Trust score** under **Bot standing**, and the bot updates the calculations as moderation events arrive.
-The profile also shows a separate **Trust tier** row, such as **Untrusted**, **Newcomer**, **Known** or **Regular**.
-That tier is the viewer's spam defense standing.
-It does not come from the trust score, so the **Tier ceilings** on this page do not change it.
-
-Treat these as context for a decision rather than a complete account of a person.
-In particular, the **Account age** input in the moderation score currently means how long the bot has known the viewer, not the age of their Twitch account.
-Several fields on the policy page apply to a richer calculation than the moderation history currently supplies; the tables distinguish them below.
-
-The **Trust policy** page holds every number behind the score and the heat.
-The fields sit in six panels.
-
-The moderation score currently uses how long the bot has known the viewer, their Twitch affiliate or partner status, a verified YouTube channel, and their timeout and ban counts.
-The fields listed as unused below are saved by the policy editor, but the moderation calculation does not receive the information they would need.
-
-The score arithmetic, the field tables and the allowed values sit under [Trust score reference](#trust-score-reference), after the Escalation section.
-The ladder, the offense count and the filter action come first on this page, in [Escalation](#escalation).
-
-### Heat
-
-Heat measures recent trouble.
-A ban, a timeout and a denied AutoMod message add heat.
-Heat then fades by half for each half-life that passes.
-Heat never goes above 100.
-
-These fields sit in the **Heat** panel.
-
-| Field | Default |
-| --- | --- |
-| **Heat half-life (hours)** | 24 |
-| **Heat for a ban** | 40 |
-| **Heat for a timeout** | 15 |
-| **Heat for a confirmed report** | 10 |
-| **Heat for a denied AutoMod message** | 5 |
-| **Heat for a filter hit** | 5 |
-
-By default, crossing 80 heat puts a viewer in the review queue on **Home** for a moderator's decision.
-The underlying AutoMod configuration can change that threshold or enable an automatic timeout, but the **Trust policy** page exposes neither control.
-Changing the heat amounts here does not itself switch automatic timeouts on.
-
-The half-life is above 0 and at most one year (8760 hours).
-A heat amount is between 0 and 1000.
-A denied AutoMod message is a held message that a moderator rejects.
-A filter hit would be a message that trips one of your [chat filters](/reference/moderation/automod-and-chat-filters).
-A chat filter hit does not add heat today.
-Choosing **Escalate** on [Reports](/reference/moderation/reports) changes that report's status; it does not by itself record a confirmed-report heat event.
 
 ## Escalation
 
-The **Escalation** page sets the escalation ladder.
-The ladder counts each viewer's offenses.
-Each new offense raises the viewer's offense count by 1.
-The bot runs the step with the highest **At offense** number that is not above that count.
-If the count is below the lowest **At offense** number, the bot runs the first step.
-Each step takes an action: a warning, a timeout or a ban.
+### Switch the ladder on
+
+The ladder works on Twitch, in a channel whose owner has set the bot up.
+For a channel that did not add the bot, see [Channels that are not set up](#channels-that-are-not-set-up).
+
+1. Open **Escalation** and switch on **Escalation ladder**.
+   Leave the steps as they are: a warning first, then four timeouts that grow from a minute to a day, and a ban at the sixth offense.
+2. Choose **Save**.
+   The ladder is now on, but it does nothing until something counts as an offense.
+3. Open the [chat filter](/reference/moderation/automod-and-chat-filters) that should count, or make a new one.
+   Set **When a message matches** to **Step up the escalation ladder**, save the filter, and check that its switch is on.
+
+The next time an ordinary viewer trips that filter, their message disappears and they get a Twitch warning.
+If they do it again within a week, they are timed out for one minute.
 
 ### What counts as an offense
 
-These events count as an offense:
+A message only counts when something picks it out:
 
-- A Twitch message trips a [chat filter](/reference/moderation/automod-and-chat-filters) whose action is **Step up the escalation ladder**.
-- With **Count AutoMod holds** on, AutoMod or spam defense would time out or ban the viewer.
-  The ladder step takes the place of that punishment, so the viewer is punished once.
+- **A chat filter** set to **Step up the escalation ladder** catches it.
+- **AutoMod or spam defense** would time the viewer out or ban them for it, and you switched on **Count AutoMod holds**.
+  The ladder step replaces that punishment, so the viewer is punished once.
+  Despite the name of the switch, a message that is only held for review does not count.
 
-This automatic ladder path applies to Twitch.
-Spam defense's high-confidence viewer-selling exception can ban directly without counting a ladder offense, and its Kick and YouTube enforcement does not use this ladder.
-See [Spam defense](/reference/moderation/spam-defense#start-in-watch-only-mode) for the watch-only exception and platform differences.
+With **Count AutoMod holds** on, a timeout that a moderator gives by hand counts too.
+The bot adds the offense and gives no second punishment.
 
-A timeout or ban that a moderator gives by hand does not count.
-
-For example, a ladder can warn on the first offense, time out on the second, and ban on a later offense.
-That ladder is used when a Twitch chat filter is set to **Step up the escalation ladder**; merely creating the ladder does not make every chat message an offense.
-If you also enable **Count AutoMod holds**, qualifying automatic timeout or ban decisions use the ladder in place of their original punishment.
+A few things [stay outside the ladder](#what-the-ladder-leaves-out).
 
 ### What each action does
 
@@ -124,32 +63,16 @@ If you also enable **Count AutoMod holds**, qualifying automatic timeout or ban 
 - **Timeout** times the viewer out for the step's length.
 - **Ban** bans the viewer.
 
-For a channel that has completed setup, the bot takes automatic escalation actions using the channel owner's connected account.
-For a channel that has not completed broadcaster setup, the ladder steps of AutoMod and spam defense use a moderator's connected account instead.
-That moderator must be a member of the channel's team in the bot.
-The bot then starts a chat reader for that moderator by itself, so no dashboard tab needs to stay open.
-A chat filter's ladder step always needs the channel owner's connected account, so on a channel that is not set up it fails.
-Without either account, the escalation action does not run.
-
 ### Policy
 
 | Field | What it does | Default |
 | --- | --- | --- |
 | **Escalation ladder** | Punishes repeat offenders with a stronger action each time. | Off |
-| **Count AutoMod holds** | AutoMod and spam defense actions count as offenses. | Off |
-| **Offense window (hours)** | How long a run of offenses lasts, counted from the first offense of the run. | 168 (one week) |
+| **Count AutoMod holds** | Counts AutoMod and spam defense timeouts and bans as offenses, and timeouts a moderator gives by hand. Works only while **Escalation ladder** is on. | Off |
+| **Offense window (hours)** | How long a run of offenses lasts, counted from the first offense of the run. From 1 to 8760 hours. | 168 (one week) |
 | **Default timeout** | The length a timeout step takes when it has no length of its own. | 10:00 (10 minutes) |
 
-The ladder ships switched off.
-Ladder steps apply only after you switch on **Escalation ladder** and choose **Save**.
-While the ladder is off, a chat filter set to **Step up the escalation ladder** still removes the message and uses the filter's own timeout length.
-Kick and YouTube messages always get that filter timeout.
-**Count AutoMod holds** works only while **Escalation ladder** is on.
-
-The offense window is 1 to 8760 hours.
-
-The window starts at a viewer's first offense.
-Each offense inside the window adds 1 to the count.
+The window starts at a viewer's first offense, and each offense inside it adds 1 to their count.
 The first offense after the window ends sets the count back to 1 and starts a new window.
 
 ### Type a length of time
@@ -163,14 +86,9 @@ The shortest length is `0:01`, one second.
 The longest is `20160:00`, which is 14 days.
 A length outside that range, or text that is not a length, marks the box as invalid.
 
-The default next to **Default timeout** shows in seconds: "Default 600" is 10:00.
-
 ### Ladder
 
-Each step starts at an offense number.
-The numbers must go up from step to step.
-A step applies from its **At offense** number until the next step starts.
-For example, with steps at offense 1 and 5, offenses 1 to 4 run the first step and offense 5 runs the second.
+This is the ladder you start with.
 
 | **At offense** | **Action** | **Timeout length** |
 | --- | --- | --- |
@@ -181,10 +99,12 @@ For example, with steps at offense 1 and 5, offenses 1 to 4 run the first step a
 | 5 | **Timeout** | 1440:00 (one day) |
 | 6 | **Ban** | |
 
-The table shows the default ladder.
-When a viewer's offense count is past the last step, the last step applies again.
-When the count is below the first step's **At offense** number, the first step applies.
-A ladder that starts at offense 3 runs its first step for offenses 1 and 2.
+A step applies from its **At offense** number until the next step starts.
+With steps at offense 1 and 5, offenses 1 to 4 run the first step and offense 5 runs the second.
+After the last step, every further offense runs that last step again.
+
+The numbers must go up from step to step.
+A higher first number does not give anyone a free pass: a ladder that starts at offense 3 also runs its first step for offenses 1 and 2.
 
 ### Edit the ladder
 
@@ -205,12 +125,72 @@ The ladder holds 1 to 50 steps.
 The saved ladder applies from the next offense.
 A viewer keeps the offense count they already have.
 
+### Timeouts and viewer content
+
+A ban always takes the viewer's waiting content off your stream.
+Their song requests leave the queue, and their song is skipped if it is playing.
+Speech lines waiting for approval are rejected, and channel point redemptions still in the queue are canceled, so the viewer gets those points back.
+A ban also removes the person's **Moderator**, **Lead moderator** or **Editor** role in the bot.
+
+A ban or a timeout always stops a speech line of the viewer that is playing.
+A timeout leaves the rest in place by default.
+Switch on **Remove content on a timeout** to remove it on every timeout too, whether the bot or a moderator gave it.
+A timeout never removes a role.
+
+The switch saves as soon as you change it, without **Save**, and **Reset to defaults** does not touch it.
+It works with the **Escalation ladder** on or off.
+Whoever may change the ladder may change this switch.
+
+### What the ladder leaves out
+
+These punishments do not go through the ladder:
+
+- A ban that a moderator gives by hand.
+- The ban spam defense gives at once to an account that advertises viewers or followers for sale, or that takes part in a confirmed spam campaign.
+  [Spam defense](/reference/moderation/spam-defense#messages-that-sell-viewers) explains when that happens.
+- What the bot does about a message on Kick or YouTube.
+  A chat filter set to **Step up the escalation ladder** removes the message there and uses the filter's own timeout length, and spam defense gives its own punishment.
+
+### Channels that are not set up
+
+In a channel whose owner has set the bot up, every step runs through the owner's connected account.
+
+If you moderate a channel that did not add the bot, AutoMod and spam defense can run their ladder steps with your moderator account instead.
+You must be signed in to the bot and be a moderator of that channel on Twitch, and you must allow it yourself.
+Open **Chat**, then **Chat settings**, and turn on one of these under **Spam**:
+
+- **Remove spam in my name** covers the channel you have open.
+- **Remove spam in my name in every channel I moderate** covers all of them.
+
+The bot reads that chat by itself, so you do not need to keep the dashboard open.
+Until a moderator has given permission, no automatic step runs there, even though the bot reads the chat.
+[Remove spam in your name in other channels](/reference/moderation/spam-defense#remove-spam-in-your-name-in-other-channels) explains both switches.
+
+A chat filter cannot use a moderator's account.
+Its ladder step always needs the channel owner's connected account, so it fails in a channel that is not set up.
+
 ::Troubleshooting
 
 **The ladder steps do not happen.**
 **Escalation ladder** is off by default.
 Switch it on and choose **Save**.
-Until then, a chat filter that steps up the ladder gives its own timeout instead.
+Until then, a chat filter that steps up the ladder removes the message and gives its own timeout instead.
+
+::
+
+::Troubleshooting
+
+**No step runs in a channel that did not add the bot.**
+A moderator of that channel has to turn on **Remove spam in my name** first, as shown under [Channels that are not set up](#channels-that-are-not-set-up).
+Steps from a chat filter do not work there at all.
+
+::
+
+::Troubleshooting
+
+**A banned viewer's media is still waiting.**
+The **Timeouts and viewer content** panel names media, but the viewer's items can stay in the [Media share](/reference/audio/media-share) queue after a ban or timeout.
+Check that queue yourself.
 
 ::
 
@@ -223,14 +203,66 @@ To count offenses for longer, set a higher **Offense window (hours)** and choose
 
 ::
 
-## Trust score reference
+## Trust policy
 
-This part holds the arithmetic and the field tables behind the **Trust policy** page.
-Read it when you want to tune the trust score.
+The bot keeps two numbers for a viewer in your channel, both from 0 to 100.
+The **trust score** goes up the longer the bot has known someone, and timeouts and bans pull it down.
+**Heat** shows recent trouble, and it fades over time.
+
+You find **Trust score** on the viewer's profile, under **Bot standing**.
+The bot updates it when a moderation action is recorded for that viewer.
+Use it as background, because a low score often only means that the viewer is new to the bot.
+
+The profile also has a **Trust tier** row, such as **Untrusted**, **Newcomer**, **Known** or **Regular**.
+That tier belongs to [spam defense](/reference/moderation/spam-defense#trust) and does not come from the trust score.
+
+### Heat
+
+A ban, a timeout and a denied AutoMod message add heat.
+A denied AutoMod message is a held message that a moderator rejects.
+Heat then halves each time the half-life passes, so with the default a viewer at 40 is down to 20 after a day.
+
+By default, when a viewer's heat reaches 80, the bot puts them in the review queue on **Home** for a moderator to decide.
+Changing the amounts below makes a viewer get there sooner or later.
+It does not make the bot time anyone out by itself.
+
+| Field in the **Heat** panel | Default | Allowed values |
+| --- | --- | --- |
+| **Heat half-life (hours)** | 24 | Above 0, at most 8760 (one year) |
+| **Heat for a ban** | 40 | 0 to 1000 |
+| **Heat for a timeout** | 15 | 0 to 1000 |
+| **Heat for a denied AutoMod message** | 5 | 0 to 1000 |
+| **Heat for a confirmed report** | 10 | 0 to 1000 |
+| **Heat for a filter hit** | 5 | 0 to 1000 |
+
+Leave the last two alone, because they have no effect.
+A [chat filter](/reference/moderation/automod-and-chat-filters) hit adds no heat, and neither does choosing **Escalate** on [Reports](/reference/moderation/reports).
+
+The limit of 80 and an automatic timeout for heat belong to the channel's AutoMod configuration, and **Trust policy** has no field for either.
+
+## Change a policy
+
+**Escalation** and **Trust policy** save the same way.
+Only the **Remove content on a timeout** switch on **Escalation** [saves by itself](#timeouts-and-viewer-content).
+
+1. Open **Escalation** in the sidebar, or open **Settings** and choose **Trust policy**.
+   Each number field shows its default next to its name, for example "Default 168".
+2. Change one or more fields.
+   **Save** becomes active.
+3. Choose **Save**.
+   The bot stores all fields at once.
+
+If the bot refuses a value, the reason shows under the field it names.
+
+To go back, choose **Reset to defaults**.
+It puts every field back to its default, and nothing is stored until you choose **Save**.
+
+## Trust score reference
 
 ### How the score is made
 
 1. The bot takes how long it has known the viewer, in months.
+   This is what **Account age** means here, not the age of their Twitch account.
    **Account age growth** sets how fast this signal climbs to 100.
    A higher number climbs faster.
 2. The bot multiplies the signal by the **Account age** weight.
@@ -258,8 +290,9 @@ With the defaults, a viewer with no special status and no punishments reaches at
 
 ### Other fields on the page
 
-The page also shows these fields.
-The score does not use them today.
+You can leave these fields alone.
+The bot saves them, but they do not change anyone's score.
+The **Reputation boost** switch is the one field that shows no default on the page.
 
 | Field | Panel | Default |
 | --- | --- | --- |

@@ -1,39 +1,27 @@
 ---
 title: Template helpers
-description: Find any of the 909 template helpers, with one page for each type of helper.
+description: Find the template helper your reply needs, and check that it works in the field you are writing.
 ---
 
 Helpers work wherever the bot takes a template, such as a command reply, a timer or a Discord notification.
 Each field accepts its own set, so check where a helper works before you copy it.
 If you have not used braces in a reply yet, read [Variables and templates](/reference/commands/variables-and-templates) first.
 
-A viewer can use some helpers in their own text too: the words after a command, or a reward input.
-That needs the **Viewer Templates** switch on [Features](/reference/settings/features), which is on by default, and the viewer needs the template permission.
-Subscribers and higher hold that permission by default.
-To change who holds it, open the **Actions** tab on [Permissions](/reference/settings/permissions) and type `reward:input:template` in **Search actions**.
-To lower it as far as **Everyone**, choose **Everyone** in the role picker on the action's row.
-To give it to one viewer only, the broadcaster types `!permit @viewername reward:input:template` in chat, with the viewer's own name in place of `viewername`.
-
 ## Find a helper in the field
 
 The quickest way to find a helper is inside the field you are writing.
 Type `{` and the field suggests the helpers it accepts. Arrow keys move through the list, and Enter or Tab inserts the helper.
-In an event response, the suggestions hold only the values that event carries, so a raid response does not offer the tier of a sub.
 
 Most fields also have a **Show all helpers** button next to the field label.
 Type in **Search helpers** to narrow the list, and select a helper to insert it where your cursor was.
 Each row shows a sample of what the helper gives, such as "Becomes HELLO" for the helper that writes text in capitals.
-**Your line** in an event response and the items of a list in a pipeline step have no **Show all helpers** button.
-In a Discord rule, only **Message** and the embed **Description** have it. The other embed fields, such as **Title**, **Footer** and **Button label**, do not.
-On **Your line** in an event response, select the info icon next to the label: "You can use:" names the values that event carries.
 
-When the field holds a helper it does not accept, a note appears under it: "Not a known helper here", with the name.
-The note does not stop you typing, but saving does.
-When you save, the bot checks each helper in the field and refuses to save one that does not belong there.
-Its message names the helper. For a helper that works in other fields, it also names those fields. For a typo, it suggests the closest name.
+If a note under the field says "Not a known helper here", check the name it shows, up to the first colon.
+When that name is not one the field suggests, change or remove the helper, because [most fields refuse it](#when-a-helper-does-not-work) when you save.
+When the name is right, save it as it is. The note can also show on a correct helper with your own text after the colon, such as `{text.upper:hello}`.
 
-A helper can pass that check and still have nothing to give when the reply goes out, for example because its input is missing.
-The bot then leaves it in the reply exactly as you typed it, braces and all.
+To see a helper work in a command reply, save it and type the command in chat.
+The bot's answer shows the value where the braces were.
 
 ## Find a helper for the job
 
@@ -48,17 +36,9 @@ The bot then leaves it in the reply exactly as you typed it, braces and all.
 | One choice from several possible answers | [Random helpers](/reference/templates/random) |
 | Pronouns and matching verbs | [User helpers](/reference/templates/user#pronouns-and-grammar) or [Target helpers](/reference/templates/target#pronouns-and-grammar) |
 
-Most helpers belong to a page by the first part of their name.
+If you already know the name, its first part usually tells you the page.
 All `{user.*}` helpers are on the User helpers page, and all `{text.*}` helpers are on the Text helpers page.
-A few names share a page with a related type:
-
-- Prediction helpers are on the Poll and prediction helpers page.
-- The `{tts.*}` helpers and the `{link.*}` share link helpers are on the Chat helpers page.
-- The bare `{link}` helper, a profile link, is on the User helpers page.
-- The `meter` helpers are on the Math helpers page.
-- The `count.*` helpers are on the List and counter helpers page.
-- The `pick`, `roll` and `chance` helpers are on the Random helpers page.
-- The values an event carries, such as `{bits}`, `{tier}` and `{months}`, are on the Event helpers page.
+When no page matches the name, look under [Names that share a page](#names-that-share-a-page).
 
 ## Read a helper row
 
@@ -74,7 +54,7 @@ A few helpers name an input, with the name, an equals sign and the value.
 In `{text.cut:hello world|max=8}`, `max=8` sets the longest result to 8 characters, so it gives `hello w…`.
 The **Example** column shows how to type each helper and what it gives, so copy it with its braces and change the input to your own.
 
-Most pages add a fourth column, **Use in**, that lists the fields that accept the helper:
+Many tables add a fourth column, **Use in**, that lists the fields that accept the helper:
 
 - **commands**: a command reply.
 - **event responses**: a reply to a follow, sub, raid or other event.
@@ -84,8 +64,7 @@ Most pages add a fourth column, **Use in**, that lists the fields that accept th
 - **webhooks**: the body of an outbound webhook.
 - **viewer text**: the text a viewer types after a command or in a reward input.
 
-The Chat activity, Ad break, Command word, Bot, Channel, Charity and Chat helper pages have no **Use in** column.
-On those pages, the text above the tables says where the helpers work.
+When a table has no **Use in** column, the text on that page says where its helpers work.
 
 Say you find `{bits}` on the Event helpers page and want it in a command.
 Its **Use in** cell reads "event responses, pipelines, Discord", with no commands.
@@ -124,6 +103,77 @@ In a command, use `{stream.bits.total}` for all bits cheered this stream, or `{u
 - [Text helpers](/reference/templates/text)
 - [User helpers](/reference/templates/user)
 - [Variable helpers](/reference/templates/var)
+
+### Names that share a page
+
+These helpers start with a different word than the page that explains them:
+
+- **Bot helpers**: `{botname}`.
+- **Channel helpers**: `{status}` and `{streamer}`.
+- **Chat helpers**: `{raw.message}`, the `{tts.*}` helpers and the `{link.*}` share links.
+- **Condition helpers**: `{switch}`, `{switch.range}`, `{default}`, `{coalesce}`, `{literal}` and the `{chars.*}` helpers.
+- **Date and time helpers**: `{time}` and `{time.utc}`.
+- **Event helpers**: the values an event carries, such as `{bits}`, `{tier}`, `{months}` and `{count}`, and the `{supporter.*}`, `{obs.event.*}` and `{vts.event.*}` helpers.
+- **Hype train helpers**: the `{hype_train.*}` helpers.
+- **List and counter helpers**: the `{count.*}` helpers.
+- **Math helpers**: `{meter}` and the `{meter.*}` helpers.
+- **Music helpers**: `{playlist_id}` and `{track_name}`.
+- **Poll and prediction helpers**: the `{prediction.*}` helpers.
+- **Random helpers**: `{chance}`, `{pick}`, and the `{pick.*}` and `{roll.*}` helpers.
+- **User helpers**: `{name}`, the `{viewer.*}` and `{engagement.*}` helpers, and `{link}` on its own, which is a profile link.
+- **User helpers**, for pronouns and grammar: `{subject}`, `{object}`, `{possessive}`, `{tense}`, `{presentTense}`, `{verb}` and `{genderedTerm}`.
+- **Variable helpers**: `{set}`, and the `{include.*}`, `{custom.*}` and `{transform.*}` helpers.
+
+The values of two events are not on a helper page:
+
+- `{clip.title}`, `{clip.creator}` and `{clip.url}` carry the details of a new clip. They are with **Clip created** on [Event responses](/reference/automation/event-responses).
+- `{voice.word}` and `{voice.count}` carry the word a voice trigger heard and its count. They are with **Voice trigger fired** on the same page. `{voice.sticker}` gives the image address of that trigger's sticker.
+
+## Let viewers use helpers
+
+A viewer can use some helpers in their own text too: the words after a command, or a reward input.
+That needs the **Viewer Templates** switch on [Features](/reference/settings/features), which is on by default.
+The viewer also needs the template permission, which subscribers and higher hold by default.
+
+To change who holds it, open the **Actions** tab on [Permissions](/reference/settings/permissions) and type `reward:input:template` in **Search actions**.
+Then choose a role in the role picker on that row. You can go as low as **Everyone**.
+
+To give it to one viewer only, the broadcaster types `!permit @viewername reward:input:template` in chat, with the viewer's own name in place of `viewername`.
+
+## What some fields do differently
+
+In an event response, the only event values suggested are the ones that event carries, so a raid response does not offer the tier of a sub.
+**Your line** there has no **Show all helpers** button.
+Select the info icon next to its label instead: "You can use:" names the values that event carries.
+
+The items of a list in a pipeline step have no **Show all helpers** button either.
+In a Discord rule, only **Message** and the embed **Description** have it. The other embed fields, such as **Title**, **Footer text** and **Button label**, do not.
+
+Your own [pick lists](/reference/commands/pick-lists) are in the suggestions by name: type `{list.pick` and a list called `snacks` shows as `{list.pick.snacks}`.
+
+## When a helper does not work
+
+::Troubleshooting
+
+**The bot refuses to save your text.**
+The text holds a helper that does not belong in that field, and the message names it.
+For a helper that works in other fields, the message also names those fields. For a typo, it suggests the closest name.
+
+**The text saved, but the note is still there.**
+If the note names a correct helper with your own text after the colon, leave it: the helper works.
+
+Some fields also save a helper that does not work there, and then the note is your only warning.
+Change or remove the helper it names in these places:
+
+- The **Chat reply** of a channel-point reward and the **Reply** of a chat trigger save any helper.
+- An event response saves a value that only another event carries, such as `{tier}` in a raid response.
+
+**The reply shows the helper with its braces.**
+The helper had nothing to give when the reply went out, for example because its input is missing.
+The bot then leaves it exactly as you typed it.
+Compare yours with the **Example** column on its helper page.
+
+::
 
 To write one reply that reads right for he, she, they and other pronouns, read [Pronouns in templates](/reference/templates/pronouns).
 For nested helpers, literal braces and HTML output, go back to [Variables and templates](/reference/commands/variables-and-templates).

@@ -3,94 +3,131 @@ title: Supporters
 description: See who subscribed, gifted subs, cheered bits or tipped your channel recently, and who gave the most.
 ---
 
-**Supporters** puts the people who back your channel in one place.
-You can thank a new subscriber, see who gifted subs during a raid of generosity, or check who cheered the most bits, without scrolling through chat or the event log.
-Below the number tiles, the panels run in this order: Twitch subscriptions and gifts, Cheers, Top supporters, and last Tips and memberships from services such as Ko-fi or Streamlabs.
-On a wide screen they sit in two columns, and on a narrow one they stack in a single column.
-
 Open **Supporters** in the **Loyalty** group of the sidebar.
+Below a row of number tiles, the first panel is **Twitch subscriptions and gifts**, followed by **Cheers** and **Top supporters**.
+The last panel, **Tips and memberships**, fills up once you connect a service such as Ko-fi or Streamlabs.
+
+The Twitch panels show recent activity, not your whole history.
+Older subs, gifts and cheers drop out of view as new ones arrive.
+To thank everyone who gifted subs during your last stream, open [Events](/reference/community/events) instead.
+It keeps your two newest streams apart, each in its own list.
+For a stream before those, see [What the page does not show](#what-the-page-does-not-show).
 
 ## Who can use this page
 
-By default, a **Moderator**, **Lead moderator**, **Editor** or **Broadcaster** may open the page.
-The sidebar shows **Supporters** only to people who may open it.
+By default, a **Moderator** or any higher role can open **Supporters**.
 The roles are explained on [Permissions](/reference/settings/permissions).
-
-The page itself needs the right to read supporters, so anyone who can open it has that right.
-The number tiles, **Twitch subscriptions and gifts**, **Cheers** and **Top supporters** also need the right to read the dashboard.
-Someone who has the first right but not the second sees the page without those four parts.
+If you can't find the page, or parts of it are missing, see [Troubleshooting](#troubleshooting).
 
 ## Read the numbers at the top
 
-The row of tiles gives a quick count.
-A tile for YouTube members appears only when the bot can read your YouTube members.
-When it cannot, the tile is left out instead of showing 0.
+The subscriber and member tiles are live totals from the platforms.
+**Gift events** and **Bits cheered** count only the recent activity on this page, so they are not all-time totals.
 
 | Tile | What it counts |
 | --- | --- |
 | **Twitch subscribers** | The subscribers your channel has on Twitch right now. |
+| **YouTube subscribers** | The subscribers your channel has on YouTube right now. |
 | **YouTube members** | The members your channel has on YouTube right now. |
-| **Gift events** | How many gift events appear in the recent activity. One event can hold several subs, so this counts gifts, not gifted subs. |
-| **Bits cheered** | The bits added up from the cheers in the recent activity. |
+| **Gift events** | How many times someone gifted subs. A gift of five subs counts as one. |
+| **Bits cheered** | The bits from the listed cheers, added up. |
 
-The first two tiles are live totals from the platforms.
-The last two cover only the **recent activity** the page loaded, so they are not all-time totals.
-Connect YouTube first if you want the members tile (see [YouTube](/reference/integrations/youtube)).
+**YouTube subscribers** appears after you connect [YouTube](/reference/integrations/youtube).
+**YouTube members** also needs an [extra permission and access from Google](/reference/integrations/youtube#allow-the-member-list-and-the-analytics), so you may see only the subscribers tile at first.
 
 ## See subscriptions and gifts
 
 **Twitch subscriptions and gifts** lists the newest first.
-A gift you received with no matching subscription row is added at the end of the list, whatever its time.
 Each row shows an icon, the name of the person and the time.
+Choose a name to open that person's profile.
 
 | Icon | Meaning |
 | --- | --- |
 | Star | A new Twitch subscription. The line reads **Subscribed on Twitch** with the tier. |
 | Repeat | A resubscription. The line adds the number of months when it is more than 1. |
-| Gift card | A gift. For someone who gives, the line reads **Gifted** with the number of subs and the tier. For someone who gets one, the name is followed by **received as a gift** and **from** the person who gave it. |
-
-A viewer who resubscribes and shares a message can send Twitch two events for one action.
-The page shows one row when both come from the same person within a minute.
-A gift sent anonymously shows **Anonymous**, and the name has no profile to open.
-Choose a name to open that person's profile.
+| Gift card, with **Gifted** | This person gave subs. The line shows how many, and the tier. |
+| Gift card, with **received as a gift** | This person got a sub. The name of the giver follows after **from**. |
 
 ## See cheers
 
-**Cheers** lists each cheer with its **bits** count, newest first.
-An anonymous cheer shows **Anonymous**.
+**Cheers** lists each cheer with its number of bits, newest first.
+Choose **Largest amount** at the top of the panel to put the biggest cheer first.
 
 ## See the top supporters
 
-**Top supporters** ranks the five people who gave the most in the recent activity.
-The panel has two lists.
-
-- **Most bits** adds up each person's cheers.
-- **Most gifted Twitch subs** adds up the subs each person gifted.
-
-Anonymous givers are left out of the ranking, because the page cannot tell whether two anonymous gifts came from the same person.
-A list with nobody to rank stays empty.
+**Top supporters** ranks the people who gave the most in the recent activity, up to five in each list.
+**Most bits** adds up each person's cheers, and **Most gifted Twitch subs** adds up the subs they gave.
 
 ## Read tips and memberships
 
-**Tips and memberships** lists the events the bot received from your connected supporter services, newest first.
-Each row shows the name, the kind (**Tip**, **Membership**, **Merch** or **Charity**), the amount in the currency the service sent, the tier when there is one, and the time.
-The panel loads up to 50 events.
+This panel stays empty until you connect a service under **Settings**, then **Supporter sources**.
+[Supporter sources](/reference/integrations/supporter-sources) explains how to set up each one.
 
-This panel stays empty until you connect a service.
-Set one up under **Settings**, then **Supporter sources**, as described on [Supporter sources](/reference/integrations/supporter-sources).
+After that, **Tips and memberships** lists what the bot received from your services, newest first.
+Each row shows the name and the time.
+It also says whether it was a **Tip**, **Membership**, **Merch** or **Charity**.
+The amount and the tier are there when the service sent them, with the amount in the currency it came in.
+
 To have the bot thank people when these events arrive, use an [event response](/reference/automation/event-responses).
 
-## Long lists and errors
+## Sort a list or show more
 
-Each list shows 10 rows at first.
-Choose the button at the bottom of a panel to show 10 more.
-If a panel cannot load, it says so and offers a retry.
-**Twitch subscriptions and gifts**, **Cheers** and **Top supporters** read the same recent activity, so when it fails to load all three show the error, and a retry on any of them reloads all three.
-**Tips and memberships** loads separately and retries on its own.
+The sort buttons are at the top of a panel.
+**Newest** and **A to Z** are on every list except the **Top supporters** ranking.
+**Cheers** and **Tips and memberships** also have **Largest amount**.
+The arrow button beside them turns the order around.
+Your browser remembers the order you chose for each list.
+
+Each of these lists shows 10 rows at first.
+Choose **Show more** at the bottom of the panel for the next 10.
+On a wide screen the panels sit in two columns, and on a narrow one they stack.
 
 ## What the page does not show
 
-The Twitch panels read recent activity, not your whole history.
-That is the newest 100 subscription, gift and cheer events, so after a long stream with many gifts the oldest may already be gone.
-An older subscription or cheer falls out of view as newer ones arrive.
-For the full record, use the [event journal](/reference/settings/event-journal).
+The Twitch panels share the newest 100 subscription, gift and cheer events.
+Each viewer who gets a gifted sub counts toward that number too, so a stream with many gifts fills it quickly.
+**Tips and memberships** holds the newest 50 events.
+
+For your two newest streams, a moderator can look on [Events](/reference/community/events).
+The stream you are in now counts as one of them.
+For anything older, use the [event journal](/reference/settings/event-journal), which only the broadcaster can open.
+
+## Troubleshooting
+
+::Troubleshooting
+
+**Supporters is missing from the sidebar.**
+Your role is not allowed the action **See supporters**.
+The broadcaster can check it under [Permissions](/reference/settings/permissions).
+
+**You only see Tips and memberships.**
+The number tiles and the three Twitch panels also need the action **Open the dashboard**.
+The broadcaster can check that one in the same place.
+
+**The YouTube subscribers tile is missing.**
+The bot could not read the number.
+Check that YouTube is connected, and that your channel does not hide its subscriber count on YouTube.
+
+**The YouTube members tile is missing.**
+Your channel needs channel memberships switched on at YouTube, and the bot needs the permission **See your channel members**.
+The broadcaster or an editor can give that permission with **Reconnect** on the [YouTube row](/reference/integrations/youtube#allow-the-member-list-and-the-analytics) under **Settings**, then **Integrations**.
+Google must also give the bot access to the member list.
+Until it does, the tile stays hidden, even with the permission in place.
+
+**A name says Anonymous.**
+The person cheered or gifted anonymously, so there is no profile to open.
+Anonymous givers are also left out of **Top supporters**, because two anonymous gifts can come from different people.
+
+**One list under Top supporters is empty.**
+Nobody with a visible name cheered, or gifted subs, in the recent activity.
+
+**Someone resubscribed, but there is only one row.**
+Twitch can report a resub twice when the viewer shares a message with it.
+When both reports come within a minute, the page shows them as one row.
+
+**A panel could not load.**
+Choose **Try again** on the panel.
+The three Twitch panels load together, so trying again on one of them reloads all three.
+**Tips and memberships** loads on its own.
+
+::

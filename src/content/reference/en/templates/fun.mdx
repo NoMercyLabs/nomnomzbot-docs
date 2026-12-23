@@ -7,11 +7,11 @@ Helpers on this page: `{fun.*}`.
 
 You type these helpers into a reply the same way as any other helper.
 Nearly all of them work in commands, event responses, timers, pipeline steps, Discord notifications and webhook bodies, and in a viewer's own text when the [Viewer Templates setting and permissions](/reference/settings/features) allow it.
-The **Use in** column of the table at the end lists the fields for each helper.
+The **Use in** column under [All fun helpers](#all-fun-helpers) shows the places where each one works.
 
-Most fun helpers draw a new result every time the reply runs, so every example on this page shows one possible result.
-The ratings are the exception: they give the same answer all day.
-An input the helper cannot use, such as a word where it wants a number, leaves the helper in the reply exactly as you wrote it, braces and all.
+Most fun helpers draw a new result every time the reply runs, so your results can differ from the examples here.
+The ratings keep the same answer all day.
+If chat shows a helper with its braces, look under [Troubleshooting](#troubleshooting).
 
 ## Roll dice
 
@@ -19,13 +19,12 @@ An input the helper cannot use, such as a word where it wants a number, leaves t
 Put a number after a colon for a die with that many sides, so `{fun.dice:20}` gives a number from 1 to 20.
 Write the count, a `d` and the sides for more than one die: `{fun.dice:2d6}` rolls two six-sided dice and gives the total, such as `7`.
 
-A die has 2 to 1000 sides, and one roll has 1 to 100 dice.
-In a viewer's own text, a roll of more than 20 dice rolls 20.
-
 `{fun.dice.detail:2d6}` shows each roll and then the total, such as `2 + 1 = 3`.
 With one die it shows just the number.
 
-`{fun.dice.emoji}` shows a die face such as `⚄`, and `{fun.dice.emoji:3}` shows three faces in a row, up to 20.
+`{fun.dice.emoji}` shows a die face such as `⚄`, and `{fun.dice.emoji:3}` shows three faces in a row.
+
+The highest numbers you can use are under [Limits](#limits).
 
 ## Flip, draw and spin
 
@@ -40,8 +39,7 @@ It gives the bot's hand and the result for your side: `paper — you lose`, `sci
 `{fun.slots}` spins three reels from 🍒, 🍋, 🔔, 🍇, ⭐ and 7️⃣, such as `🍒 🍋 🍒`.
 `{fun.slots.win}` then gives `true` when all three reels of that spin match, and `false` when they do not.
 Put it after the spin in the same reply.
-With no spin before it, it gives `false`.
-Combined with the if helper, one reply can spin and answer:
+Combined with [the if helper](/reference/templates/if), one reply can spin and answer:
 
 ```
 {fun.slots} {if:{fun.slots.win}|JACKPOT!|Better luck next time}
@@ -50,19 +48,21 @@ Combined with the if helper, one reply can spin and answer:
 ## Ratings that stay the same all day
 
 These helpers give a score that does not change when someone asks again the same day.
-A new day starts at midnight in your channel's time zone, and then each score changes.
+A new day starts at midnight in your channel's time zone, and the scores can change then.
 Capitals do not matter, so `Pizza` and `pizza` get the same score.
 
 `{fun.rate:pizza}` rates the word from 1 to 10, as in `8/10`.
 Every viewer gets the same rating for the same word.
-To rate what the viewer types after the command, put that text in the helper, as in `{fun.rate:{args}}`.
+In a command, `{args}` holds what the viewer types after the command, so `{fun.rate:{args}}` rates whatever they typed.
 
 `{fun.percent:luck}` gives a score from 0 to 100, as in `8%`.
 It also depends on the viewer, so two viewers asking about `luck` get their own scores.
 It needs a trigger that brings a viewer, so it does not work in timers or Discord notifications.
 
-`{fun.love:{user.display}|{target.displayname}}` gives a score from 0 to 100 for two names with a pipe between them, as in `22%`.
+`{fun.love:Alexander|Bo}` gives a love score from 0 to 100 for two names with a pipe between them, as in `22%`.
 The order of the names does not change the score.
+In a command such as `!love @someone`, let two other helpers fill in the names: `{fun.love:{user.display}|{target.displayname}}`.
+[`{user.display}`](/reference/templates/user) is the name of the viewer who typed the command, and [`{target.displayname}`](/reference/templates/target) is the name of the person they typed after it.
 
 `{fun.ship:Alexander|Bo}` blends two names into one: the first half of the first name and the last third of the second.
 It gives `Alexander + Bo = Alexo`.
@@ -71,21 +71,58 @@ The ship name is not random, so the same two names always give the same blend.
 ## Answer with the 8-ball
 
 `{fun.8ball}` needs a pick list named `8ball` in your channel.
-Make it on the [Pick lists](/reference/commands/pick-lists) page and add your answers to it.
+Make it on the [Random Responses](/reference/commands/pick-lists) page and add your answers to it.
 The helper then gives one answer from that list each time, such as `It is certain`.
-With no list of that name, or an empty list, the helper stays in the reply as you wrote it.
 
 The ready-made `!8ball` command keeps its answers in the command itself and does not make this list.
 `{fun.8ball}` reads your channel's lists, so it does not work in a viewer's own text.
 
 ## Countdowns, bars and text art
 
-`{fun.countdown:3}` counts down to 1 as `3… 2… 1…`, from any number up to 20.
+`{fun.countdown:3}` counts down to 1 as `3… 2… 1…`.
 `{fun.meter:60}` draws a bar of 10 blocks with the percent, as in `██████░░░░ 60%`, the same as `{meter}`.
 
 `{fun.flip:table}` flips a table and turns your text upside down: `(╯°□°)╯︵ ǝlqɐʇ`.
 `{fun.unflip}`, `{fun.shrug}` and `{fun.lenny}` always give the same face.
-`{fun.random.emoji}`, `{fun.random.animal}`, `{fun.random.food}` and `{fun.random.color.name}` each pick from a small fixed set of 12.
+`{fun.random.emoji}`, `{fun.random.animal}`, `{fun.random.food}` and `{fun.random.color.name}` each pick one from a fixed set.
+
+## Limits
+
+A die has 2 to 1000 sides, and one roll has 1 to 100 dice.
+`{fun.dice.emoji}` shows up to 20 faces, and `{fun.countdown}` starts from 20 at most.
+Above its limit, a helper shows its braces in chat instead of a result.
+
+The random emoji, animal, food and color name each come from a set of 12.
+
+A viewer's own text gets 20 dice at most.
+When a viewer asks for more dice, more faces or a longer countdown there, the bot uses 20.
+
+## Troubleshooting
+
+::Troubleshooting
+
+**Chat shows a fun helper with its braces.**
+The helper got an input it cannot use, such as a word where it wants a number, or a number past its [limit](#limits).
+Correct the input in your reply.
+If you placed another helper inside it, chat shows that one's result between the braces.
+
+**Chat shows `{fun.rate:}` with nothing after the colon.**
+Your reply uses `{fun.rate:{args}}`, and the viewer typed nothing after the command.
+It works when they add a word.
+
+**Chat shows `{fun.love:ViewerOne|}` with one name in it.**
+The viewer typed no name after the command, so there is no second name to score.
+It works when they add one, as in `!love @someone`.
+
+**`{fun.slots.win}` always gives `false`.**
+There is no `{fun.slots}` before it in the same reply.
+Put the spin first.
+
+**Chat shows `{fun.8ball}`.**
+Your channel has no pick list named `8ball`, or the list is empty.
+Make the list or add answers to it on the [Random Responses](/reference/commands/pick-lists) page.
+
+::
 
 ## All fun helpers
 

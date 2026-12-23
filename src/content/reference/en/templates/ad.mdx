@@ -11,11 +11,10 @@ How braces, conditions and the other template rules work is on [Variables and te
 
 ## Before you start
 
-The schedule helpers and the **Ad break coming** event read your ad schedule through your own Twitch sign-in, with the Twitch permission `channel:read:ads`.
+The schedule helpers and all three ad break events need the Twitch permission `channel:read:ads` on the streamer's own Twitch sign-in.
 Your first Twitch sign-in does not ask for it, because the bot asks for extra Twitch permissions only when a feature needs them.
 When the bot finds the permission missing, the **Needs attention** panel on **Home** shows "Twitch permission missing: channel:read:ads".
-Until the permission is granted, the schedule helpers print as typed and **Ad break coming** stays silent.
-A schedule reply inside the check under [Check for a planned break](#check-for-a-planned-break) then gives its second text, so chat sees no braces.
+Until the permission is granted, the schedule helpers print as typed, and **Ad break coming**, **Ad break starts** and **Ad break ends** stay silent.
 
 ### Grant the permission
 
@@ -32,41 +31,48 @@ To grant it for the channel, approve the code while you are signed in to Twitch 
 3. Choose **Continue to Twitch**, then **Open Twitch**, and sign in as the channel owner.
    If Twitch asks for a code, enter the one the dialog shows.
 4. Select **Authorize** on Twitch.
-   The dialog says "Waiting for you to approve on Twitch. This page updates by itself.", and then "Permissions granted. Twitch now lets the bot use them."
+   The dialog updates by itself, and then says "Permissions granted. Twitch now lets the bot use them."
 5. Choose **Done**.
 
 The grant adds the missing permissions and keeps everything you already allowed.
-From then on, the schedule helpers show their values.
-If the request fails, the dialog says "Twitch could not start the approval. Try again in a moment." and offers **Try again**.
-
-If the grant does not finish, the dialog says why and offers **Try again** for a new code:
-
-- The code ran out: "The code ran out before it was used. Grant the permissions again for a new code."
-- Twitch did not get your approval: "Twitch did not get your approval. Grant the permissions again to try once more."
-- The bot could not check the approval: "The approval could not be checked. Grant the permissions again to try once more."
+From then on, the schedule helpers show their values and the ad break events can answer in chat.
+If the dialog shows an error instead, look under [Troubleshooting](#troubleshooting).
 
 ## Choose a reminder
 
+On a new install, all three ad break events start switched on with lines of their own.
+Once the permission is granted, your chat gets a warning, a start line and an end line without any setup.
+To write your own, [edit the event response](/reference/automation/event-responses#edit-an-event-response).
+
 For a warning just before each break, use the **Ad break coming** event.
-It goes out once for each planned break, about 3 minutes before it starts, while you are live, so chat gets one message at the right time:
+It goes out once for each planned break, about 3 minutes before it starts, while you are live.
+A break in the first 10 minutes of the stream gets no warning, so do not expect one if you test right after going live.
 
 ```
 Ad break {ad.when}. Grab a drink, we'll be right back.
 ```
 
-It stays quiet for a break that falls in the first 10 minutes of the stream.
-Without the `channel:read:ads` permission it never goes out, so the reminder stays silent and chat sees nothing.
-
-When a viewer asks, or for a line that repeats on its own schedule, use the schedule helpers in a command or a timer.
-They answer at any moment, but a timer runs on its own interval, not on the ad schedule, so wrap them in the check under [Check for a planned break](#check-for-a-planned-break).
-
-For a reply after the break, use the **Ad break ends** event:
+For a reply after the break, use the **Ad break ends** event.
+It goes out when the break's length has passed, and only if you are still live on the same stream.
 
 ```
 Thanks for sitting through {ad.duration} of ads. Welcome back!
 ```
 
-`{ad.last.ago}` and `{ad.last.at}` also describe the last break, but they read the schedule, so use them in a command that can run at any time.
+When a viewer asks about ads, answer with the schedule helpers in a command.
+`{ad.next.in}` and `{ad.next.at}` describe the next break, and `{ad.last.ago}` and `{ad.last.at}` describe the last one.
+You can use them in a timer too, but a timer runs on its own interval, not on the ad schedule.
+
+### Check for a planned break
+
+A command or a timer can run when no break is planned.
+Test `{ad.isScheduled}` first, with the path form of [`{if}`](/reference/templates/if), `{if.ad.isScheduled:then|else}`:
+
+```
+{if.ad.isScheduled:Next ad break in {ad.next.in}, at {ad.next.at}.|No ad break planned right now.}
+```
+
+This prints the second text when no break is planned, and also when Twitch does not answer or the permission is missing.
 
 ## The next and last ad break
 
@@ -83,33 +89,13 @@ Clock times use the **Timezone** on the **Bot basics** page (see [Bot basics and
 | `{ad.next.duration}` | How long the next ad break lasts, in minutes and seconds | `1m 30s` |
 | `{ad.last.ago}` | How long ago the last ad break ran, rounded to the minute | `48m` |
 | `{ad.last.at}` | The clock time of the last ad break | `14:42` |
-| `{ad.snoozes.left}` | How many ad snoozes you have left; a snooze pushes the next break back by 5 minutes | `2` |
-| `{ad.snoozes.refreshIn}` | How long until Twitch refills your snoozes | `34m` |
-| `{ad.prerollFree}` | How much pre-roll free time Twitch reports you have left | `20m` |
+| `{ad.snoozes.left}` | How many ad snoozes you have left, `0` when there are none; a snooze pushes the next break back by 5 minutes | `2` |
+| `{ad.snoozes.refreshIn}` | How long until Twitch gives you one more snooze | `34m` |
+| `{ad.prerollFree}` | How much pre-roll free time Twitch reports you have left, `0s` when there is none | `20m` |
 
-Without an answer from Twitch or the permission, every helper in this table prints as typed, `{ad.isScheduled}` too.
-
-With no break planned, `{ad.isScheduled}` gives `false` and the helpers that read the break time print as typed.
+A helper with no value to show prints as typed, braces included.
+With no break planned, that happens to `{ad.next.in}`, `{ad.next.in.long}`, `{ad.next.at}` and `{ad.next.seconds}`.
 `{ad.next.duration}` shows the length that Twitch reports, so use `{ad.isScheduled}` to tell whether a break is planned.
-Some helpers print as typed:
-- A last-break helper prints as typed when Twitch has no last break.
-- `{ad.snoozes.refreshIn}` prints as typed when Twitch has no refill time.
-
-Two helpers give a zero:
-- `{ad.snoozes.left}` gives `0` with no snoozes left.
-- `{ad.prerollFree}` gives `0s` with no pre-roll free time.
-
-### Check for a planned break
-
-In a reply that can run at any time, test `{ad.isScheduled}` with the path form of [`{if}`](/reference/templates/if), `{if.ad.isScheduled:then|else}`:
-
-```
-{if.ad.isScheduled:Next ad break in {ad.next.in}, at {ad.next.at}.|No ad break planned right now.}
-```
-
-This prints the second text when no break is planned, and also when Twitch does not answer or the permission is missing.
-Do not use the value form `{if:{ad.isScheduled}|...}` for this.
-Without the permission, `{ad.isScheduled}` stays as typed, the value form treats that text as true, and chat sees the braces.
 
 ## Ad break events
 
@@ -123,9 +109,45 @@ The three events are on the **Event responses** page, which is in the **Build** 
 | **Ad break coming** | `{ad.seconds}` | The length of the coming break in seconds, as a plain number | `90` |
 | **Ad break starts** | `{ad.duration}` | The length of the break: whole minutes when it divides evenly, otherwise seconds | `3 minutes` |
 | **Ad break starts** | `{ad.automatic}` | `true` when Twitch started the break on its own, `false` when a person started it | `true` |
-| **Ad break starts** | `{user}` | The person who started the break; empty when Twitch started it on its own | `SampleMod` |
+| **Ad break starts** | `{user}` | The name of the person who started the break, or the streamer's name when Twitch started it on its own | `SampleMod` |
+| **Ad break starts** | `{user.id}` | The Twitch user ID that belongs to the name in `{user}` | `123456789` |
 | **Ad break ends** | `{ad.duration}` | The length of the break that just ended, in the same words as at the start | `3 minutes` |
 
-**Ad break ends** goes out when the break's length has passed, and only if you are still live on the same stream.
+`{user}` alone does not tell you whether the streamer started the break or Twitch did.
+Use `{ad.automatic}` for that.
+
+## Troubleshooting
+
+::Troubleshooting
+
+**Chat shows an ad helper with its braces.**
+When every schedule helper does this, the permission is missing or Twitch did not answer.
+[Grant the permission](#grant-the-permission), or try again in a moment.
+When only a next-break helper does it, no break is planned, so use the [check for a planned break](#check-for-a-planned-break).
+`{ad.last.ago}` and `{ad.last.at}` do it when Twitch has no last break to report.
+`{ad.snoozes.refreshIn}` does it when you already have the maximum number of snoozes.
+
+**The check still shows braces.**
+You used the value form, `{if:{ad.isScheduled}|...}`.
+When `{ad.isScheduled}` has no answer, it stays as typed, and the value form treats that text as true.
+Use the path form, `{if.ad.isScheduled:then|else}`.
+
+**`{user}` names another channel.**
+During a co-stream, an ad break can be synchronized from another channel.
+Twitch then reports the channel that ran the original break.
+
+**The dialog says "Twitch could not start the approval. Try again in a moment."**
+Choose **Try again**.
+
+**The dialog says "The code ran out before it was used. Grant the permissions again for a new code."**
+Choose **Try again** for a new code.
+
+**The dialog says "Twitch did not get your approval. Grant the permissions again to try once more."**
+Choose **Try again**, and select **Authorize** on Twitch this time.
+
+**The dialog says "The approval could not be checked. Grant the permissions again to try once more."**
+Choose **Try again** for a new code.
+
+::
 
 Back to [Template helpers](/reference/templates/overview). For the places helpers work, special characters and HTML, read [Variables and templates](/reference/commands/variables-and-templates).

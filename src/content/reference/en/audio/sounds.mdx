@@ -3,189 +3,286 @@ title: Sounds
 description: Add sound clips, tune their volume, and play them from a chat word, a command, a reward or a pipeline.
 ---
 
-Sound clips give your stream a soundboard that chat and the bot can use.
-Upload a short audio file on **Sounds**, then decide whether viewers can play it by typing a word or whether it belongs in a command, reward or [pipeline](/reference/commands/pipelines).
-The same saved clip can serve several of those uses, so you can adjust its volume in one place.
+The **Sounds** page in the sidebar holds your channel's sound clips.
+You upload an audio file once, and then a chat word, a command, a channel-point reward or a [pipeline](/reference/commands/pipelines) can play it.
+Every use plays the same saved clip, so you change its volume in one place.
 
-Before testing, add **Bot Audio** from **Required overlays** on the **OBS** page as an [OBS browser source](/reference/overlays/obs-browser-source).
-That is the page that plays sound clips on the stream; **TTS caption** plays spoken messages separately.
+The clips play through one browser source in OBS, named **Bot Audio**.
+Add it before you test, or you hear nothing: open **OBS** in the sidebar, find **Bot Audio** under **Required overlays**, and choose **Connect**.
+[OBS browser source](/reference/overlays/obs-browser-source) walks through the rest.
+Keep **Control audio via OBS** on for that source.
+It sends the clips to the OBS audio mixer, where you can mute the source or set its level.
 
 ## Who can use this page
 
 By default, a **Moderator**, **Lead moderator**, **Editor** or **Broadcaster** may open the page and change clips.
-The broadcaster can raise the lowest role for these actions, so a moderator may lose access.
-The roles and the lowest role for each action are explained on [Permissions](/reference/settings/permissions).
-
-The **Broadcaster** may also let a **VIP** open the page.
-A VIP then sees the list only.
-**New sound clip**, the on/off switch, **Edit** and **Delete** show only to someone who may change clips.
-In place of the switch, a VIP sees **On** or **Off** at the end of each row.
+The broadcaster can [change who has access](#change-who-has-access).
 
 ## Add a sound clip
 
-1. Open **Sounds** in the sidebar and choose **New sound clip**.
-   The **New sound clip** dialog opens.
+1. Open **Sounds** and choose **New sound clip**.
 2. Choose a file in **Audio file**.
 3. Type a **Short name**, for example `airhorn`.
    Commands and pipelines find the clip by this name, and it cannot change later.
 4. Type a **Display name**, the name you see in the list.
-5. Set **Volume** from 0 to 100, or leave it at the default.
+5. Leave **Volume** at 80 for now.
 6. Choose **Add sound clip**.
-   The dialog closes and the clip shows in the **Sound clips** list, switched on.
+   The dialog closes and the clip is in the list, switched on.
 
-| Field | Rule | Default |
-| --- | --- | --- |
-| **Audio file** | An mp3, ogg or wav file of at most 10 MB and at most 3 minutes. | None |
-| **Short name** | Must not be empty. No other clip in the channel may have the same name. | None |
-| **Display name** | Must not be empty. | None |
-| **Volume** | A whole number from 0 to 100. | 80 |
+A new clip has no chat word yet, so viewers cannot play it.
+[Play a clip from chat](#play-a-clip-from-chat) is the quickest way to hear it.
 
-The bot reads the file itself to find its type.
-A file with another name ending is refused when its content is not mp3, ogg or wav.
-A refusal shows in the dialog, and nothing is saved.
-
-A channel holds at most 100 clips.
-Sound clip storage also counts toward the channel's limits on [Resource limits](/reference/settings/resource-limits).
-
-When the list is empty, the page shows "No sound clips yet."
-
-## Read the list
-
-Each row shows the display name, with a line of details under it.
-
-| Detail | Example |
+| Field | Rule |
 | --- | --- |
-| The short name | `airhorn` |
-| The chat word, when the clip has one (see [Play a clip from chat](#play-a-clip-from-chat)) | chat word `airhorn` |
-| The volume | volume 80 |
-| The length in seconds | 2.5 s |
+| **Audio file** | An mp3, ogg or wav file of at most 10 MB and at most 3 minutes. |
+| **Short name** | Must not be empty. Each name works once per channel, and a deleted clip keeps its name. |
+| **Display name** | Must not be empty. |
+| **Volume** | A whole number from 0 to 100. It starts at 80. |
 
-The list shows 50 clips at a time; **Show more sound clips** loads the next 50.
-
-## Change a clip
-
-Choose **Edit** on the row.
-A dialog named **Edit** and the clip's display name opens.
-Each field shows the clip's current value.
-The audio file and the short name stay as uploaded.
-
-| Field | What it does | A new clip starts with |
-| --- | --- | --- |
-| **Display name** | The name in the list. It must not be empty. | The name you typed when you added it |
-| **Volume** | How loud the clip plays, from 0 to 100. | The volume you set when you added it |
-| **Cooldown in seconds** | How long the clip waits before chat can play it again with its chat word. The field takes minutes and seconds, for example `0:30` for 30 seconds and `2:00` for two minutes. A plain number counts as minutes, so `30` means 30 minutes. `0:00` means no wait. | `0:00` |
-| **Who may play it** | The lowest role that may play the clip with its chat word. The choices show as Everyone, Subscriber, Vip, Artist, Moderator, LeadModerator, Editor and Broadcaster. | **Everyone** |
-| **Chat word** | A word that plays the clip when a viewer types it as the whole message. Leave it empty for none. | Empty |
-
-Choose **Save sound clip**.
-The dialog closes and the row shows the new values.
-
-A longer cooldown is not refused.
-It is saved as one day, which is `1440:00` in the field.
-The cooldown and **Who may play it** apply only to the chat word.
-A pipeline step plays the clip without them.
+If the bot refuses the clip, the dialog stays open and shows an error.
+[Troubleshooting](#troubleshooting) lists what to check.
 
 ## Play a clip from chat
 
-For a first soundboard word, open your uploaded clip with **Edit**, set **Chat word** to `airhorn`, and choose **Save sound clip**.
-Type `airhorn` as a complete chat message and listen through OBS.
-You can then set **Cooldown in seconds** or raise **Who may play it** if you want to limit how often viewers use it.
+A chat word plays the clip when a viewer types that word as the whole message.
 
-A chat word plays a clip when a viewer's whole message is that word.
-The word has no prefix, so `airhorn` plays the clip and `!airhorn` does not.
-Case does not matter.
-A chat word works when your stream is offline too.
+1. Choose the clip in the list.
+   Its settings open beside the list.
+2. Type `airhorn` in **Chat word**.
+3. Choose **Save changes**.
+4. Type `airhorn` in your chat.
+   You hear the clip in OBS.
 
-| Rule for **Chat word** | What happens |
-| --- | --- |
-| It has a space | The dialog shows "The chat word cannot contain spaces." |
-| It is longer than 50 characters | The field stops taking characters at 50. |
-| Another clip in the channel has the same word | The bot refuses it, and nothing is saved. |
+The word works as soon as you save it, also while your stream is offline.
+It needs no `!`, and capital letters make no difference.
+It must be one word of at most 50 characters, and each clip needs its own.
 
-A viewer below **Who may play it** gets no sound and no reply.
-During the cooldown the word plays nothing.
-The broadcaster and moderators skip the cooldown.
+Two settings limit who plays the clip and how often.
+You can leave both alone until viewers overuse the word.
 
-A message that matches a chat word only plays the clip.
-It does not also start a chat trigger with the same word.
+| Setting | What it does | Starts as |
+| --- | --- | --- |
+| **Who may play it** | The lowest role that may use the chat word. A viewer below it gets no sound and no reply. | **Everyone** |
+| **Cooldown in seconds** | How long the word stays silent after it plays, for all viewers together. The broadcaster and moderators skip it. | `0:00`, no wait |
+
+Type the cooldown as minutes and seconds: `0:30` is 30 seconds.
+A plain `30` means 30 minutes.
+The longest cooldown is one day.
+
+Both settings apply to the chat word only.
+A command, reward or pipeline that plays the clip has its own limits.
 
 ## Play a clip from a command, a reward or a pipeline
 
-A command plays a clip through a pipeline.
-Add a **Play sound** step to a [pipeline](/reference/commands/pipelines).
-Then pick that pipeline in the command's **Pipeline** field. [Create a command](/reference/commands/create-a-command) shows where that field is.
+A **Play sound** step in a pipeline plays the clip.
+By default, only an **Editor** or the **Broadcaster** can make or change a pipeline.
 
-A [channel-point reward](/reference/automation/rewards) can do the same.
-It can also choose the **Play sound** action directly in its **Pipeline** picker, with the same fields, so no pipeline is needed.
-Event responses, chat triggers, timers, economy catalog items and giveaways offer the same direct choice.
+1. Open or make a [pipeline](/reference/commands/pipelines) and add the **Play sound** step.
+2. Pick the clip in **Sound clip**.
+3. Save the pipeline.
+4. Open the command or the [reward](/reference/automation/rewards) and find **Reaction**, which decides what happens when someone uses it.
+   Set it to **Actions** and pick the pipeline.
+   [Connect it to a command](/reference/commands/pipelines#connect-it-to-a-command) shows this step.
+5. Save, then use the command in chat.
+   You hear the clip in OBS.
 
-| **Play sound** field | What it does |
+### Settings of the Play sound step
+
+Only **Sound clip** is required, so leave the others alone until you need one.
+
+| **Play sound** setting | What it does |
 | --- | --- |
 | **Sound clip** | The clip to play. |
 | **Volume** | A volume from 0 to 100 for this step only. Leave it blank to use the clip's own volume. |
-| **Wait for finish (true/false)** | Pauses the rest of the pipeline for the clip's length, at most 60 seconds. The bot does not check that the clip played. |
-| **Synced** | Starts the clip at the visual cue, outside the shared audio queue. |
-| **Handle** | A name for this playback, so a later **Stop sound** step can stop this clip only. |
+| **Wait for finish (true/false)** | A switch. Turn it on to hold the next step until the clip should be done, for at most 60 seconds. |
+| **Synced** | Starts the clip at once, together with a visual effect, without stopping another sound. |
+| **Handle** | A name you make up for this playback, so a **Stop sound** step can stop it. |
 
-The **Stop sound** step stops clips that are playing.
-What it stops depends on its settings.
+### Play one sound without a pipeline
 
-| Setting | What it stops |
+A reward that plays one sound and nothing else can skip the pipeline.
+Set its **Reaction** to **Actions**, pick **Play sound** itself in the same picker, and choose the clip in the settings that open below.
+
+These can do the same:
+
+- Event responses, chat triggers and timers.
+- Economy catalog items and giveaways.
+- Chat filters, under **Also run**.
+- Inbound webhooks, under **Run on a call**.
+- The **Shoutout message**.
+
+A command always needs a pipeline, even for one sound.
+
+### When two clips play at once
+
+A new clip stops the clip that is playing.
+Give a clip a **Handle** when it has to keep playing under others, such as a background loop.
+Starting another clip with the same **Handle** replaces it.
+A **Synced** clip plays over everything.
+
+### Stop a clip
+
+The **Stop sound** step stops what is playing.
+
+| **Stop sound** setting | What it stops |
 | --- | --- |
-| **Handle** set and **All** off | That playback. |
-| **All** on | Every clip that is playing, except a **Synced** clip that has no **Handle**. |
-| **Handle** empty and **All** off | Only the playing clip that has no handle. |
+| **Handle** and **All** both left empty | The ordinary clip that is playing, not one with a **Handle**. |
+| **Handle** filled in | The clip with that name. |
+| **All** on | The ordinary clip and every clip with a **Handle**. |
 
-A **Play sound** step fails when the clip is switched off or does not exist.
+A **Synced** clip without a **Handle** cannot be stopped.
+Give it a **Handle** if you may need to cut it short.
+
+## Read the list
+
+Each row shows the display name, with the short name, the chat word, the volume and the length under it.
+A clip that is off also shows **Off**.
+
+**Search sound clips** finds a clip by its display name.
+**Sort by** orders the list by **A to Z**, **Length** or **Volume**, and the button beside it turns the order around.
+The list starts with 10 clips, and **Show more** at the bottom adds the next 10.
+
+## Change a clip
+
+Choose the clip in the list to open its settings.
+
+If one sound is too quiet, raise **Volume (0 to 100)** on that clip and choose **Save changes**.
+Every other sound stays as it was.
+A **Play sound** step with its own **Volume** keeps that number, so change it in the step.
+If every sound is too quiet, [set the overall loudness](#set-the-overall-loudness) instead.
+
+To rename a clip, choose **Rename** beside **Display name**, type the new name and choose **Save name**.
+The name saves at once, apart from your other changes.
+
+**Discard** puts back the saved settings.
+If you leave with unsaved changes, the page asks what to do with them.
+
+The audio file and the short name stay as uploaded.
+To use another recording, add it as a new clip with a new short name, and pick it where the old one was used.
 
 ## Turn a clip off
 
-Use the switch at the end of the row.
-A clip that is off does not play from its chat word or from a pipeline step.
-Turn the switch on again to play it.
-The switch affects new playback only. A clip that is already playing keeps playing.
+Use the switch in the clip's row, or **Enabled** at the top of its settings.
+It saves at once.
+
+A clip that is off does not play from chat, and a **Play sound** step that uses it fails.
+A clip that is already playing plays to its end.
 
 ## Set the overall loudness
 
-Each clip plays at its own volume times the channel's master volume.
-The master volume is set under **Audio and theme color** on the **Overlays** page, as explained on [Set up overlays](/reference/overlays/set-up-overlays).
-Its default is 100, so a clip plays at its own volume until you change it.
+**Master volume** makes every clip louder or softer together.
+Open **Overlays** in the sidebar and choose **Audio and theme color** to find it.
+It starts at 100, which plays each clip at its own volume.
+With **Master volume** at 50, a clip at 80 plays at 40.
+
+**Master volume** also changes the text-to-speech voice, but not the music.
+[Set the audio levels](/reference/overlays/set-up-overlays#set-the-audio-levels-and-the-theme-color) explains the other levels there.
 
 ## Delete a clip
 
-1. Check the Redemption Alert overlay.
-   It can also play a clip.
-   Open **Overlays** in the sidebar, choose **Redemption Alert** in the list, and read **Alert sound** under **Settings**, as [Set up overlays](/reference/overlays/set-up-overlays) explains.
-   When the list has no Redemption Alert, your channel has none to check.
-   **Alert sound** takes a clip's id or name and plays the clip each time the alert fires.
-   The delete dialog does not count that setting and does not warn about it.
-   When **Alert sound** names this clip, pick another clip there first. After the delete, the alert plays with no sound.
-2. Check the other places that use **Play sound** directly: rewards, event responses, chat triggers, timers, economy catalog items and giveaways.
-   The delete dialog does not count them either.
-3. Choose **Delete** on the row.
-   The bot counts the pipeline steps that play the clip.
-4. Read the dialog that asks **Delete** with the clip's display name.
-   It lists the pipeline steps that use the clip, with a count and the names.
-   It counts pipeline steps only.
-   When no pipeline step uses the clip, it shows "No command, pipeline or reward plays this clip."
-5. Choose **Delete sound clip**.
-   The clip and its audio file are gone for good, and the row leaves the list.
+Deleting removes the clip and its audio file for good.
+Turn the clip off instead if you may want it back.
 
-A pipeline step that named the clip stays in the pipeline.
-It fails when it runs, because the clip no longer exists.
+A deleted clip keeps its short name, so a new clip needs a different one.
+It keeps its chat word too.
+To use that word for another clip, empty **Chat word** and choose **Save changes** before you delete.
+
+The delete dialog looks for the clip in your pipelines.
+Check the other places that can play it yourself:
+
+- Rewards, and everything else that can [play one sound without a pipeline](#play-one-sound-without-a-pipeline).
+- [Code scripts](/reference/code/scripts) and overlays with their own code, if you have any.
+  Code that plays the clip gets an error once the clip is gone.
+- The **Redemption Alert** overlay, if you have one: its **Alert sound** setting can name a clip.
+  When that clip is gone, the alert still shows but stays silent.
+
+Then delete the clip:
+
+1. Choose the clip in the list, then choose **Delete** at the bottom of its settings.
+2. Read the dialog.
+   If pipeline steps play the clip, it says how many and names up to five of their pipelines.
+3. Choose **Delete sound clip**.
+   The clip leaves the list.
+
+A pipeline step that played the clip stays in the pipeline and fails when it runs.
+Remove the step, or pick another clip in it.
+
+## Change who has access
+
+On [Permissions](/reference/settings/permissions), the broadcaster can raise the lowest role that may open the page, and the lowest role that may change clips.
+
+The broadcaster may also let a **VIP** open the page.
+A VIP can look at the clips and their settings, but cannot add, change or delete one.
+In place of the on/off switch, a VIP sees **On** or **Off**.
 
 ## Troubleshooting
 
 ::Troubleshooting
 
-**A chat word plays nothing.**
+**You hear no clip at all.**
+Check that **Bot Audio** shows "Loaded in OBS" under **Required overlays** on the **OBS** page.
+In OBS, open the properties of that source and check that **Control audio via OBS** is on.
+With it off, the source has no channel in the OBS audio mixer.
+Then check that the source is not muted there and that **Master volume** is above 0.
+
+**Clips play, but spoken messages do not.**
+Spoken messages use a different source, **TTS caption**.
+[Text to speech](/reference/audio/text-to-speech) shows how to add it.
+
+**One chat word plays nothing.**
 Check these, in order:
 
-1. The switch in the row. A clip that is off does not play.
-2. **Who may play it**. The viewer's role must be at least that role.
-3. **Cooldown in seconds**. The word plays nothing until the cooldown ends.
-4. The message. It must be the chat word alone, with no prefix.
-5. The overlay. It must be open in your OBS browser source (see [OBS browser source](/reference/overlays/obs-browser-source)).
+1. The clip is switched on.
+2. The message is the chat word alone, with no `!` and no other text.
+3. The viewer has at least the role in **Who may play it**.
+4. The cooldown is over.
+
+**The bot refuses a new clip.**
+Check these, in order:
+
+1. The file is within the size and length in [Add a sound clip](#add-a-sound-clip), and really is mp3, ogg or wav.
+   The bot looks inside it, so renaming another kind of file to `.mp3` does not work.
+2. The short name is new.
+   If no clip in the list has it, a deleted clip may still hold it, so choose a different one.
+3. The channel has fewer than 100 clips.
+4. There is sound clip storage left on [Resource limits](/reference/settings/resource-limits).
+
+**You cannot pick a clip in the Play sound step.**
+The clip is switched off.
+Switch it on under **Sounds** first.
+
+**A command does not keep Play sound as its action.**
+A command plays a sound through a pipeline.
+Put the **Play sound** step in a pipeline and pick that pipeline in the command.
+
+**A Play sound step fails with "not found or disabled".**
+The clip is switched off or deleted.
+Switch it on, or pick another clip in the step.
+
+**A clip stops halfway.**
+Another clip started.
+Give the longer one a **Handle** in its **Play sound** step.
+
+**The step after a clip starts too late.**
+With **Wait for finish (true/false)** on, the bot also counts the clips and spoken messages it started before this one.
+Give the clip a **Handle**, and the step waits for the length of this clip only.
+
+**The next step runs, but you heard no clip.**
+**Wait for finish (true/false)** counts time and does not check that OBS played the clip.
+The next step therefore also runs when **Bot Audio** is closed.
+
+**The bot refuses the chat word.**
+Another clip already uses it.
+Choose a different word, or clear it on the other clip first.
+If no clip in the list has the word, a deleted clip still holds it, so choose a different one.
+
+**A chat trigger with the same word does not start.**
+A message that matches a chat word goes to the clip only, even while the cooldown keeps it silent.
+Give one of them a different word.
+
+**Search does not find a clip you know is there.**
+Search and sort start with the first 50 clips of the channel.
+Choose **Show more** until the clip appears.
 
 ::
 
